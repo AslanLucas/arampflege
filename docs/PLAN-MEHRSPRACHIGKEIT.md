@@ -13,7 +13,7 @@ Die Anforderungen des Kunden stehen wortgleich in `docs/AENDERUNGEN-KUNDENFEEDBA
 | Sprache | Nur Deutsch, `<html lang="de">` steht fest in `app/root.tsx`. Es gibt keine i18n-Bibliothek. |
 | Texte | Etwa **4 800 Wörter**, davon 1 200 in `content/services.ts`, 1 000 in `routes/datenschutz.tsx` und 650 in `routes/barrierefreiheit.tsx`. Der Rest verteilt sich auf `content/*.ts`, Routen, 9 Komponenten und die Formularmeldungen in `features/forms/messages.ts`. |
 | Routen | `app/routes.ts`, alle Seiten werden prerendert (`ssr: false`, `prerender: true`). Bis Phase 2 nutzte keine Route einen `loader`. |
-| Formulare | Das Backend liefert deutsche Fehlermeldungen pro Feld (`FormMessages.cs`, `ApplicationMessages.cs`). Das Frontend zeigt sie direkt an. |
+| Formulare | Das Backend lieferte deutsche Fehlermeldungen pro Feld (`FormMessages.cs`, `ApplicationMessages.cs`), das Frontend zeigte sie direkt an. Seit Phase 4 liefert es Codes (`FormErrors.cs`). |
 | CSS | Etwa 40 physische Angaben (`padding-left`, `left:`, `text-align: right` …) und 14 Verschiebungen mit `translate`. Nur 10 Stellen sind schon logisch (`inline-start`). |
 | Schriften | Atkinson Hyperlegible Next und Plus Jakarta Sans liegen nur als `latin` und `latin-ext` vor. Damit sind Englisch, Niederländisch und Türkisch abgedeckt, Kyrillisch und Arabisch nicht. |
 | JS-Budget | 120 KB gzip pro Seite, auf den Formularseiten 150 KB (`frontend/AGENTS.md`). |
@@ -149,6 +149,7 @@ Passt die Browsersprache zu einer anderen vorhandenen Fassung, erscheint ein dez
 Vorschlag, als Antwort an den Kunden geeignet:
 
 1. **Entwurf durch Eulah IT mit KI-Unterstützung**, auf Grundlage des Glossars, für alle fünf Sprachen. Die deutschen Texte müssen vorher feststehen.
+   - Technisch: `npm run i18n:export -- <sprache>` erzeugt eine Tabelle (Schlüssel, Deutsch, Übersetzung, Kommentar) für Excel oder LibreOffice. Die geprüfte Tabelle liest `npm run i18n:import -- <sprache> <datei.csv>` wieder ein und lehnt Zeilen ab, in denen Platzhalter wie `{phone}` fehlen.
 2. **Prüfung durch Muttersprachler mit Pflege-Hintergrund**, eine Person pro Sprache. Möglich sind Pflegekräfte aus dem eigenen Team, Bekannte oder ein Übersetzungsbüro, das nur prüft (Lektorat), statt komplett neu zu übersetzen. Das Lektorat ist deutlich günstiger als eine vollständige Fachübersetzung.
 3. **Rechtsseiten:** Datenschutz, Impressum und Barrierefreiheit werden **erst nach der deutschen Rechtsprüfung** übersetzt. Sonst müssten sie zweimal übersetzt werden. Bis dahin zeigen die fremdsprachigen Fassungen dieser Seiten den deutschen Text mit einem Hinweis in der Seitensprache. Ob das für den Livegang genügt, entscheidet der Kunde.
 4. Jede Sprache steht in `docs/OFFENE-PUNKTE.md` mit dem Status „Entwurf“, „geprüft von …, am …“. Ungeprüfte Sprachen gehen nicht live. Die Sprachwahl zeigt nur Sprachen, die in `locales.ts` als geprüft markiert sind.
@@ -167,7 +168,7 @@ Jede Phase endet mit grünem Lint, Typecheck, Unit- und E2E-Tests und wird einze
 | **1. Spike** ✅ | Loader mit Prerendering für zwei Routen ausprobieren, Bundle-Größe messen | Erledigt 2026-12-06: Loader laufen beim Build und landen nicht im JavaScript, die 404-Seite funktioniert weiter. Entscheidung: ein Root-Loader (2.2) |
 | **2. Grundgerüst** ✅ | `i18n/`, Routen pro Sprache, Root-Loader mit `lang`/`dir`, alle deutschen Texte in Wörterbücher verschoben | Erledigt 2026-12-06: Text und Markup aller Seiten unverändert (Seite für Seite verglichen), nur `<html>` hat `dir="ltr"`. Rechtsseiten bleiben bis Phase 7 deutsches JSX |
 | **3. CSS logisch** ✅ | Physische CSS-Angaben umstellen, Lint-Check | Erledigt 2026-12-06: Screenshots bei 360 und 1280 px pixelgleich. `npm run lint` prüft mit `scripts/check-logical-css.mjs`; Bewegungen nutzen `--dir` aus `tokens.css` |
-| **4. Englisch** | Glossar, Übersetzung, Sprachwahl, Hinweis auf die passende Sprache (2.4a), hreflang, Sitemap, Backend-Fehlercodes | Erste Zweitsprache, intern prüfbar |
+| **4. Englisch** ✅ | Glossar, Übersetzung, Sprachwahl, Hinweis auf die passende Sprache (2.4a), hreflang, Sitemap, Backend-Fehlercodes | Erledigt 2026-12-06 als Entwurf, nur mit `I18N_DRAFTS=1` gebaut und `noindex`. Glossar `docs/glossar/en.md`. Sprachwahl ab 1152 px in einer eigenen Leiste über dem Header (in der Header-Zeile kein Platz), mobil neben dem Menü. hreflang und Sitemap greifen, sobald eine zweite Sprache veröffentlicht ist. Formulare schicken die Sprache mit (Migration `AddRequestLanguage`). Prüftabellen: `npm run i18n:export`/`i18n:import`. Offen: muttersprachliche Prüfung, Sprachen des Teams (Frage 7) |
 | **5. nl, tr, ru** | Übersetzungen, kyrillische Schrift | Drei weitere Sprachen |
 | **6. Arabisch** | Übersetzung, arabische Schrift, RTL-Feinschliff (u. a. Pfeil-Icons spiegeln, sie zeigen mit `dir="rtl"` noch nach rechts), Screenshots | Gespiegelte Seite |
 | **7. Rechtsseiten** | Nach der deutschen Rechtsprüfung übersetzen, Hinweis auf die deutsche Fassung | Alle Seiten vollständig |

@@ -127,7 +127,7 @@ Aufgaben:
 > - **Übersetzungsqualität:** Fachbegriffe wie Pflegegrad, Pflegekasse, Entlastungsbetrag oder Verhinderungspflege müssen korrekt übersetzt sein; den deutschen Begriff bitte in Klammern dazuschreiben. Keine reine Maschinenübersetzung ohne Prüfung. Bitte sagt uns, wie ihr die Übersetzungen erstellt und prüfen lasst und ob dafür Mehrkosten entstehen.
 > - Rechtlich verbindlich bleibt die deutsche Fassung von Impressum und Datenschutzerklärung; ein kurzer Hinweis darauf in den übersetzten Fassungen.
 
-**Erst einen eigenen Plan schreiben und bestätigen lassen.** Der Plan muss mindestens diese Punkte klären. Entwurf: [`docs/PLAN-MEHRSPRACHIGKEIT.md`](PLAN-MEHRSPRACHIGKEIT.md) (2026-12-06). Phase 1 bis 3 (unsichtbare Vorarbeiten) sind erledigt; ab Phase 4 werden Texte übersetzt.
+**Erst einen eigenen Plan schreiben und bestätigen lassen.** Der Plan muss mindestens diese Punkte klären. Entwurf: [`docs/PLAN-MEHRSPRACHIGKEIT.md`](PLAN-MEHRSPRACHIGKEIT.md) (2026-12-06). Phase 1 bis 3 (unsichtbare Vorarbeiten) sind erledigt. Phase 4 (Englisch als Entwurf, Sprachwahl, Sprachhinweis, hreflang, Fehlercodes, Prüftabellen) ist erledigt (2026-12-06); Englisch geht erst nach muttersprachlicher Prüfung live.
 
 Ausgangslage im Repo:
 

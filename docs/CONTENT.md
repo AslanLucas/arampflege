@@ -71,6 +71,13 @@ Fachbegriffe werden korrekt verwendet und beim ersten Vorkommen auf einer Seite 
 
 Gesetzliche Beträge und Regelungen ändern sich regelmäßig. Sie werden **nur** mit Quelle und Prüfdatum veröffentlicht, das der Kunde freigegeben hat.
 
+### In Übersetzungen (Entscheidung 2026-12-06)
+
+- Hinter dem übersetzten Fachbegriff steht der deutsche in Klammern, wie er auf Bescheiden steht: „care level ({de:Pflegegrad})“. Die Markierung `{de:…}` sorgt für `lang="de"`. Die Begriffe je Sprache stehen im Glossar `docs/glossar/<sprache>.md`.
+- Die Regeln dieser Datei gelten sinngemäß in jeder Sprache: kurze Sätze, keine Werbesprache, nichts erfinden.
+- Platzhalter in geschweiften Klammern (`{phone}`, `{name}`) bleiben stehen und dürfen im Satz wandern.
+- Eine Übersetzung geht erst nach muttersprachlicher Prüfung live (`published` in `frontend/app/i18n/locales.ts`).
+
 ## Gendern
 
 Genderneutrale Formulierungen bevorzugen: „Pflegekräfte“, „Mitarbeitende“, „Angehörige“. Keine Sonderzeichen (Sternchen, Doppelpunkt), weil Screenreader sie schlecht vorlesen. Die endgültige Regelung legt der Kunde fest.

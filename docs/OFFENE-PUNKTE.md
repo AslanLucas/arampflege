@@ -78,6 +78,6 @@ Format: `- [ ] Bereich – Beschreibung – Datei/Seite`
 - [ ] Betrieb – Prüfung hochgeladener Dateien auf Schadsoftware (z. B. ClamAV) gewünscht? Derzeit werden nur Typ (Magic Bytes) und Größe geprüft – Backend
 
 ## Mehrsprachigkeit
-- [ ] Englisch – Übersetzung muttersprachlich und pflegefachlich prüfen lassen, danach in `localeInfo` auf `published: true` setzen. Bis dahin nur mit `I18N_DRAFTS=1` gebaut und `noindex` – `frontend/app/i18n/en/`, Glossar `docs/glossar/en.md`
+- [ ] Englisch – Übersetzung muttersprachlich und pflegefachlich prüfen lassen, danach in `localeInfo` auf `published: true` setzen. Bis dahin nur mit `I18N_DRAFTS=1` gebaut und `noindex`. Prüftabelle: `npm run i18n:export -- en` (im Ordner `frontend/`) – `frontend/app/i18n/en/`, Glossar `docs/glossar/en.md`
 - [ ] Alle Sprachen – Welche Sprachen spricht das Team am Telefon und beim Hausbesuch? (Plan Mehrsprachigkeit, Frage 7) – `ui.contactPanel.spokenLanguages` in jeder Übersetzung, derzeit `[[INHALT FEHLT: Sprachen, die das Team am Telefon spricht]]`
 - [ ] Betrieb – Soll die Vercel-Vorschau die Entwürfe zeigen? Dann dort die Umgebungsvariable `I18N_DRAFTS=1` setzen; für den Livegang nicht setzen – Vercel
