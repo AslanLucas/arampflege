@@ -6,7 +6,7 @@
     "node": ">=22.22.0"
   },
   "scripts": {
-    "dev": "react-router dev",
+    "dev": "I18N_DRAFTS=1 react-router dev",
     "build": "react-router build && node scripts/seo-files.mjs",
     "preview": "node scripts/serve-static.mjs",
     "lint": "eslint . && node scripts/check-logical-css.mjs",

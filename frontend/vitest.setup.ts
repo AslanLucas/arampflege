@@ -7,7 +7,7 @@ import { de } from "./app/i18n/de";
 // German is the source language, so tests check the German texts.
 vi.mock("./app/i18n/useDictionary", async (importOriginal) => {
   const original = await importOriginal<typeof import("./app/i18n/useDictionary")>();
-  const data = { locale: "de", dir: "ltr", dictionary: de } as const;
+  const data = { locale: "de", dir: "ltr", dictionary: de, locales: ["de"] } as const;
   return {
     ...original,
     useLocaleData: () => data,

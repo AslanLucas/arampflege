@@ -1,5 +1,5 @@
 import { de } from "./de";
-import { defaultLocale, localeInfo, type Locale } from "./locales";
+import { defaultLocale, localeInfo, locales, type Locale } from "./locales";
 
 export type Dictionary = typeof de;
 
@@ -8,11 +8,28 @@ export type LocaleData = {
   locale: Locale;
   dir: "ltr" | "rtl";
   dictionary: Dictionary;
+  /** Languages this build has pages for, for the language switcher and the language hint. */
+  locales: Locale[];
 };
 
-// Only the root loader imports this module. Loaders do not reach the browser bundle, so a page
-// carries the texts of its own language only, inlined into its prerendered HTML.
+// Only the root loader and routes.ts import this module. Loaders do not reach the browser
+// bundle, so a page carries the texts of its own language only, inlined into its HTML.
 const dictionaries: Partial<Record<Locale, Dictionary>> = { de };
+
+/**
+ * Unreviewed translations ("drafts") get pages only when the build runs with I18N_DRAFTS=1:
+ * always in `npm run dev`, on a preview deployment if set there. They are marked noindex.
+ */
+export function draftsEnabled(): boolean {
+  return process.env.I18N_DRAFTS === "1";
+}
+
+/** Languages that get pages in this build: published ones, plus drafts if enabled. */
+export function builtLocales(drafts = draftsEnabled()): Locale[] {
+  return locales.filter(
+    (locale) => dictionaries[locale] !== undefined && (localeInfo[locale].published || drafts),
+  );
+}
 
 export function localeData(locale: Locale): LocaleData {
   const available = dictionaries[locale] ? locale : defaultLocale;
@@ -20,5 +37,6 @@ export function localeData(locale: Locale): LocaleData {
     locale: available,
     dir: localeInfo[available].dir,
     dictionary: dictionaries[available] ?? de,
+    locales: builtLocales(),
   };
 }

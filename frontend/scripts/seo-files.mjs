@@ -1,6 +1,7 @@
 // Writes sitemap.xml and robots.txt into the prerendered build (runs after `react-router build`).
 // The sitemap lists the canonical URL of every prerendered page, so it always matches the routes
-// and the domain in app/content/site.ts (via pageMeta). Pages without a canonical link are skipped.
+// and the domain in app/content/site.ts (via pageMeta). Pages without a canonical link or with
+// noindex are skipped.
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 
@@ -20,10 +21,14 @@ async function findPages(dir) {
   return pages;
 }
 
+// Unreviewed translations on preview builds (I18N_DRAFTS=1) carry noindex and stay out.
+const noindexPattern = /<meta name="robots" content="noindex/;
+
 const urls = [];
 for (const page of await findPages(root)) {
-  const match = canonicalPattern.exec(await readFile(page, "utf8"));
-  if (match) {
+  const html = await readFile(page, "utf8");
+  const match = canonicalPattern.exec(html);
+  if (match && !noindexPattern.test(html)) {
     urls.push(match[1]);
   }
 }

@@ -38,6 +38,8 @@ export function pageMeta(context: MetaContext, title: string, description: strin
   const url = absoluteUrl(context.location.pathname);
   return [
     { title: fullTitle },
+    // Unreviewed translations exist only on preview builds and must not reach search engines.
+    ...(localeInfo[locale].published ? [] : [{ name: "robots", content: "noindex" }]),
     { name: "description", content: description },
     { tagName: "link", rel: "canonical", href: url },
     { property: "og:type", content: "website" },

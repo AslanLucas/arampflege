@@ -2,9 +2,10 @@ import { index, route, type RouteConfig, type RouteConfigEntry } from "@react-ro
 // Slugs are the same in every language; German is the source.
 import { jobs } from "./i18n/de/jobs";
 import { services } from "./i18n/de/services";
-import { defaultLocale, publishedLocales, type Locale } from "./i18n/locales";
+import { builtLocales } from "./i18n/dictionary";
+import { defaultLocale, type Locale } from "./i18n/locales";
 
-// Every published language gets the same pages: German without a prefix, the others under
+// Every language of this build (published, plus drafts with I18N_DRAFTS=1) gets the same pages: German without a prefix, the others under
 // "/<code>/" with the German paths behind it (docs/PLAN-MEHRSPRACHIGKEIT.md, 2.1).
 
 type Page = { path: string; file: string; id?: string };
@@ -38,4 +39,4 @@ function localeRoutes(locale: Locale): RouteConfigEntry[] {
   );
 }
 
-export default publishedLocales.flatMap(localeRoutes) satisfies RouteConfig;
+export default builtLocales().flatMap(localeRoutes) satisfies RouteConfig;
