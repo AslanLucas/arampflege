@@ -14,7 +14,8 @@ export const meta: Route.MetaFunction = () =>
   );
 
 // Self-assessment of 2026-10-23 against WCAG 2.2 AA. Keep the known barriers in sync with the
-// site; legal review and the yearly check of the micro-enterprise status are in docs/OFFENE-PUNKTE.md.
+// site; the legal review is in docs/OFFENE-PUNKTE.md. No head count or micro-enterprise claim: the
+// team is growing (client, 2026-11-30).
 const CHECKED_ON = "23. Oktober 2026";
 
 const sections = [
@@ -79,12 +80,7 @@ export default function Barrierefreiheit() {
           2025 bestimmte Unternehmen, ihre Produkte und Dienstleistungen barrierefrei anzubieten.
         </p>
         <p>
-          Die {site.legalName} ist ein Kleinstunternehmen im Sinne des BFSG: Sie beschäftigt weniger als zehn Personen
-          und hat einen Jahresumsatz beziehungsweise eine Jahresbilanzsumme von höchstens zwei Millionen Euro. Für
-          Kleinstunternehmen, die Dienstleistungen anbieten, gelten die Anforderungen des BFSG nicht (§ 3 Abs. 3 BFSG).
-        </p>
-        <p>
-          Wir setzen die Anforderungen trotzdem freiwillig um, weil viele unserer Besucherinnen und Besucher auf eine
+          Wir setzen diese Anforderungen auf unserer Webseite um, weil viele unserer Besucherinnen und Besucher auf eine
           barrierefreie Seite angewiesen sind. Diese Erklärung orientiert sich an den Informationen, die Anlage 3 der
           BFSGV vorsieht.
         </p>
@@ -189,16 +185,10 @@ export default function Barrierefreiheit() {
       </Section>
 
       <Section id="ausnahmen">
-        <ul>
-          <li>
-            <strong>Kleinstunternehmen:</strong> Die Pflichten des BFSG gelten für uns als Kleinstunternehmen nicht
-            (siehe <a href="#rechtsrahmen-titel">Rechtlicher Rahmen</a>). Die freiwillige Umsetzung ändert daran nichts.
-          </li>
-          <li>
-            <strong>Inhalte anderer Anbieter:</strong> Für Seiten, auf die wir nur verlinken, zum Beispiel Google Maps
-            oder die Seite unserer Webagentur, sind deren Anbieter verantwortlich.
-          </li>
-        </ul>
+        <p>
+          <strong>Inhalte anderer Anbieter:</strong> Für Seiten, auf die wir nur verlinken, zum Beispiel Google Maps
+          oder die Seite unserer Webagentur, sind deren Anbieter verantwortlich.
+        </p>
         <p>Darüber hinaus berufen wir uns auf keine Ausnahme, auch nicht auf eine unverhältnismäßige Belastung.</p>
       </Section>
 

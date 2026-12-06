@@ -22,7 +22,12 @@ describe("Barrierefreiheit", () => {
     renderPage();
     const barriers = screen.getByRole("region", { name: "Bekannte Barrieren" });
     expect(within(barriers).getAllByRole("listitem").length).toBeGreaterThanOrEqual(3);
-    expect(screen.getByRole("region", { name: "Ausnahmen" })).toHaveTextContent("Kleinstunternehmen");
+    expect(screen.getByRole("region", { name: "Ausnahmen" })).toHaveTextContent("Inhalte anderer Anbieter");
+  });
+
+  it("names no head count and claims no micro-enterprise exemption", () => {
+    renderPage();
+    expect(screen.queryByText(/Kleinstunternehmen|weniger als zehn/)).not.toBeInTheDocument();
   });
 
   it("offers feedback contact, market surveillance and conciliation", () => {

@@ -110,10 +110,10 @@ Aufgaben:
 
 > **Kunde:** Dort steht, dass wir „weniger als zehn Personen“ beschäftigen. Das wird sich bald ändern. Bitte neutral formulieren, ohne Mitarbeiterzahl.
 
-- [ ] `frontend/app/routes/barrierefreiheit.tsx` Z. 81–85, Abschnitt `rechtsrahmen`. Der Absatz begründet gerade, dass das BFSG als Kleinstunternehmen nicht gilt. Wenn das Unternehmen wächst, fällt diese Begründung weg. Deshalb nicht nur die Zahl streichen, sondern den Absatz neutral fassen. Vorschlag: Die Begründung mit „Kleinstunternehmen“ ganz entfernen und nur sagen, dass die Webseite die Anforderungen von BFSG und WCAG 2.2 AA umsetzt.
-- [ ] Den folgenden Absatz anpassen: „Wir setzen die Anforderungen trotzdem freiwillig um …“ passt ohne die Kleinstunternehmen-Begründung nicht mehr.
-- [ ] Test `frontend/app/routes/barrierefreiheit.test.tsx` anpassen.
-- [ ] Rechtstext: im Commit und in `OFFENE-PUNKTE.md` als „rechtlich prüfen“ markieren.
+- [x] `frontend/app/routes/barrierefreiheit.tsx` Z. 81–85, Abschnitt `rechtsrahmen`. Der Absatz begründet gerade, dass das BFSG als Kleinstunternehmen nicht gilt. Wenn das Unternehmen wächst, fällt diese Begründung weg. Deshalb nicht nur die Zahl streichen, sondern den Absatz neutral fassen. Vorschlag: Die Begründung mit „Kleinstunternehmen“ ganz entfernen und nur sagen, dass die Webseite die Anforderungen von BFSG und WCAG 2.2 AA umsetzt.
+- [x] Den folgenden Absatz anpassen: „Wir setzen die Anforderungen trotzdem freiwillig um …“ passt ohne die Kleinstunternehmen-Begründung nicht mehr.
+- [x] Test `frontend/app/routes/barrierefreiheit.test.tsx` anpassen.
+- [x] Rechtstext: im Commit und in `OFFENE-PUNKTE.md` als „rechtlich prüfen“ markieren.
 
 #### A5. Mehrsprachigkeit: Deutsch, Russisch, Englisch, Niederländisch, Türkisch, Arabisch
 
