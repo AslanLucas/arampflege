@@ -1,34 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { expectNoAxeViolations, expectNoHorizontalScroll, tabTo } from "./helpers";
 
-// Playwright builds with I18N_DRAFTS=1, so the English draft pages exist here.
-
-const englishPages = [
-  "/en/",
-  "/en/leistungen",
-  "/en/leistungen/grundpflege",
-  "/en/einsatzgebiet",
-  "/en/ueber-uns",
-  "/en/karriere",
-  "/en/karriere/pflegefachkraft",
-  "/en/karriere/bewerben",
-  "/en/kontakt",
-  "/en/impressum",
-];
-
-for (const path of englishPages) {
-  test(`${path} is English, accessible and kept out of search engines`, async ({ page }) => {
-    await page.goto(path);
-
-    await expect(page.locator("html")).toHaveAttribute("lang", "en");
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-    // Markers for German terms are rendered, never shown as text.
-    await expect(page.locator("body")).not.toContainText("{de:");
-    await expectNoAxeViolations(page);
-    await expectNoHorizontalScroll(page);
-  });
-}
+// Playwright builds with I18N_DRAFTS=1, so the draft pages exist here. Every page in every
+// language (axe, scrolling, keyboard, header widths) is checked in languages.spec.ts.
 
 test("German care terms in English text are marked as German", async ({ page }) => {
   await page.goto("/en/leistungen/grundpflege");
@@ -60,7 +34,6 @@ for (const [code, note] of Object.entries(germanOnlyNotes)) {
       await expect(german).toHaveAttribute("dir", "ltr");
       await expect(german.getByRole("heading", { level: 1 })).toBeVisible();
       await expect(page.getByRole("navigation", { name: /./ }).locator('[aria-current="page"] [lang="de"]')).toHaveCount(1);
-      await expectNoAxeViolations(page);
     }
   });
 }
@@ -80,8 +53,8 @@ test.describe("Language switcher", () => {
   test("switches to the same page in another language with the keyboard only", async ({ page }) => {
     await page.goto("/leistungen/grundpflege");
     const summary = page.locator("summary:visible");
-    // The visible text is part of the name: "DE" on phones, the globe only from 360 to 383 px
-    // (so the phone number fits), the full name from 640 px.
+    // The visible text is part of the name: "DE" on phones, the globe only from 360 to 431 px
+    // (so the phone number and the logo fit), the full name from 640 px.
     const width = page.viewportSize()?.width ?? 0;
     const showsCode = width < 640 && (width < 360 || width >= 432);
     await expect(summary).toHaveAccessibleName(showsCode ? "Sprache: DE" : "Sprache: Deutsch");
@@ -250,61 +223,20 @@ test("the English contact form sends its language and shows server errors in Eng
   expect(body).toMatchObject({ language: "en" });
 });
 
-// Dutch, Turkish, Russian (phase 5) and Arabic (phase 6) drafts: a sample of every page type, including the forms.
+// German terms in the other translations, shown in the heading of a service page.
 const draftLanguages = [
   { code: "nl", service: "Basiszorg (Grundpflege)" },
   { code: "tr", service: "Temel bakım (Grundpflege)" },
   { code: "ru", service: "Базовый уход (Grundpflege)" },
   { code: "ar", service: "الرعاية الأساسية (Grundpflege)" },
 ];
-const samplePaths = ["/", "/leistungen/grundpflege", "/einsatzgebiet", "/karriere/pflegefachkraft", "/karriere/bewerben", "/kontakt"];
-
 for (const { code, service } of draftLanguages) {
-  for (const path of samplePaths) {
-    const url = `/${code}${path}`;
-    test(`${url} is in its language, accessible and kept out of search engines`, async ({ page }, testInfo) => {
-      await page.goto(url);
-
-      await expect(page.locator("html")).toHaveAttribute("lang", code);
-      await expect(page.locator("html")).toHaveAttribute("dir", code === "ar" ? "rtl" : "ltr");
-      await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
-      await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-      await expect(page.locator("body")).not.toContainText("{de:");
-      await expectNoAxeViolations(page);
-      await expectNoHorizontalScroll(page);
-
-      if (testInfo.project.name === "desktop") {
-        // 200 % zoom on a 1280 px wide window leaves a 640 CSS px wide viewport.
-        await page.setViewportSize({ width: 640, height: 400 });
-        await expectNoHorizontalScroll(page);
-      }
-    });
-  }
-
   test(`German care terms in ${code} text are marked as German`, async ({ page }) => {
     await page.goto(`/${code}/leistungen/grundpflege`);
 
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(service);
     await expect(page.getByRole("heading", { level: 1 }).locator('span[lang="de"]')).toHaveText("Grundpflege");
   });
-
-  // The longest labels must neither wrap the desktop navigation nor push the header off small phones.
-  for (const width of [320, 360, 1152, 1280]) {
-    test(`the ${code} header fits at ${String(width)} px`, async ({ page }, testInfo) => {
-      test.skip(testInfo.project.name !== "desktop", "Sets its own width");
-      await page.setViewportSize({ width, height: 800 });
-      await page.goto(`/${code}/`);
-
-      await expectNoHorizontalScroll(page);
-      if (width >= 1152) {
-        const links = page.locator("#hauptnavigation").getByRole("link");
-        const tops = await links.evaluateAll((elements) => elements.map((element) => element.getBoundingClientRect().top));
-        expect(new Set(tops).size, "main navigation on one line").toBe(1);
-      }
-      const banner = await page.getByRole("banner").boundingBox();
-      expect(banner?.width ?? 0).toBeLessThanOrEqual(width);
-    });
-  }
 }
 
 test.describe("Language hint for a Turkish browser", () => {
