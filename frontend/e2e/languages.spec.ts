@@ -181,18 +181,23 @@ async function mockApi<T>(page: Page, url: string, read: (request: import("@play
   };
 }
 
-// The header at the widths where its layout changes (A12), in all six languages. It sets its own
-// widths, so the desktop project is enough.
-const headerWidths = [320, 360, 384, 414, 432, 480, 640, 768, 1024, 1152, 1280, 1366];
+// The header in all six languages (A12): 320 and 360 px, then every 16 px from 384 to 1366 px. From
+// 384 to 683 px this also covers 200 % zoom in a window of 768 to 1366 px. It sets its own widths,
+// so the desktop project is enough.
+const headerWidths = [320, 360, ...Array.from({ length: 62 }, (_, step) => 384 + step * 16), 1366];
+const desktopFrom = 1152;
 
 for (const [code, dictionary] of [["de", de] as const, ...languages]) {
   test(`the ${code} header fits from 320 to 1366 px`, async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== "desktop", "Sets its own widths");
-    test.slow(); // twelve page loads in one test
+    test.slow(); // 64 widths in one test
+    await page.setViewportSize({ width: headerWidths[0] ?? 320, height: 800 });
+    await page.goto(code === "de" ? "/" : `/${code}/`);
+    await page.evaluate(() => document.fonts.ready);
+    const heights = new Map<number, number>();
+
     for (const width of headerWidths) {
       await page.setViewportSize({ width, height: 800 });
-      await page.goto(code === "de" ? "/" : `/${code}/`);
-      await page.evaluate(() => document.fonts.ready);
 
       await expectNoHorizontalScroll(page);
       const layout = await page.evaluate(() => {
@@ -216,21 +221,33 @@ for (const [code, dictionary] of [["de", de] as const, ...languages]) {
         const hit = (a: DOMRect, b: DOMRect) =>
           a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
         return {
+          height: header.getBoundingClientRect().height,
           wordmarkCollides: wordBoxes.some((word) => controls.some((control) => hit(word, control))),
           navCollides: links.some((link) => controls.some((control) => hit(link, control)) || wordBoxes.some((word) => hit(link, word))),
           navLines: new Set(links.map((link) => Math.round(link.top))).size,
           navLinks: links.length,
         };
       });
+      heights.set(width, layout.height);
       const where = `${code} at ${String(width)} px`;
       expect(layout.wordmarkCollides, `${where}: logo text runs into a control`).toBe(false);
       expect(layout.navCollides, `${where}: navigation runs into the logo or a control`).toBe(false);
-      if (width >= 1152) {
+      if (width >= desktopFrom) {
         expect(layout.navLinks, where).toBe(5);
         expect(layout.navLines, `${where}: navigation on one line`).toBe(1);
       } else {
         await expect(page.getByRole("button", { name: dictionary.ui.header.menu }), where).toBeVisible();
       }
+    }
+
+    // A wrapping line makes the header taller. From 768 px it is never taller than at the widest width
+    // of the same layout (the desktop header grows a little with the width, the compact one is fixed).
+    const widest = (from: number, to: number) => Math.max(...headerWidths.filter((width) => width >= from && width < to));
+    const reference = { compact: heights.get(widest(768, desktopFrom)) ?? 0, desktop: heights.get(widest(desktopFrom, Infinity)) ?? 0 };
+    for (const [width, height] of heights) {
+      if (width < 768) continue;
+      const limit = width < desktopFrom ? reference.compact : reference.desktop;
+      expect(height, `${code} at ${String(width)} px: header taller than at the widest width`).toBeLessThanOrEqual(limit + 1);
     }
   });
 }

@@ -409,6 +409,8 @@ Titel und Aufgaben bleiben.
 
 **Stand 2026-12-06:** Umschaltpunkt für Header und mobile Kontaktleiste auf 72rem (1152 px) verschoben, gemessen ab etwa 1120 px passt die Navigation in eine Zeile. Geprüft auf Deutsch von 768 bis 1376 px und bei 200 % Zoom. Nach A5 mit Sprachwahl und allen Sprachen erneut prüfen.
 
+**Stand 2026-12-06 (nach A5):** Playwright-Test `the <Sprache> header fits` in `frontend/e2e/languages.spec.ts`: alle sechs Sprachen mit Sprachwahl, 320 und 360 px, dann 384 bis 1366 px in 16-px-Schritten (384–683 px entspricht 200 % Zoom bei 768–1366 px). Prüft waagerechtes Scrollen, Überschneidungen, Navigation in einer Zeile ab 1152 px und ab 768 px die Höhe des Headers. Alles grün.
+
 - [x] Der Umschaltpunkt zwischen Menü-Button und Desktop-Navigation liegt in `frontend/app/components/SiteHeader/SiteHeader.module.css` Z. 289 bei `@media (min-width: 60rem)`. Weitere Stellen mit derselben Grenze:
   - Z. 342 (`60rem … 79.99rem`, schmaler Button)
   - Z. 266 (`40rem`, Telefonnummer und Button)
@@ -417,7 +419,7 @@ Titel und Aufgaben bleiben.
   - `home.module.css` Z. 264 für das Startbild
 
   Die Grenzen so anheben, dass die Navigation nie umbricht. Wahrscheinlich 64–75rem, ausprobieren. Dabei einheitlich bleiben: Eine Grenze für Header und mobile Kontaktleiste sollte als Token oder Custom Media gepflegt werden, nicht an fünf Stellen.
-- [ ] Prüfen bei allen Breiten von 768 bis 1366 px in 16-px-Schritten:
+- [x] Prüfen bei allen Breiten von 768 bis 1366 px in 16-px-Schritten:
   - in jeder Sprache, besonders der längsten (vermutlich ru oder nl)
   - in Arabisch (RTL)
   - bei 200 % Zoom
