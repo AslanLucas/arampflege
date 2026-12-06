@@ -3,6 +3,8 @@ import { site } from "../../content/site";
 import { ArrowLink } from "../ArrowLink/ArrowLink";
 import { ClockIcon, MailIcon, MapPinIcon, PhoneIcon } from "../Icon/icons";
 import { PostalAddress } from "../PostalAddress/PostalAddress";
+import { useDictionary } from "../../i18n/useDictionary";
+import { fill, fillNodes } from "../../i18n/format";
 import styles from "./ContactPanel.module.css";
 
 function CardTitle({ icon, children }: { icon: ReactNode; children: ReactNode }) {
@@ -18,28 +20,31 @@ function CardTitle({ icon, children }: { icon: ReactNode; children: ReactNode })
 
 /** Every way to reach the office, stacked as cards; the static map needs no third-party request. */
 export function ContactPanel() {
+  const { common, siteTexts, ui } = useDictionary();
+  const text = ui.contactPanel;
+
   return (
     <div className={styles.panel}>
       <div className={styles.phoneCard} data-surface="brand">
-        <CardTitle icon={<PhoneIcon size={18} />}>Telefon</CardTitle>
+        <CardTitle icon={<PhoneIcon size={18} />}>{text.phone}</CardTitle>
         <a href={site.phone.href} className={styles.bigPhone}>
-          {site.phone.display}
-          {" "}
-          <span className="visually-hidden">anrufen</span>
+          {fillNodes(common.callNumber, { phone: site.phone.display }, (part) => (
+            <span className="visually-hidden">{part}</span>
+          ))}
         </a>
-        <p className={styles.cardText}>Erreichbar {site.officeHours}</p>
+        <p className={styles.cardText}>{fill(text.reachable, { hours: siteTexts.officeHours })}</p>
       </div>
 
       <div className={styles.card}>
-        <CardTitle icon={<MailIcon size={18} />}>E-Mail</CardTitle>
+        <CardTitle icon={<MailIcon size={18} />}>{text.email}</CardTitle>
         <a href={site.email.href} className={styles.value}>
           {site.email.display}
         </a>
-        <p className={styles.cardText}>Wir melden uns {site.replyBy}.</p>
+        <p className={styles.cardText}>{fill(text.replyBy, { replyBy: siteTexts.replyBy })}</p>
       </div>
 
       <div className={styles.card}>
-        <CardTitle icon={<MapPinIcon size={18} />}>Adresse</CardTitle>
+        <CardTitle icon={<MapPinIcon size={18} />}>{text.address}</CardTitle>
         <PostalAddress />
         <figure className={styles.map}>
           <div className={styles.mapFrame}>
@@ -51,7 +56,7 @@ export function ContactPanel() {
                 height={480}
                 loading="lazy"
                 decoding="async"
-                alt={`Stadtplan von Gronau mit dem Standort ${site.address.street}`}
+                alt={fill(text.mapAlt, { street: site.address.street })}
                 className={styles.mapImage}
               />
             </picture>
@@ -60,20 +65,21 @@ export function ContactPanel() {
             </span>
           </div>
           <figcaption className={styles.attribution}>
-            Kartendaten ©{" "}
-            <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>
+            {fillNodes(ui.mapCredit, {
+              link: <a href="https://www.openstreetmap.org/copyright">{ui.mapCreditLink}</a>,
+            })}
           </figcaption>
         </figure>
         <a href={site.address.mapUrl} className={styles.mapLink}>
-          In Google Maps öffnen
+          {text.openInMaps}
         </a>
       </div>
 
       <div className={styles.card}>
-        <CardTitle icon={<ClockIcon size={18} />}>Bürozeiten</CardTitle>
+        <CardTitle icon={<ClockIcon size={18} />}>{text.officeHours}</CardTitle>
         <table className={styles.hours}>
           <tbody>
-            {site.officeHoursByDay.map(({ days, hours }) => (
+            {siteTexts.officeHoursByDay.map(({ days, hours }) => (
               <tr key={days}>
                 <th scope="row">{days}</th>
                 <td>{hours}</td>
@@ -84,10 +90,8 @@ export function ContactPanel() {
       </div>
 
       <div className={styles.area}>
-        <p>
-          Wir sind für Sie da in <strong>{site.serviceArea}</strong>.
-        </p>
-        <ArrowLink to="/einsatzgebiet">Einsatzgebiet ansehen</ArrowLink>
+        <p>{fillNodes(text.area, { area: <strong>{siteTexts.serviceArea}</strong> })}</p>
+        <ArrowLink to="/einsatzgebiet">{text.areaLink}</ArrowLink>
       </div>
     </div>
   );

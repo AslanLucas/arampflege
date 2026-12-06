@@ -7,12 +7,14 @@ import { Select } from "../../components/Form/Select";
 import { SubmitButton } from "../../components/Form/SubmitButton";
 import { TextArea } from "../../components/Form/TextArea";
 import { TextField } from "../../components/Form/TextField";
-import { services } from "../../content/services";
+import type { Service } from "../../content/services";
 import { site } from "../../content/site";
 import { useHydrated } from "../../hooks/useHydrated";
+import { fillNodes } from "../../i18n/format";
+import { useDictionary } from "../../i18n/useDictionary";
 import { useGetFormTokenQuery } from "../forms/formApi";
 import { CONSENT_LABEL, NoScriptNotice, PrivacyNotice } from "../forms/FormNotices";
-import { EMAIL_PATTERN, messages, PHONE_PATTERN } from "../forms/messages";
+import { EMAIL_PATTERN, PHONE_PATTERN, type ContactMessages } from "../forms/messages";
 import { toSubmissionErrors, type FieldErrors } from "../forms/submissionErrors";
 import { useForm } from "../forms/useForm";
 import { useCreateContactRequestMutation } from "./contactApi";
@@ -31,10 +33,12 @@ type Field = keyof typeof fieldIds;
 const REACH_HINT_ID = "kontakt-erreichbarkeit-hinweis";
 
 /** Values match the allowed topics in the backend's CreateContactRequest. */
-export const topicOptions = [
-  ...services.map((service) => ({ value: service.slug, label: service.name })),
-  { value: "sonstiges", label: "Etwas anderes" },
-];
+export function topicOptions(services: Service[], otherLabel: string) {
+  return [
+    ...services.map((service) => ({ value: service.slug, label: service.name })),
+    { value: "sonstiges", label: otherLabel },
+  ];
+}
 
 const initialValues = {
   name: "",
@@ -48,7 +52,7 @@ const initialValues = {
 
 type Values = typeof initialValues;
 
-function validate(values: Values): FieldErrors {
+function validate(values: Values, messages: ContactMessages): FieldErrors {
   const errors: FieldErrors = {};
   const name = values.name.trim();
   const phone = values.phone.trim();
@@ -69,6 +73,9 @@ function validate(values: Values): FieldErrors {
 
 export function ContactForm() {
   const hydrated = useHydrated();
+  const { forms, services, ui } = useDictionary();
+  const text = forms.contact;
+  const { messages } = text;
   const {
     values,
     setValue,
@@ -89,7 +96,7 @@ export function ContactForm() {
     if (inFlight.current) {
       return;
     }
-    const errors = validate(values);
+    const errors = validate(values, messages);
     if (Object.keys(errors).length > 0) {
       showErrors(errors);
       return;
@@ -115,7 +122,7 @@ export function ContactForm() {
       }).unwrap();
       markSubmitted();
     } catch (error) {
-      const { fields, form: formMessage } = toSubmissionErrors(error);
+      const { fields, form: formMessage } = toSubmissionErrors(error, messages);
       showErrors(fields, formMessage);
       void refetchToken();
     } finally {
@@ -127,12 +134,10 @@ export function ContactForm() {
     return (
       <div className={styles.confirmation}>
         <h2 ref={confirmationRef} tabIndex={-1}>
-          Danke, wir haben Ihre Nachricht erhalten
+          {text.thanks}
         </h2>
-        <p>Wir melden uns {site.replyBy}.</p>
-        <p>
-          Wenn es dringend ist, rufen Sie uns direkt an: <a href={site.phone.href}>{site.phone.display}</a>
-        </p>
+        <p>{text.replyBy}</p>
+        <p>{fillNodes(text.urgent, { phone: <a href={site.phone.href}>{site.phone.display}</a> })}</p>
       </div>
     );
   }
@@ -161,7 +166,7 @@ export function ContactForm() {
       <TextField
         id={fieldIds.name}
         name="name"
-        label="Ihr Name"
+        label={text.name}
         requirement="required"
         autoComplete="name"
         maxLength={100}
@@ -172,15 +177,15 @@ export function ContactForm() {
         }}
       />
       <fieldset className={styles.fieldset}>
-        <legend className={styles.label}>Wie erreichen wir Sie?</legend>
+        <legend className={styles.label}>{text.reachLegend}</legend>
         <p id={REACH_HINT_ID} className={styles.hint}>
-          Telefonnummer oder E-Mail-Adresse genügt.
+          {text.reachHint}
         </p>
         <div className={styles.row}>
           <TextField
             id={fieldIds.phone}
             name="phone"
-            label="Telefonnummer"
+            label={text.phone}
             requirement="none"
             describedBy={REACH_HINT_ID}
             type="tel"
@@ -195,7 +200,7 @@ export function ContactForm() {
           <TextField
             id={fieldIds.email}
             name="email"
-            label="E-Mail-Adresse"
+            label={text.email}
             requirement="none"
             describedBy={REACH_HINT_ID}
             type="email"
@@ -212,10 +217,10 @@ export function ContactForm() {
       <Select
         id={fieldIds.topic}
         name="topic"
-        label="Wie können wir Ihnen helfen?"
+        label={text.topic}
         requirement="optional"
-        placeholder="Bitte wählen"
-        options={topicOptions}
+        placeholder={text.topicPlaceholder}
+        options={topicOptions(services, text.topicOther)}
         value={values.topic}
         error={fieldErrors.topic}
         onChange={(value) => {
@@ -225,9 +230,9 @@ export function ContactForm() {
       <TextArea
         id={fieldIds.message}
         name="message"
-        label="Ihre Nachricht"
+        label={text.message}
         requirement="required"
-        hint="Bitte schreiben Sie keine ausführlichen Angaben zu Diagnosen. Einzelheiten besprechen wir persönlich mit Ihnen."
+        hint={text.messageHint}
         maxLength={2000}
         value={values.message}
         error={fieldErrors.message}
@@ -244,7 +249,7 @@ export function ContactForm() {
           setValue("consent", checked);
         }}
       >
-        {CONSENT_LABEL} (Pflichtangabe)
+        {CONSENT_LABEL} ({ui.form.required})
       </Checkbox>
       <Honeypot
         value={values.website}
@@ -254,7 +259,7 @@ export function ContactForm() {
       />
 
       <PrivacyNotice />
-      <SubmitButton label="Nachricht senden" busy={isLoading} ready={hydrated} />
+      <SubmitButton label={text.submit} busy={isLoading} ready={hydrated} />
     </form>
   );
 }

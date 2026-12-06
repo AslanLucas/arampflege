@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { jobs } from "../app/content/jobs";
+import { jobs } from "../app/i18n/de/jobs";
 import { expectNoAxeViolations, tabTo } from "./helpers";
 
 const pdf = { name: "lebenslauf.pdf", mimeType: "application/pdf", buffer: Buffer.from("%PDF-1.7\nTest\n%%EOF") };

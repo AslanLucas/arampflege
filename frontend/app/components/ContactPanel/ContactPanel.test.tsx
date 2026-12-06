@@ -2,6 +2,7 @@ import { render, screen, within } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
 import { describe, expect, it } from "vitest";
 import { site } from "../../content/site";
+import { de } from "../../i18n/de";
 import { ContactPanel } from "./ContactPanel";
 
 function renderPanel() {
@@ -32,6 +33,6 @@ describe("ContactPanel", () => {
     renderPanel();
 
     const rows = within(screen.getByRole("table")).getAllByRole("rowheader").map((cell) => cell.textContent);
-    expect(rows).toEqual(site.officeHoursByDay.map(({ days }) => days));
+    expect(rows).toEqual(de.siteTexts.officeHoursByDay.map(({ days }) => days));
   });
 });

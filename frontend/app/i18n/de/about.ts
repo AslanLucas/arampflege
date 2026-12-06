@@ -1,4 +1,5 @@
-import { site } from "./site";
+import { site } from "../../content/site";
+import { siteTexts } from "./site";
 
 // Texts from the client (2026-10-22), lightly edited for readability. The motto is the only
 // exception to the phrase rules in docs/CONTENT.md.
@@ -12,7 +13,7 @@ export const about = {
     { title: "Ein Team, das sich Zeit nimmt", text: "Für die Pflege und für Ihre Fragen." },
     {
       title: "Persönlich erreichbar",
-      text: `Im Büro und am Telefon ${site.officeHours}.`,
+      text: `Im Büro und am Telefon ${siteTexts.officeHours}.`,
     },
   ],
   team: "Unser Team besteht aus erfahrenen, examinierten Pflegefachkräften. Eine qualifizierte Pflegedienstleitung sorgt für Qualität und Sicherheit in der Versorgung.",

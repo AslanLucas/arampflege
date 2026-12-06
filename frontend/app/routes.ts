@@ -1,6 +1,7 @@
 import { index, route, type RouteConfig, type RouteConfigEntry } from "@react-router/dev/routes";
-import { jobs } from "./content/jobs";
-import { services } from "./content/services";
+// Slugs are the same in every language; German is the source.
+import { jobs } from "./i18n/de/jobs";
+import { services } from "./i18n/de/services";
 import { defaultLocale, publishedLocales, type Locale } from "./i18n/locales";
 
 // Every published language gets the same pages: German without a prefix, the others under

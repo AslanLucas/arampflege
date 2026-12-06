@@ -1,3 +1,4 @@
+import { useDictionary } from "../../i18n/useDictionary";
 import styles from "./SkipLink.module.css";
 
 type SkipLinkProps = {
@@ -5,9 +6,11 @@ type SkipLinkProps = {
 };
 
 export function SkipLink({ targetId }: SkipLinkProps) {
+  const { ui } = useDictionary();
+
   return (
     <a href={`#${targetId}`} className={styles.skipLink}>
-      Zum Inhalt springen
+      {ui.skipLink}
     </a>
   );
 }

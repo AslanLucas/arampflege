@@ -6,8 +6,8 @@ import { site } from "../content/site";
 import { pageMeta } from "../meta";
 import type { Route } from "./+types/impressum";
 
-export const meta: Route.MetaFunction = ({ location }) =>
-  pageMeta("Impressum", `Impressum der ${site.legalName}, ${site.address.postalCodeAndCity}.`, location.pathname);
+export const meta: Route.MetaFunction = (args) =>
+  pageMeta(args, "Impressum", `Impressum der ${site.legalName}, ${site.address.postalCodeAndCity}.`);
 
 export default function Impressum() {
   return (

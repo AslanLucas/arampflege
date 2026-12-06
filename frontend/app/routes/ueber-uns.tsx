@@ -7,23 +7,21 @@ import { CheckIcon } from "../components/Icon/icons";
 import { LottieScene } from "../components/LottieScene/LottieScene";
 import { PhotoPlaceholder } from "../components/PhotoPlaceholder/PhotoPlaceholder";
 import { Reveal } from "../components/Reveal/Reveal";
-import { about } from "../content/about";
-import { site } from "../content/site";
 import { useReveal } from "../hooks/useReveal";
 import { cx } from "../utils/cx";
-import { pageMeta } from "../meta";
+import { useDictionary } from "../i18n/useDictionary";
+import { metaDictionary, pageMeta } from "../meta";
 import type { Route } from "./+types/ueber-uns";
 import styles from "./ueber-uns.module.css";
 
-export const meta: Route.MetaFunction = ({ location }) =>
-  pageMeta(
-    "Über uns",
-    `${site.legalName}: ambulanter Pflegedienst aus Gronau für Gronau, Epe und Umgebung.`,
-    location.pathname,
-  );
+export const meta: Route.MetaFunction = (args) => {
+  const text = metaDictionary(args).pages.about;
+  return pageMeta(args, text.title, text.description);
+};
 
 function Promises() {
   const ref = useReveal<HTMLUListElement>();
+  const { about } = useDictionary();
   return (
     <ul ref={ref} className={styles.promises}>
       {about.promises.map((promise, index) => (
@@ -40,19 +38,22 @@ function Promises() {
 }
 
 export default function UeberUns() {
+  const { about, pages } = useDictionary();
+  const text = pages.about;
+
   return (
     <>
       <div className={styles.hero}>
         <Container className={styles.heroGrid}>
           <div>
-            <Breadcrumbs current="Über uns" />
-            <Eyebrow>{about.start} in Gronau</Eyebrow>
-            <h1 className={styles.title}>Über uns</h1>
+            <Breadcrumbs current={text.title} />
+            <Eyebrow>{text.eyebrow}</Eyebrow>
+            <h1 className={styles.title}>{text.title}</h1>
             <figure className={styles.motto}>
               <blockquote>
-                <p>„{about.motto}“</p>
+                <p>{text.motto}</p>
               </blockquote>
-              <figcaption>Leitsatz der {site.legalName}</figcaption>
+              <figcaption>{text.mottoCaption}</figcaption>
             </figure>
           </div>
           <LottieScene src="/animations/rollstuhl-spaziergang.json" width={500} height={350} className={styles.scene} />
@@ -62,7 +63,7 @@ export default function UeberUns() {
       <Container>
         <section aria-labelledby="wer-wir-sind" className={styles.intro}>
           <div>
-            <h2 id="wer-wir-sind">Wer wir sind</h2>
+            <h2 id="wer-wir-sind">{text.whoHeading}</h2>
             <p className={styles.lead}>{about.lead}</p>
             <p>{about.text}</p>
           </div>
@@ -72,7 +73,7 @@ export default function UeberUns() {
         </section>
 
         <section aria-labelledby="worauf-verlassen" className={styles.section}>
-          <h2 id="worauf-verlassen">Worauf Sie sich verlassen können</h2>
+          <h2 id="worauf-verlassen">{text.promisesHeading}</h2>
           <Promises />
         </section>
 
@@ -81,16 +82,13 @@ export default function UeberUns() {
             <PhotoPlaceholder motif={about.teamPhoto} ratio="3 / 2" />
           </Reveal>
           <div>
-            <h2 id="unser-team">Unser Team</h2>
+            <h2 id="unser-team">{text.teamHeading}</h2>
             <p className={styles.lead}>{about.team}</p>
           </div>
         </section>
 
         <div className={styles.prompt}>
-          <ContactPrompt
-            title="Lernen Sie uns kennen"
-            text="Rufen Sie uns an. Wir nehmen uns Zeit für Ihre Fragen und besprechen mit Ihnen, welche Unterstützung Sie brauchen."
-          />
+          <ContactPrompt title={text.promptTitle} text={text.promptText} />
         </div>
       </Container>
     </>

@@ -3,15 +3,16 @@ import { Breadcrumbs } from "../components/Breadcrumbs/Breadcrumbs";
 import { Container } from "../components/Container/Container";
 import { PostalAddress } from "../components/PostalAddress/PostalAddress";
 import { site } from "../content/site";
+import { useDictionary } from "../i18n/useDictionary";
 import { pageMeta } from "../meta";
 import type { Route } from "./+types/barrierefreiheit";
 import styles from "./legalPage.module.css";
 
-export const meta: Route.MetaFunction = ({ location }) =>
+export const meta: Route.MetaFunction = (args) =>
   pageMeta(
+    args,
     "Erklärung zur Barrierefreiheit",
     `Wie barrierefrei die Webseite der ${site.legalName} ist, welche Barrieren es noch gibt und wie Sie uns erreichen.`,
-    location.pathname,
   );
 
 // Self-assessment of 2026-10-23 against WCAG 2.2 AA. Keep the known barriers in sync with the
@@ -45,6 +46,8 @@ function Section({ id, children }: { id: SectionId; children: ReactNode }) {
 }
 
 export default function Barrierefreiheit() {
+  const { siteTexts } = useDictionary();
+
   return (
     <Container className={styles.page}>
       <Breadcrumbs current="Erklärung zur Barrierefreiheit" />
@@ -196,7 +199,7 @@ export default function Barrierefreiheit() {
       <Section id="feedback">
         <p>
           Ist Ihnen eine Barriere aufgefallen, oder brauchen Sie einen Inhalt in einer anderen Form? Schreiben Sie uns
-          oder rufen Sie an. Wir antworten {site.replyBy}.
+          oder rufen Sie an. Wir antworten {siteTexts.replyBy}.
         </p>
         <PostalAddress />
         <p>

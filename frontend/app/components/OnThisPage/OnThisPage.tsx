@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useDictionary } from "../../i18n/useDictionary";
 import styles from "./OnThisPage.module.css";
 
 export type PageSection = {
@@ -43,11 +44,12 @@ function useActiveSection(ids: string[]) {
 
 export function OnThisPage({ sections }: OnThisPageProps) {
   const active = useActiveSection(sections.map((section) => section.id));
+  const { ui } = useDictionary();
 
   return (
     <nav aria-labelledby="auf-dieser-seite" className={styles.nav}>
       <h2 id="auf-dieser-seite" className={styles.title}>
-        Auf dieser Seite
+        {ui.onThisPage}
       </h2>
       <ul className={styles.list}>
         {sections.map((section) => (

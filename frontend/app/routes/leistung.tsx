@@ -12,37 +12,28 @@ import { CheckIcon, PhoneIcon } from "../components/Icon/icons";
 import { OnThisPage, type PageSection } from "../components/OnThisPage/OnThisPage";
 import { ServiceList } from "../components/ServiceList/ServiceList";
 import { ServicePhoto } from "../components/ServicePhoto/ServicePhoto";
-import { contactFormLink } from "../content/navigation";
-import { serviceBySlug, services, type Service } from "../content/services";
+import { serviceBySlug, type Service } from "../content/services";
 import { site } from "../content/site";
 import { useReveal } from "../hooks/useReveal";
-import { pageMeta } from "../meta";
+import { fill } from "../i18n/format";
+import { useDictionary } from "../i18n/useDictionary";
+import { metaDictionary, pageMeta } from "../meta";
 import type { Route } from "./+types/leistung";
 import styles from "./leistung.module.css";
 
-const sections = {
-  audience: { id: "fuer-wen", label: "Für wen diese Leistung gedacht ist" },
-  scope: { id: "leistungsumfang", label: "Was wir übernehmen" },
-  costs: { id: "kosten", label: "Wer die Kosten trägt" },
-  application: { id: "antrag", label: "So beantragen Sie die Leistung" },
-} satisfies Record<string, PageSection>;
-
 // routes.ts registers this module once per service, so every path has a matching service.
-function serviceAt(pathname: string): Service {
-  const service = serviceBySlug(pathname.split("/").filter(Boolean).pop());
+function serviceAt(services: Service[], pathname: string): Service {
+  const service = serviceBySlug(services, pathname.split("/").filter(Boolean).pop());
   if (!service) {
     throw new Error(`No service for path ${pathname}`);
   }
   return service;
 }
 
-export const meta: Route.MetaFunction = ({ location }) => {
-  const service = serviceAt(location.pathname);
-  return pageMeta(
-    service.name,
-    `${service.summary} Ambulante Pflege in ${site.serviceArea}.`,
-    location.pathname,
-  );
+export const meta: Route.MetaFunction = (args) => {
+  const { pages, services } = metaDictionary(args);
+  const service = serviceAt(services, args.location.pathname);
+  return pageMeta(args, service.name, fill(pages.service.description, { summary: service.summary }));
 };
 
 type ContentSectionProps = {
@@ -91,7 +82,15 @@ function Timeline({ steps }: { steps: string[] }) {
 }
 
 export default function Leistung() {
-  const service = serviceAt(useLocation().pathname);
+  const { common, navigation, pages, services } = useDictionary();
+  const text = pages.service;
+  const sections = {
+    audience: { id: "fuer-wen", label: text.sections.audience },
+    scope: { id: "leistungsumfang", label: text.sections.scope },
+    costs: { id: "kosten", label: text.sections.costs },
+    application: { id: "antrag", label: text.sections.application },
+  } satisfies Record<string, PageSection>;
+  const service = serviceAt(services, useLocation().pathname);
   const position = services.indexOf(service) + 1;
   const otherServices = services.filter((candidate) => candidate.slug !== service.slug);
 
@@ -100,16 +99,16 @@ export default function Leistung() {
       <div className={styles.hero}>
         <Container className={styles.heroGrid}>
           <div className={styles.heroText}>
-            <Breadcrumbs trail={[{ label: "Leistungen", to: "/leistungen" }]} current={service.name} />
-            <Eyebrow>{`Leistung ${String(position)} von ${String(services.length)}`}</Eyebrow>
+            <Breadcrumbs trail={[{ label: pages.services.title, to: "/leistungen" }]} current={service.name} />
+            <Eyebrow>{fill(text.position, { position, count: services.length })}</Eyebrow>
             <h1 className={styles.title}>{service.name}</h1>
             <p className={styles.lead}>{service.summary}</p>
             <div className={styles.actions}>
               <ButtonLink to={site.phone.href}>
                 <PhoneIcon />
-                {site.phone.display} anrufen
+                {fill(common.callNumber, { phone: site.phone.display })}
               </ButtonLink>
-              <ArrowLink to={contactFormLink.to}>{contactFormLink.label}</ArrowLink>
+              <ArrowLink to={navigation.contactForm.to}>{navigation.contactForm.label}</ArrowLink>
             </div>
           </div>
           {service.heroAnimation ? (
@@ -123,7 +122,7 @@ export default function Leistung() {
       </div>
 
       <Container>
-        <dl className={styles.facts} aria-label="Auf einen Blick">
+        <dl className={styles.facts} aria-label={text.factsLabel}>
           {service.facts.map((fact) => (
             <div key={fact.label}>
               <dt>{fact.label}</dt>
@@ -157,16 +156,13 @@ export default function Leistung() {
             </ContentSection>
 
             <div className={styles.prompt}>
-              <ContactPrompt
-                title={`Sprechen Sie mit uns über ${service.name}`}
-                text="Rufen Sie uns an. Wir klären mit Ihnen, welche Unterstützung passt und wer die Kosten trägt."
-              />
+              <ContactPrompt title={fill(text.promptTitle, { name: service.name })} text={text.promptText} />
             </div>
           </div>
         </div>
 
         <section aria-labelledby="weitere-leistungen" className={styles.more}>
-          <h2 id="weitere-leistungen">Weitere Leistungen</h2>
+          <h2 id="weitere-leistungen">{text.more}</h2>
           <ServiceList services={otherServices} headingLevel="h3" showPhotos />
         </section>
       </Container>

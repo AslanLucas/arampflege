@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
-import { servicePath, services } from "../app/content/services";
+import { servicePath } from "../app/content/services";
+import { services } from "../app/i18n/de/services";
 import { tabTo } from "./helpers";
 
 const service = services.find((candidate) => candidate.slug === "behandlungspflege") ?? services[0];

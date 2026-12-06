@@ -1,6 +1,7 @@
 import { applyPath, type Job } from "../../content/jobs";
 import { Breadcrumbs } from "../Breadcrumbs/Breadcrumbs";
 import { ButtonLink } from "../ButtonLink/ButtonLink";
+import { useDictionary } from "../../i18n/useDictionary";
 import styles from "./JobPosting.module.css";
 
 type JobPostingProps = {
@@ -25,9 +26,11 @@ function Section({ id, title, items, fallback }: { id: string; title: string; it
 }
 
 export function JobPosting({ job }: JobPostingProps) {
+  const text = useDictionary().ui.jobPosting;
+
   return (
     <div className={styles.posting}>
-      <Breadcrumbs trail={[{ label: "Karriere", to: "/karriere" }]} current={job.title} />
+      <Breadcrumbs trail={[{ label: text.careers, to: "/karriere" }]} current={job.title} />
       <h1>
         {job.title}
         {job.subtitle && (
@@ -41,35 +44,35 @@ export function JobPosting({ job }: JobPostingProps) {
       <p className={styles.intro}>{job.intro}</p>
       <dl className={styles.facts}>
         <div>
-          <dt>Umfang</dt>
+          <dt>{text.scope}</dt>
           <dd>{job.scope}</dd>
         </div>
         <div>
-          <dt>Ort</dt>
+          <dt>{text.location}</dt>
           <dd>{job.location}</dd>
         </div>
       </dl>
       <p>
-        <ButtonLink to={applyPath(job.slug)}>Auf diese Stelle bewerben</ButtonLink>
+        <ButtonLink to={applyPath(job.slug)}>{text.apply}</ButtonLink>
       </p>
 
       {job.draft && <p className={styles.note}>[[ENTWURF: Aufgaben und Voraussetzungen vom Kunden prüfen]]</p>}
-      <Section id="aufgaben" title="Deine Aufgaben" items={job.tasks} fallback="[[INHALT FEHLT: Aufgaben]]" />
+      <Section id="aufgaben" title={text.tasks} items={job.tasks} fallback="[[INHALT FEHLT: Aufgaben]]" />
       <Section
         id="voraussetzungen"
-        title="Was du mitbringst"
+        title={text.requirements}
         items={job.requirements}
         fallback="[[INHALT FEHLT: Voraussetzungen]]"
       />
       <Section
         id="angebot"
-        title="Was wir dir bieten"
+        title={text.offer}
         items={job.offer}
         fallback="[[INHALT FEHLT: Arbeitsbedingungen vom Kunden bestätigen]]"
       />
 
       <p className={styles.closing}>
-        <ButtonLink to={applyPath(job.slug)}>Auf diese Stelle bewerben</ButtonLink>
+        <ButtonLink to={applyPath(job.slug)}>{text.apply}</ButtonLink>
       </p>
     </div>
   );

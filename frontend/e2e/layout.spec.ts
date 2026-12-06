@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
-import { firstConsultationLink, legalNavigation, mainNavigation } from "../app/content/navigation";
-import { servicePath, services } from "../app/content/services";
+import { servicePath } from "../app/content/services";
+import { firstConsultationLink, legalNavigation, mainNavigation } from "../app/i18n/de/navigation";
+import { services } from "../app/i18n/de/services";
 import { expectNoAxeViolations, expectNoHorizontalScroll, isCompact, tabTo } from "./helpers";
 
 const pages = [

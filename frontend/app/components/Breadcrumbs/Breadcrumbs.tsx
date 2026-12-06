@@ -1,5 +1,6 @@
 import type { NavigationItem } from "../../content/navigation";
 import { LocaleLink } from "../LocaleLink/LocaleLink";
+import { useDictionary } from "../../i18n/useDictionary";
 import styles from "./Breadcrumbs.module.css";
 
 type BreadcrumbsProps = {
@@ -9,10 +10,12 @@ type BreadcrumbsProps = {
 };
 
 export function Breadcrumbs({ trail = [], current }: BreadcrumbsProps) {
+  const text = useDictionary().ui.breadcrumbs;
+
   return (
-    <nav aria-label="Sie sind hier" className={styles.breadcrumbs}>
+    <nav aria-label={text.label} className={styles.breadcrumbs}>
       <ol className={styles.list}>
-        {[{ label: "Start", to: "/" }, ...trail].map((item) => (
+        {[{ label: text.start, to: "/" }, ...trail].map((item) => (
           <li key={item.to} className={styles.item}>
             <LocaleLink to={item.to}>{item.label}</LocaleLink>
           </li>

@@ -1,5 +1,7 @@
 import type { Costs } from "../../content/services";
 import { formatDate } from "../../utils/formatDate";
+import { useLocaleData } from "../../i18n/useDictionary";
+import { fill, fillNodes } from "../../i18n/format";
 import styles from "./CostsInfo.module.css";
 
 type CostsInfoProps = {
@@ -8,19 +10,24 @@ type CostsInfoProps = {
 
 /** Cost information always shows its legal source and the date the client checked it. */
 export function CostsInfo({ costs }: CostsInfoProps) {
+  const { locale, dictionary } = useLocaleData();
+  const text = dictionary.ui.costs;
+
   return (
     <>
       {costs.text.map((paragraph) => (
         <p key={paragraph}>{paragraph}</p>
       ))}
       <p className={styles.source}>
-        Quelle: {costs.source}
-        {" · "}Stand:{" "}
-        {costs.checkedOn ? (
-          <time dateTime={costs.checkedOn}>{formatDate(costs.checkedOn)}</time>
-        ) : (
-          "[[INHALT FEHLT: Prüfdatum, vom Kunden freigegeben]]"
-        )}
+        {fill(text.source, { source: costs.source })}
+        {" · "}
+        {fillNodes(text.checkedOn, {
+          date: costs.checkedOn ? (
+            <time dateTime={costs.checkedOn}>{formatDate(costs.checkedOn, locale)}</time>
+          ) : (
+            "[[INHALT FEHLT: Prüfdatum, vom Kunden freigegeben]]"
+          ),
+        })}
       </p>
     </>
   );

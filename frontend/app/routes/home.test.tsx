@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
 import { describe, expect, it } from "vitest";
-import { services } from "../content/services";
+import { services } from "../i18n/de/services";
 import Home from "./home";
 
 function renderHome() {

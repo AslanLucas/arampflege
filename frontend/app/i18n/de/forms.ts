@@ -1,0 +1,87 @@
+// Texts of the contact form ("Sie") and the short application ("du", docs/CONTENT.md).
+// The error messages have the same wording as the backend (FormMessages.cs, ApplicationMessages.cs).
+
+import { site } from "../../content/site";
+import { siteTexts } from "./site";
+
+export const forms = {
+  contact: {
+    messages: {
+      nameRequired: "Bitte geben Sie Ihren Namen an.",
+      nameTooLong: "Bitte kürzen Sie Ihren Namen auf höchstens 100 Zeichen.",
+      phoneInvalid: "Bitte geben Sie eine Telefonnummer nur mit Ziffern an, zum Beispiel 0521\u00a0123456.",
+      phoneOrEmailRequired: "Bitte geben Sie eine Telefonnummer oder eine E-Mail-Adresse an.",
+      emailInvalid: "Bitte geben Sie eine vollständige E-Mail-Adresse an, zum Beispiel name@beispiel.de.",
+      topicInvalid: "Bitte wählen Sie ein Thema aus der Liste.",
+      messageRequired: "Bitte schreiben Sie uns kurz, worum es geht.",
+      messageTooLong: "Bitte kürzen Sie Ihre Nachricht auf höchstens 2000 Zeichen.",
+      consentRequired: "Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu.",
+      notReady: "Das Formular wird noch geladen. Bitte senden Sie es in einem Moment noch einmal.",
+      tooManyRequests: `Sie haben in kurzer Zeit mehrere Anfragen gesendet. Bitte versuchen Sie es später noch einmal oder rufen Sie uns an: ${site.phone.display}.`,
+      failed: `Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es noch einmal oder rufen Sie uns an: ${site.phone.display}.`,
+    },
+    name: "Ihr Name",
+    reachLegend: "Wie erreichen wir Sie?",
+    reachHint: "Telefonnummer oder E-Mail-Adresse genügt.",
+    phone: "Telefonnummer",
+    email: "E-Mail-Adresse",
+    topic: "Wie können wir Ihnen helfen?",
+    topicPlaceholder: "Bitte wählen",
+    topicOther: "Etwas anderes",
+    message: "Ihre Nachricht",
+    messageHint:
+      "Bitte schreiben Sie keine ausführlichen Angaben zu Diagnosen. Einzelheiten besprechen wir persönlich mit Ihnen.",
+    submit: "Nachricht senden",
+    thanks: "Danke, wir haben Ihre Nachricht erhalten",
+    replyBy: `Wir melden uns ${siteTexts.replyBy}.`,
+    urgent: "Wenn es dringend ist, rufen Sie uns direkt an: {phone}",
+  },
+  application: {
+    messages: {
+      positionRequired: "Bitte wähle eine Stelle oder „Initiativbewerbung“.",
+      nameRequired: "Bitte gib deinen Namen an.",
+      nameTooLong: "Bitte kürze deinen Namen auf höchstens 100 Zeichen.",
+      phoneRequired: "Bitte gib deine Telefonnummer an.",
+      phoneInvalid: "Bitte gib eine Telefonnummer nur mit Ziffern an, zum Beispiel 0521\u00a0123456.",
+      emailInvalid: "Bitte gib eine vollständige E-Mail-Adresse an, zum Beispiel name@beispiel.de.",
+      qualificationRequired: "Bitte wähle deine Qualifikation.",
+      messageTooLong: "Bitte kürze deine Nachricht auf höchstens 1000 Zeichen.",
+      resumeTooLarge: "Die Datei ist zu groß. Bitte wähle eine Datei mit höchstens 10\u00a0MB.",
+      resumeType: "Bitte lade deinen Lebenslauf als PDF, JPG oder PNG hoch.",
+      consentRequired: "Bitte stimme der Verarbeitung deiner Angaben zu.",
+      notReady: "Das Formular wird noch geladen. Bitte sende es in einem Moment noch einmal.",
+      tooManyRequests: `Du hast in kurzer Zeit mehrere Anfragen gesendet. Bitte versuche es später noch einmal oder ruf uns an: ${site.phone.display}.`,
+      failed: `Deine Bewerbung konnte nicht gesendet werden. Bitte versuche es noch einmal oder ruf uns an: ${site.phone.display}.`,
+    },
+    position: "Auf welche Stelle bewirbst du dich?",
+    positionOption: "{title}, {scope}",
+    initiative: "Initiativbewerbung",
+    initiativeOnly: "Du bewirbst dich ohne bestimmte Stellenanzeige (Initiativbewerbung).",
+    name: "Dein Name",
+    phone: "Telefonnummer",
+    phoneHint: "Wir melden uns zuerst telefonisch bei dir.",
+    email: "E-Mail-Adresse",
+    qualification: "Deine Qualifikation",
+    resume: "Lebenslauf",
+    resumeHint: "PDF, JPG oder PNG, höchstens 10\u00a0MB. Ein Foto vom Lebenslauf auf Papier genügt.",
+    message: "Nachricht",
+    messageHint: "Zum Beispiel, ab wann du anfangen kannst.",
+    submit: "Bewerbung senden",
+    thanks: "Danke, wir haben deine Bewerbung erhalten",
+    replyBy: `Wir melden uns ${siteTexts.replyBy} bei dir.`,
+    questions: "Fragen beantworten wir dir gern am Telefon: {phone}",
+  },
+  notices: {
+    privacy: {
+      sie: "Wir verwenden Ihre Angaben nur, um Ihre Anfrage zu bearbeiten, und löschen sie nach {days} Tagen.",
+      du: "Wir verwenden deine Angaben nur, um deine Bewerbung zu bearbeiten, und löschen sie nach {days} Tagen.",
+    },
+    privacyMore: "Mehr dazu in unserer {link}.",
+    privacyLink: "Datenschutzerklärung",
+    noScript: "Zum Absenden des Formulars wird JavaScript benötigt.",
+    noScriptPhone: {
+      sie: "Sie erreichen uns telefonisch:",
+      du: "Du erreichst uns telefonisch:",
+    },
+  },
+};

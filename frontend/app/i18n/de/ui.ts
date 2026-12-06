@@ -1,0 +1,81 @@
+// Texts of the shared components (header, footer, cards, form controls). Placeholders in braces
+// are filled in by fill()/fillNodes(); they may move within the sentence in a translation.
+
+export const ui = {
+  mapCredit: "Kartendaten © {link}",
+  mapCreditLink: "OpenStreetMap-Mitwirkende",
+  skipLink: "Zum Inhalt springen",
+  header: {
+    navigation: "Hauptnavigation",
+    menu: "Menü",
+  },
+  footer: {
+    contactHeading: "So erreichen Sie uns",
+    phone: "Telefon",
+    email: "E-Mail",
+    officeHours: "Bürozeiten",
+    pagesHeading: "Seiten",
+    legalHeading: "Rechtliches",
+    credit: "Designed by",
+  },
+  mobileContactBar: {
+    label: "Schnellkontakt",
+    call: "Anrufen",
+  },
+  breadcrumbs: {
+    label: "Sie sind hier",
+    start: "Start",
+  },
+  onThisPage: "Auf dieser Seite",
+  heroVideo: {
+    play: "Video abspielen",
+    pause: "Video anhalten",
+  },
+  contactPanel: {
+    phone: "Telefon",
+    reachable: "Erreichbar {hours}",
+    email: "E-Mail",
+    replyBy: "Wir melden uns {replyBy}.",
+    address: "Adresse",
+    mapAlt: "Stadtplan von Gronau mit dem Standort {street}",
+    openInMaps: "In Google Maps öffnen",
+    officeHours: "Bürozeiten",
+    area: "Wir sind für Sie da in {area}.",
+    areaLink: "Einsatzgebiet ansehen",
+  },
+  serviceCards: {
+    more: "Mehr erfahren",
+    toService: "Zur Leistung {name}",
+  },
+  costs: {
+    source: "Quelle: {source}",
+    checkedOn: "Stand: {date}",
+  },
+  serviceAreaMap: {
+    office: "Standort Gronau",
+    hint: "Zeigen Sie auf einen Ort.",
+    placesLabel: "Orte im Einsatzgebiet",
+    distancesLabel: "Orte und Entfernungen vom Büro",
+    distance: "ca. {km}\u00a0km · ca. {minutes}\u00a0Min. mit dem Auto",
+    instructions: "Zeigen Sie auf einen Ort, um die ungefähre Fahrstrecke vom Büro in der {street} zu sehen.",
+  },
+  jobPosting: {
+    careers: "Karriere",
+    scope: "Umfang",
+    location: "Ort",
+    apply: "Auf diese Stelle bewerben",
+    tasks: "Deine Aufgaben",
+    requirements: "Was du mitbringst",
+    offer: "Was wir dir bieten",
+  },
+  form: {
+    required: "Pflichtangabe",
+    optional: "optional",
+    error: "Fehler:",
+    sending: "Wird gesendet …",
+    summaryTitle: "Bitte prüfen Sie Ihre Angaben",
+    honeypot: "Bitte dieses Feld leer lassen",
+    selectedFile: "Ausgewählt: {name} ({size})",
+    removeFile: "Datei entfernen",
+  },
+};

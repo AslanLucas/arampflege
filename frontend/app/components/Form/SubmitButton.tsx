@@ -1,3 +1,4 @@
+import { useDictionary } from "../../i18n/useDictionary";
 import styles from "./Form.module.css";
 
 type SubmitButtonProps = {
@@ -8,9 +9,11 @@ type SubmitButtonProps = {
 };
 
 export function SubmitButton({ label, busy, ready }: SubmitButtonProps) {
+  const text = useDictionary().ui.form;
+
   return (
     <button type="submit" className={styles.submit} aria-busy={busy} disabled={!ready}>
-      {busy ? "Wird gesendet …" : label}
+      {busy ? text.sending : label}
     </button>
   );
 }

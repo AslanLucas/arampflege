@@ -1,3 +1,4 @@
+import { useDictionary } from "../../i18n/useDictionary";
 import styles from "./Form.module.css";
 
 type HoneypotProps = {
@@ -7,9 +8,11 @@ type HoneypotProps = {
 
 /** Hidden from people and assistive technology; bots fill it in and are discarded by the API. */
 export function Honeypot({ value, onChange }: HoneypotProps) {
+  const text = useDictionary().ui.form;
+
   return (
     <div className={styles.honeypot} aria-hidden="true">
-      <label htmlFor="website">Bitte dieses Feld leer lassen</label>
+      <label htmlFor="website">{text.honeypot}</label>
       <input
         id="website"
         name="website"

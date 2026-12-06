@@ -1,4 +1,4 @@
-import { messages } from "./messages";
+import type { ContactMessages } from "./messages";
 
 export type FieldErrors = Partial<Record<string, string>>;
 
@@ -16,13 +16,13 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
 
-type FallbackTexts = Pick<typeof messages, "failed" | "tooManyRequests">;
+type FallbackTexts = Pick<ContactMessages, "failed" | "tooManyRequests">;
 
 /**
  * Maps an RTK Query error (ProblemDetails from the API) to field and form errors. `texts` holds
  * the client's own messages, so a form can use its own form of address.
  */
-export function toSubmissionErrors(error: unknown, texts: FallbackTexts = messages): SubmissionErrors {
+export function toSubmissionErrors(error: unknown, texts: FallbackTexts): SubmissionErrors {
   if (!isRecord(error)) {
     return { fields: {}, form: texts.failed };
   }

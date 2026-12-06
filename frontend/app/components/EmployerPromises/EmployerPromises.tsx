@@ -1,9 +1,10 @@
 import type { ComponentType, CSSProperties } from "react";
-import { employerPromises, type EmployerPromise } from "../../content/careers";
+import type { EmployerPromise } from "../../content/careers";
 import { useReveal } from "../../hooks/useReveal";
 import { Eyebrow } from "../Eyebrow/Eyebrow";
 import { CarIcon, ClockIcon, EuroIcon, GraduationCapIcon, HeartIcon, UsersIcon } from "../Icon/icons";
 import { Reveal } from "../Reveal/Reveal";
+import { useDictionary } from "../../i18n/useDictionary";
 import styles from "./EmployerPromises.module.css";
 
 const icons: Record<EmployerPromise["icon"], ComponentType<{ size?: number }>> = {
@@ -21,6 +22,7 @@ const icons: Record<EmployerPromise["icon"], ComponentType<{ size?: number }>> =
  */
 export function EmployerPromises() {
   const listRef = useReveal<HTMLUListElement>();
+  const { employerPromises } = useDictionary().careers;
   const { featured } = employerPromises;
   const FeaturedIcon = icons[featured.icon];
 

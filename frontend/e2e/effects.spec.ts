@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { firstConsultationLink } from "../app/content/navigation";
+import { firstConsultationLink } from "../app/i18n/de/navigation";
 import { expectNoAxeViolations, isCompact, tabTo } from "./helpers";
 
 test.describe("Effects with motion allowed", () => {

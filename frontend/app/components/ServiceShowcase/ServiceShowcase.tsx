@@ -3,6 +3,7 @@ import { useReveal } from "../../hooks/useReveal";
 import { ArrowRightIcon, CheckIcon } from "../Icon/icons";
 import { ServicePhoto } from "../ServicePhoto/ServicePhoto";
 import { LocaleLink } from "../LocaleLink/LocaleLink";
+import { useDictionary } from "../../i18n/useDictionary";
 import styles from "./ServiceShowcase.module.css";
 
 type ShowcaseItemProps = {
@@ -11,6 +12,7 @@ type ShowcaseItemProps = {
 
 function ShowcaseItem({ service }: ShowcaseItemProps) {
   const ref = useReveal<HTMLLIElement>();
+  const text = useDictionary().ui.serviceCards;
   const [payer] = service.facts;
 
   return (
@@ -40,7 +42,7 @@ function ShowcaseItem({ service }: ShowcaseItemProps) {
           ))}
         </ul>
         <span className={styles.more} aria-hidden="true">
-          Mehr erfahren
+          {text.more}
           <ArrowRightIcon size={18} />
         </span>
       </div>

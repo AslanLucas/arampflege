@@ -1,6 +1,8 @@
 import { useRef } from "react";
 import { formatFileSize } from "../../utils/formatDate";
 import { FieldShell, type Requirement } from "./FieldShell";
+import { useLocaleData } from "../../i18n/useDictionary";
+import { fillNodes } from "../../i18n/format";
 import styles from "./Form.module.css";
 
 type FileFieldProps = {
@@ -17,6 +19,8 @@ type FileFieldProps = {
 
 export function FileField({ id, name, label, requirement, accept, hint, file, onChange, error }: FileFieldProps) {
   const input = useRef<HTMLInputElement>(null);
+  const { locale, dictionary } = useLocaleData();
+  const text = dictionary.ui.form;
 
   return (
     <FieldShell id={id} label={label} requirement={requirement} hint={hint} error={error}>
@@ -37,7 +41,10 @@ export function FileField({ id, name, label, requirement, accept, hint, file, on
             {file && (
               <>
                 <span>
-                  Ausgewählt: <strong>{file.name}</strong> ({formatFileSize(file.size)})
+                  {fillNodes(text.selectedFile, {
+                    name: <strong>{file.name}</strong>,
+                    size: formatFileSize(file.size, locale),
+                  })}
                 </span>
                 <button
                   type="button"
@@ -50,7 +57,7 @@ export function FileField({ id, name, label, requirement, accept, hint, file, on
                     onChange(null);
                   }}
                 >
-                  Datei entfernen
+                  {text.removeFile}
                 </button>
               </>
             )}

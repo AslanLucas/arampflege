@@ -1,7 +1,8 @@
 import { render, screen, within } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
 import { describe, expect, it } from "vitest";
-import { servicePath, services } from "../../content/services";
+import { servicePath } from "../../content/services";
+import { services } from "../../i18n/de/services";
 import { ServiceCards } from "./ServiceCards";
 
 function renderCards() {

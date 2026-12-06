@@ -4,46 +4,48 @@ import { Container } from "../components/Container/Container";
 import { Eyebrow } from "../components/Eyebrow/Eyebrow";
 import { ServiceAreaMap } from "../components/ServiceAreaMap/ServiceAreaMap";
 import { site } from "../content/site";
-import { pageMeta } from "../meta";
+import { fill, fillNodes } from "../i18n/format";
+import { useDictionary } from "../i18n/useDictionary";
+import { metaDictionary, pageMeta } from "../meta";
 import type { Route } from "./+types/einsatzgebiet";
 import styles from "./einsatzgebiet.module.css";
 
 const placeNames = site.places.map((place) => place.name).join(", ");
 
-export const meta: Route.MetaFunction = ({ location }) =>
-  pageMeta("Einsatzgebiet", `Ambulante Pflege von ${site.legalName} in ${placeNames} und Umgebung.`, location.pathname);
+export const meta: Route.MetaFunction = (args) => {
+  const text = metaDictionary(args).pages.area;
+  return pageMeta(args, text.title, fill(text.description, { places: placeNames }));
+};
 
 export default function Einsatzgebiet() {
+  const text = useDictionary().pages.area;
+
   return (
     <>
       <div className={styles.hero}>
         <Container>
-          <Breadcrumbs current="Einsatzgebiet" />
-          <Eyebrow>Kommen wir auch zu Ihnen?</Eyebrow>
-          <h1 className={styles.title}>Einsatzgebiet</h1>
+          <Breadcrumbs current={text.title} />
+          <Eyebrow>{text.eyebrow}</Eyebrow>
+          <h1 className={styles.title}>{text.title}</h1>
           <p className={styles.lead}>
-            Wir pflegen Menschen zu Hause in Gronau und <span className={styles.nowrap}>Gronau-Epe</span> sowie in den umliegenden Orten.
+            {fillNodes(text.lead, { epe: <span className={styles.nowrap}>Gronau-Epe</span> })}
           </p>
         </Container>
       </div>
 
       <Container>
         <section aria-labelledby="orte" className={styles.section}>
-          <h2 id="orte">Hier sind wir für Sie da</h2>
+          <h2 id="orte">{text.placesHeading}</h2>
           <div className={styles.map}>
             <ServiceAreaMap listPosition="side" />
           </div>
           <p className={styles.note}>
-            Wir versorgen auch weitere Orte in der Umgebung. Rufen Sie uns an, dann sagen wir Ihnen, ob wir zu Ihnen
-            kommen: <a href={site.phone.href}>{site.phone.display}</a>
+            {fillNodes(text.note, { phone: <a href={site.phone.href}>{site.phone.display}</a> })}
           </p>
         </section>
 
         <div className={styles.prompt}>
-          <ContactPrompt
-            title="Sprechen Sie mit uns über Ihre Pflege"
-            text="Rufen Sie uns an. Wir klären mit Ihnen, welche Unterstützung Sie brauchen und wann wir kommen können."
-          />
+          <ContactPrompt title={text.promptTitle} text={text.promptText} />
         </div>
       </Container>
     </>

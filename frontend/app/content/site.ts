@@ -1,14 +1,13 @@
-// Single source for the care service's master data. Placeholders are tracked in docs/OFFENE-PUNKTE.md.
+// Single source for the care service's master data, the same in every language (texts such as the
+// office hours are in app/i18n/<locale>/site.ts). Placeholders are tracked in docs/OFFENE-PUNKTE.md.
 export const site = {
   /** Wordmark next to the logo; titles and running text use legalName (client, 2026-11-30). */
   name: "Aram Pflege",
   legalName: "Aram Pflege GmbH",
   /** Production address, for canonical URLs, link previews and the sitemap. */
   url: "https://arampflege.de",
-  tagline: "Ambulanter Pflegedienst",
   /** Short form for running text: "in Gronau und den umliegenden Gemeinden". */
   region: "Gronau",
-  serviceArea: "Gronau, Epe und Umgebung",
   /** Places served, confirmed by the client on 2026-10-22 ("u. a."; more places nearby on request). */
   places: [
     { name: "Gronau", postalCode: "48599" },
@@ -44,16 +43,8 @@ export const site = {
     street: "Burloer Straße 93",
     postalCodeAndCity: "46325 Borken",
   },
-  officeHours: "Mo–Fr\u00a08–16\u00a0Uhr",
-  /** Office hours per day group, for the table on the contact panel. */
-  officeHoursByDay: [
-    { days: "Montag bis Freitag", hours: "8–16\u00a0Uhr" },
-    { days: "Samstag", hours: "geschlossen" },
-  ],
   /** For structured data (schema.org openingHoursSpecification). */
   openingHours: { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "16:00" },
-  /** When we answer messages and applications, as worded by the client on 2026-11-30. */
-  replyBy: "spätestens am nächsten Werktag",
   /** Days after which requests and applications are deleted automatically (confirmed 2026-10-23); must match Retention__* in production. */
   retention: { requestDays: 90, applicationDays: 180 },
 } as const;

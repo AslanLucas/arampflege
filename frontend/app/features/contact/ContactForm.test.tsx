@@ -3,8 +3,11 @@ import { createRoutesStub } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { StoreProvider } from "../../store/StoreProvider";
 import { formTokenHandler, jsonResponse, mockApi } from "../../test/mockApi";
-import { messages } from "../forms/messages";
+import { de } from "../../i18n/de";
 import { ContactForm, topicOptions } from "./ContactForm";
+
+const { messages, topicOther } = de.forms.contact;
+const topics = topicOptions(de.services, topicOther);
 
 const POST = "POST /api/contact-requests";
 
@@ -90,9 +93,9 @@ describe("ContactForm", () => {
     expect(topic).toHaveValue("");
     expect(screen.getAllByRole("option").map((option) => option.textContent)).toEqual([
       "Bitte wählen",
-      ...topicOptions.map((option) => option.label),
+      ...topics.map((option) => option.label),
     ]);
-    expect(topicOptions.at(-1)).toEqual({ value: "sonstiges", label: "Etwas anderes" });
+    expect(topics.at(-1)).toEqual({ value: "sonstiges", label: "Etwas anderes" });
 
     fireEvent.change(screen.getByLabelText(/Ihr Name/), { target: { value: "Erika Muster" } });
     fireEvent.change(screen.getByLabelText(/Telefonnummer/), { target: { value: "0521 123456" } });

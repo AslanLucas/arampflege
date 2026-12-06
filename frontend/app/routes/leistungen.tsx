@@ -7,24 +7,20 @@ import { Eyebrow } from "../components/Eyebrow/Eyebrow";
 import { ServicePhoto } from "../components/ServicePhoto/ServicePhoto";
 import { ServiceShowcase } from "../components/ServiceShowcase/ServiceShowcase";
 import { StepList } from "../components/StepList/StepList";
-import { contactFormLink } from "../content/navigation";
-import { careGradeSteps, payers, serviceBySlug, services, type Payer, type Service } from "../content/services";
-import { site } from "../content/site";
+import { serviceBySlug, type Payer, type Service } from "../content/services";
 import { useReveal } from "../hooks/useReveal";
-import { pageMeta } from "../meta";
+import { fill } from "../i18n/format";
+import { useDictionary } from "../i18n/useDictionary";
+import { metaDictionary, pageMeta } from "../meta";
 import type { Route } from "./+types/leistungen";
 import styles from "./leistungen.module.css";
 
-const collage = ["grundpflege", "betreuung-und-entlastung", "hauswirtschaft"]
-  .map((slug) => serviceBySlug(slug))
-  .filter((service): service is Service => service !== undefined);
+const collageSlugs = ["grundpflege", "betreuung-und-entlastung", "hauswirtschaft"];
 
-export const meta: Route.MetaFunction = ({ location }) =>
-  pageMeta(
-    "Leistungen",
-    `Grundpflege, Behandlungspflege, Hilfe im Haushalt, Betreuung, Verhinderungspflege und Pflegeberatung in ${site.serviceArea}.`,
-    location.pathname,
-  );
+export const meta: Route.MetaFunction = (args) => {
+  const text = metaDictionary(args).pages.services;
+  return pageMeta(args, text.title, text.description);
+};
 
 function PayerCard({ payer, index }: { payer: Payer; index: number }) {
   const ref = useReveal<HTMLLIElement>(index * 100);
@@ -38,21 +34,24 @@ function PayerCard({ payer, index }: { payer: Payer; index: number }) {
 }
 
 export default function Leistungen() {
+  const { careGradeSteps, navigation, pages, payers, services } = useDictionary();
+  const text = pages.services;
+  const collage = collageSlugs
+    .map((slug) => serviceBySlug(services, slug))
+    .filter((service): service is Service => service !== undefined);
+
   return (
     <>
       <div className={styles.hero}>
         <Container className={styles.heroGrid}>
           <div className={styles.heroText}>
-            <Breadcrumbs current="Leistungen" />
-            <Eyebrow>{`${String(services.length)} Leistungen, ein Team`}</Eyebrow>
-            <h1 className={styles.title}>Leistungen</h1>
-            <p className={styles.lead}>
-              Wir pflegen, versorgen und begleiten Sie zu Hause. Hier sehen Sie, was wir übernehmen, wer die Kosten
-              trägt und wie Sie die Leistung beantragen.
-            </p>
+            <Breadcrumbs current={text.title} />
+            <Eyebrow>{fill(text.eyebrow, { count: services.length })}</Eyebrow>
+            <h1 className={styles.title}>{text.title}</h1>
+            <p className={styles.lead}>{text.lead}</p>
             <p className={styles.heroLinks}>
-              <ArrowLink to="#kostentraeger">Wer zahlt was?</ArrowLink>
-              <ArrowLink to="#pflegegrad">Noch kein Pflegegrad?</ArrowLink>
+              <ArrowLink to="#kostentraeger">{text.payersHeading}</ArrowLink>
+              <ArrowLink to="#pflegegrad">{text.careGradeHeading}</ArrowLink>
             </p>
           </div>
           <div className={styles.collage} aria-hidden="true">
@@ -66,16 +65,13 @@ export default function Leistungen() {
       </div>
 
       <Container>
-        <section aria-label="Unsere Leistungen" className={styles.services}>
+        <section aria-label={text.listLabel} className={styles.services}>
           <ServiceShowcase services={services} />
         </section>
 
         <section id="kostentraeger" aria-labelledby="kostentraeger-titel" className={styles.block}>
-          <h2 id="kostentraeger-titel">Wer zahlt was?</h2>
-          <p className={styles.intro}>
-            Die meisten Leistungen zahlt die Pflegekasse oder die Krankenkasse. Die aktuellen Beträge für Ihren
-            Pflegegrad besprechen wir persönlich mit Ihnen.
-          </p>
+          <h2 id="kostentraeger-titel">{text.payersHeading}</h2>
+          <p className={styles.intro}>{text.payersIntro}</p>
           <ul className={styles.payers}>
             {payers.map((payer, index) => (
               <PayerCard key={payer.name} payer={payer} index={index} />
@@ -84,22 +80,16 @@ export default function Leistungen() {
         </section>
 
         <section id="pflegegrad" aria-labelledby="pflegegrad-titel" className={styles.block}>
-          <h2 id="pflegegrad-titel">Noch kein Pflegegrad?</h2>
-          <p className={styles.intro}>
-            Für die meisten Leistungen der Pflegekasse brauchen Sie einen Pflegegrad. So kommen Sie dazu. Wir helfen
-            Ihnen gern beim Antrag.
-          </p>
+          <h2 id="pflegegrad-titel">{text.careGradeHeading}</h2>
+          <p className={styles.intro}>{text.careGradeIntro}</p>
           <StepList steps={careGradeSteps} />
           <p className={styles.action}>
-            <ArrowLink to={contactFormLink.to}>{contactFormLink.label}</ArrowLink>
+            <ArrowLink to={navigation.contactForm.to}>{navigation.contactForm.label}</ArrowLink>
           </p>
         </section>
 
         <div className={styles.prompt}>
-          <ContactPrompt
-            title="Wir beraten Sie, welche Leistungen passen"
-            text="Rufen Sie uns an. Wir klären mit Ihnen, welche Unterstützung Sie brauchen und wer die Kosten trägt."
-          />
+          <ContactPrompt title={text.promptTitle} text={text.promptText} />
         </div>
       </Container>
     </>

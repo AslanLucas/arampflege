@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useDictionary } from "../../i18n/useDictionary";
 import styles from "./Form.module.css";
 
 export type Requirement = "required" | "optional" | "none";
@@ -21,19 +22,21 @@ type FieldShellProps = {
 };
 
 export function RequirementMarker({ requirement }: { requirement: Requirement }) {
+  const text = useDictionary().ui.form;
   if (requirement === "none") {
     return null;
   }
-  return <span className={styles.requirement}> ({requirement === "required" ? "Pflichtangabe" : "optional"})</span>;
+  return <span className={styles.requirement}> ({requirement === "required" ? text.required : text.optional})</span>;
 }
 
 export function ErrorMessage({ id, error }: { id: string; error?: string }) {
+  const text = useDictionary().ui.form;
   if (!error) {
     return null;
   }
   return (
     <p id={id} className={styles.error}>
-      <span className="visually-hidden">Fehler:</span> {error}
+      <span className="visually-hidden">{text.error}</span> {error}
     </p>
   );
 }

@@ -15,6 +15,8 @@ import {
 } from "../Icon/icons";
 import { ServicePhoto } from "../ServicePhoto/ServicePhoto";
 import { LocaleLink } from "../LocaleLink/LocaleLink";
+import { useDictionary } from "../../i18n/useDictionary";
+import { fillNodes } from "../../i18n/format";
 import styles from "./ServiceCards.module.css";
 
 const icons: Partial<Record<string, ComponentType<{ size?: number }>>> = {
@@ -40,6 +42,7 @@ function ServiceCard({ service, index }: ServiceCardProps) {
   const ref = useReveal<HTMLLIElement>(index * 80);
   const Icon = icons[service.slug] ?? ClipboardCheckIcon;
   const [payer] = service.facts;
+  const text = useDictionary().ui.serviceCards;
 
   return (
     <li ref={ref} className={styles.card}>
@@ -73,8 +76,7 @@ function ServiceCard({ service, index }: ServiceCardProps) {
             ))}
           </ul>
           <LocaleLink to={servicePath(service)} className={styles.link}>
-            Zur Leistung{" "}
-            <span className="visually-hidden">{service.name}</span>
+            {fillNodes(text.toService, { name: <span className="visually-hidden">{service.name}</span> })}
             <ArrowRightIcon size={18} />
           </LocaleLink>
         </div>

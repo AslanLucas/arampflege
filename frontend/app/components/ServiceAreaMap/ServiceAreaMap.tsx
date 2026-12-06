@@ -4,6 +4,8 @@ import { site } from "../../content/site";
 import { useReveal } from "../../hooks/useReveal";
 import { cx } from "../../utils/cx";
 import { MapPinIcon } from "../Icon/icons";
+import { useDictionary } from "../../i18n/useDictionary";
+import { fill, fillNodes } from "../../i18n/format";
 import styles from "./ServiceAreaMap.module.css";
 
 type Region = (typeof serviceAreaMap.regions)[number];
@@ -31,8 +33,8 @@ function routePath(region: Region) {
   return `M${String(office.x)} ${String(office.y)} Q${String(mx - dy * 0.25)} ${String(my + dx * 0.25)} ${String(target.x)} ${String(target.y)}`;
 }
 
-function distanceText(region: Region) {
-  return `ca. ${String(region.distanceKm)}\u00a0km · ca. ${String(region.durationMin)}\u00a0Min. mit dem Auto`;
+function distanceText(template: string, region: Region) {
+  return fill(template, { km: region.distanceKm, minutes: region.durationMin });
 }
 
 /**
@@ -50,6 +52,8 @@ type ServiceAreaMapProps = {
 
 export function ServiceAreaMap({ listPosition = "below" }: ServiceAreaMapProps) {
   const ref = useReveal<HTMLDivElement>();
+  const { ui } = useDictionary();
+  const text = ui.serviceAreaMap;
   const [hovered, setHovered] = useState<string | undefined>(undefined);
   const [focused, setFocused] = useState<string | undefined>(undefined);
   const [pinned, setPinned] = useState<string | undefined>(undefined);
@@ -116,7 +120,7 @@ export function ServiceAreaMap({ listPosition = "below" }: ServiceAreaMapProps) 
           <div className={styles.badgeOffice}>
             <img src="/images/logo-aram-160.png" width={160} height={160} alt="" className={styles.badgeLogo} />
             <span className={styles.badgeText}>
-              <span className={styles.badgeTitle}>Standort Gronau</span>
+              <span className={styles.badgeTitle}>{text.office}</span>
               <span>{site.address.street}</span>
             </span>
           </div>
@@ -125,16 +129,16 @@ export function ServiceAreaMap({ listPosition = "below" }: ServiceAreaMapProps) 
               <span className={styles.routeName}>
                 {active.name} <span className={styles.routeMeta}>{active.postalCode}</span>
               </span>
-              <span className={styles.routeDistance}>{distanceText(active)}</span>
+              <span className={styles.routeDistance}>{distanceText(text.distance, active)}</span>
             </div>
           ) : (
-            <p className={styles.badgeHint}>Zeigen Sie auf einen Ort.</p>
+            <p className={styles.badgeHint}>{text.hint}</p>
           )}
         </div>
       </div>
 
       {listPosition === "hidden" ? (
-        <ul className="visually-hidden" aria-label="Orte im Einsatzgebiet">
+        <ul className="visually-hidden" aria-label={text.placesLabel}>
           {regions.map((region) => (
             <li key={region.id}>
               {region.name}, {region.postalCode}
@@ -142,7 +146,7 @@ export function ServiceAreaMap({ listPosition = "below" }: ServiceAreaMapProps) 
           ))}
         </ul>
       ) : (
-        <ul className={styles.list} aria-label="Orte und Entfernungen vom Büro">
+        <ul className={styles.list} aria-label={text.distancesLabel}>
           {regions.map((region) => (
             <li key={region.id}>
               <button
@@ -177,9 +181,10 @@ export function ServiceAreaMap({ listPosition = "below" }: ServiceAreaMapProps) 
         </ul>
       )}
       <p className={styles.source}>
-        Zeigen Sie auf einen Ort, um die ungefähre Fahrstrecke vom Büro in der {site.address.street} zu sehen.
-        Kartendaten ©{" "}
-        <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>
+        {fill(text.instructions, { street: site.address.street })}{" "}
+        {fillNodes(ui.mapCredit, {
+          link: <a href="https://www.openstreetmap.org/copyright">{ui.mapCreditLink}</a>,
+        })}
       </p>
     </div>
   );

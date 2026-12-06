@@ -1,11 +1,14 @@
+import { siteTexts } from "../i18n/de/site";
 import { site } from "./site";
+
+// Structured data stays German for now: search engines read it from every page alike.
 
 /** schema.org description of the care service for search engines; real data only (frontend/AGENTS.md). */
 export const localBusiness = {
   "@context": "https://schema.org",
   "@type": "MedicalBusiness",
   name: site.legalName,
-  description: `${site.tagline} in ${site.serviceArea}`,
+  description: `${siteTexts.tagline} in ${siteTexts.serviceArea}`,
   telephone: site.phone.href.replace("tel:", ""),
   email: site.email.display,
   address: {

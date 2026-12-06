@@ -33,7 +33,7 @@ describe("services content", () => {
 
   it("matches the contact topics the backend accepts", () => {
     const source = readFileSync(
-      new URL("../../../backend/src/Pflege.Api/Features/Contact/CreateContactRequest.cs", import.meta.url),
+      new URL("../../../../backend/src/Pflege.Api/Features/Contact/CreateContactRequest.cs", import.meta.url),
       "utf8",
     );
     const allowed = /\[AllowedValues\(([\s\S]*?)ErrorMessage/.exec(source)?.[1] ?? "";

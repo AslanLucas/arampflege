@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { useHydrated } from "../../hooks/useHydrated";
 import { useMediaQuery, useSaveData } from "../../hooks/useMediaQuery";
 import { PauseIcon, PlayIcon } from "../Icon/icons";
+import { useDictionary } from "../../i18n/useDictionary";
 import styles from "./HeroVideo.module.css";
 
 type HeroVideoProps = {
@@ -16,6 +17,7 @@ type HeroVideoProps = {
  */
 export function HeroVideo({ clips, poster }: HeroVideoProps) {
   const hydrated = useHydrated();
+  const text = useDictionary().ui.heroVideo;
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const wide = useMediaQuery("(min-width: 40rem)");
   const saveData = useSaveData();
@@ -62,7 +64,7 @@ export function HeroVideo({ clips, poster }: HeroVideoProps) {
           }}
         >
           {paused ? <PlayIcon size={18} /> : <PauseIcon size={18} />}
-          {paused ? "Video abspielen" : "Video anhalten"}
+          {paused ? text.play : text.pause}
         </button>
       )}
     </>

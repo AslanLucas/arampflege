@@ -11,33 +11,28 @@ import { Reveal } from "../components/Reveal/Reveal";
 import { Section } from "../components/Section/Section";
 import { ServiceCards } from "../components/ServiceCards/ServiceCards";
 import { StepList } from "../components/StepList/StepList";
-import {
-  areaTeaser,
-  contactTeaser,
-  careerTeaser,
-  careProcess,
-  hero,
-  servicesTeaser,
-  teamTeaser,
-} from "../content/home";
-import { contactFormLink, firstConsultationLink } from "../content/navigation";
-import { services } from "../content/services";
 import { site } from "../content/site";
-import { pageMeta } from "../meta";
+import { fill } from "../i18n/format";
+import { useDictionary } from "../i18n/useDictionary";
+import { metaDictionary, pageMeta } from "../meta";
 import type { Route } from "./+types/home";
 import { LocaleLink } from "../components/LocaleLink/LocaleLink";
 import styles from "./home.module.css";
 
-export const meta: Route.MetaFunction = ({ location }) =>
-  pageMeta(
-    `Ambulante Pflege in ${site.region}`,
-    `${site.tagline} in ${site.serviceArea}: Grundpflege, Behandlungspflege, Hauswirtschaft und Betreuung zu Hause. Kostenloses Erstgespräch.`,
-    location.pathname,
-  );
+export const meta: Route.MetaFunction = (args) => {
+  const text = metaDictionary(args).pages.home;
+  return pageMeta(args, text.title, text.description);
+};
 
 const heroClips = ["/videos/pflege-1.mp4", "/videos/pflege-2.mp4", "/videos/pflege-3.mp4"];
 
 export default function Home() {
+  const { common, home, navigation, pages, services, siteTexts } = useDictionary();
+  const { areaTeaser, careerTeaser, careProcess, contactTeaser, hero, servicesTeaser, teamTeaser } = home;
+  const { contactForm, firstConsultation } = navigation;
+  const text = pages.home;
+  const callNumber = fill(common.callNumber, { phone: site.phone.display });
+
   return (
     <>
       <div className={styles.hero} data-surface="brand">
@@ -50,17 +45,17 @@ export default function Home() {
             <div className={styles.actions}>
               <ButtonLink to={site.phone.href} variant="inverse" size="large">
                 <PhoneIcon />
-                {site.phone.display} anrufen
+                {callNumber}
               </ButtonLink>
-              <LocaleLink to={firstConsultationLink.to} className={styles.consult}>
-                {firstConsultationLink.label}
+              <LocaleLink to={firstConsultation.to} className={styles.consult}>
+                {firstConsultation.label}
                 <ArrowRightIcon size={18} />
               </LocaleLink>
             </div>
-            <dl className={styles.availabilityList} aria-label="Erreichbarkeit">
+            <dl className={styles.availabilityList} aria-label={text.availability}>
               <div>
-                <dt>Bürozeiten</dt>
-                <dd>{site.officeHours}</dd>
+                <dt>{text.officeHours}</dt>
+                <dd>{siteTexts.officeHours}</dd>
               </div>
             </dl>
           </div>
@@ -74,7 +69,7 @@ export default function Home() {
       <Section id="leistungen" title={servicesTeaser.title} intro={<p>{servicesTeaser.intro}</p>}>
         <ServiceCards services={services} />
         <p className={styles.sectionAction}>
-          <ArrowLink to="/leistungen">Alle Leistungen im Überblick</ArrowLink>
+          <ArrowLink to="/leistungen">{text.allServices}</ArrowLink>
         </p>
       </Section>
 
@@ -90,9 +85,9 @@ export default function Home() {
               <p className={styles.areaLead}>{areaTeaser.text}</p>
               <p>{areaTeaser.note}</p>
               <div className={styles.areaActions}>
-                <ButtonLink to="/einsatzgebiet">Einsatzgebiet ansehen</ButtonLink>
+                <ButtonLink to="/einsatzgebiet">{text.areaLink}</ButtonLink>
                 <a href={site.phone.href} className={styles.areaPhone}>
-                  {site.phone.display} anrufen
+                  {callNumber}
                 </a>
               </div>
             </div>
@@ -107,7 +102,7 @@ export default function Home() {
       >
         <StepList steps={careProcess.steps} />
         <p className={styles.sectionAction}>
-          <ButtonLink to={firstConsultationLink.to}>{firstConsultationLink.label}</ButtonLink>
+          <ButtonLink to={firstConsultation.to}>{firstConsultation.label}</ButtonLink>
         </p>
       </Section>
 
@@ -122,7 +117,7 @@ export default function Home() {
               {heading}
               <p className={styles.teamQuote}>{teamTeaser.text}</p>
               <p className={styles.teamDetail}>{teamTeaser.detail}</p>
-              <ArrowLink to="/ueber-uns">Unser Team kennenlernen</ArrowLink>
+              <ArrowLink to="/ueber-uns">{text.teamLink}</ArrowLink>
             </Reveal>
           </>
         )}
@@ -133,12 +128,12 @@ export default function Home() {
           <Reveal>
             <div className={styles.careerPanel} data-surface="brand">
             <div className={styles.careerText}>
-              <Eyebrow>Karriere</Eyebrow>
+              <Eyebrow>{text.careerEyebrow}</Eyebrow>
               {heading}
               <p>{careerTeaser.text}</p>
             </div>
             <ButtonLink to="/karriere" variant="inverse">
-              Offene Stellen ansehen
+              {text.careerLink}
             </ButtonLink>
             </div>
           </Reveal>
@@ -153,7 +148,7 @@ export default function Home() {
               {heading}
               <p className={styles.contactLead}>{contactTeaser.text}</p>
               <div className={styles.contactActions}>
-                <ButtonLink to={contactFormLink.to}>{contactFormLink.label}</ButtonLink>
+                <ButtonLink to={contactForm.to}>{contactForm.label}</ButtonLink>
               </div>
             </div>
             <ContactPanel />

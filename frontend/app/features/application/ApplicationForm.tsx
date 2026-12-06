@@ -9,13 +9,21 @@ import { RadioGroup } from "../../components/Form/RadioGroup";
 import { SubmitButton } from "../../components/Form/SubmitButton";
 import { TextArea } from "../../components/Form/TextArea";
 import { TextField } from "../../components/Form/TextField";
-import { qualificationOptions, type Qualification } from "../../content/careers";
-import { INITIATIVE, jobBySlug, jobs } from "../../content/jobs";
+import type { Qualification } from "../../content/careers";
+import { INITIATIVE, jobBySlug } from "../../content/jobs";
 import { site } from "../../content/site";
 import { useHydrated } from "../../hooks/useHydrated";
+import { fill, fillNodes } from "../../i18n/format";
+import { useDictionary } from "../../i18n/useDictionary";
 import { useGetFormTokenQuery } from "../forms/formApi";
 import { CONSENT_LABEL, NoScriptNotice, PrivacyNotice } from "../forms/FormNotices";
-import { applicationMessages as messages, EMAIL_PATTERN, PHONE_PATTERN, RESUME_ACCEPT, resumeError } from "../forms/messages";
+import {
+  EMAIL_PATTERN,
+  PHONE_PATTERN,
+  RESUME_ACCEPT,
+  resumeError,
+  type ApplicationMessages,
+} from "../forms/messages";
 import { toSubmissionErrors, type FieldErrors } from "../forms/submissionErrors";
 import { useForm } from "../forms/useForm";
 import { useCreateApplicationMutation } from "./applicationApi";
@@ -33,11 +41,6 @@ const fieldIds = {
 
 type Field = keyof typeof fieldIds;
 
-const positionOptions = [
-  ...jobs.map((job) => ({ value: job.slug, label: `${job.title}, ${job.scope}` })),
-  { value: INITIATIVE, label: "Initiativbewerbung" },
-];
-
 const initialValues = {
   position: "",
   name: "",
@@ -51,7 +54,7 @@ const initialValues = {
 
 type Values = typeof initialValues;
 
-function validate(values: Values, resume: File | null): FieldErrors {
+function validate(values: Values, resume: File | null, messages: ApplicationMessages): FieldErrors {
   const errors: FieldErrors = {};
   const name = values.name.trim();
   const phone = values.phone.trim();
@@ -64,7 +67,7 @@ function validate(values: Values, resume: File | null): FieldErrors {
   if (email && !EMAIL_PATTERN.test(email)) errors.email = messages.emailInvalid;
   if (!values.qualification) errors.qualification = messages.qualificationRequired;
   if (values.message.trim().length > 1000) errors.message = messages.messageTooLong;
-  const fileError = resumeError(resume);
+  const fileError = resumeError(resume, messages);
   if (fileError) errors.resume = fileError;
   if (!values.consent) errors.consent = messages.consentRequired;
 
@@ -73,6 +76,13 @@ function validate(values: Values, resume: File | null): FieldErrors {
 
 export function ApplicationForm() {
   const hydrated = useHydrated();
+  const { careers, forms, jobs, ui } = useDictionary();
+  const text = forms.application;
+  const { messages } = text;
+  const positionOptions = [
+    ...jobs.map((job) => ({ value: job.slug, label: fill(text.positionOption, { title: job.title, scope: job.scope }) })),
+    { value: INITIATIVE, label: text.initiative },
+  ];
   const [searchParams] = useSearchParams();
   const {
     values,
@@ -92,14 +102,14 @@ export function ApplicationForm() {
   const inFlight = useRef(false);
 
   // The prerendered page has no query string, so the link's preselection applies after hydration.
-  const linkedJob = hydrated ? jobBySlug(searchParams.get("stelle")) : undefined;
+  const linkedJob = hydrated ? jobBySlug(jobs, searchParams.get("stelle")) : undefined;
   const position = values.position !== "" ? values.position : (linkedJob?.slug ?? INITIATIVE);
 
   async function submit() {
     if (inFlight.current) {
       return;
     }
-    const errors = validate(values, resume);
+    const errors = validate(values, resume, messages);
     if (Object.keys(errors).length > 0) {
       showErrors(errors);
       return;
@@ -142,12 +152,10 @@ export function ApplicationForm() {
     return (
       <div className={styles.confirmation}>
         <h2 ref={confirmationRef} tabIndex={-1}>
-          Danke, wir haben deine Bewerbung erhalten
+          {text.thanks}
         </h2>
-        <p>Wir melden uns {site.replyBy} bei dir.</p>
-        <p>
-          Fragen beantworten wir dir gern am Telefon: <a href={site.phone.href}>{site.phone.display}</a>
-        </p>
+        <p>{text.replyBy}</p>
+        <p>{fillNodes(text.questions, { phone: <a href={site.phone.href}>{site.phone.display}</a> })}</p>
       </div>
     );
   }
@@ -178,7 +186,7 @@ export function ApplicationForm() {
         <RadioGroup
           id={fieldIds.position}
           name="position"
-          legend="Auf welche Stelle bewirbst du dich?"
+          legend={text.position}
           requirement="required"
           options={positionOptions}
           value={position}
@@ -188,13 +196,13 @@ export function ApplicationForm() {
           }}
         />
       ) : (
-        <p id={fieldIds.position}>Du bewirbst dich ohne bestimmte Stellenanzeige (Initiativbewerbung).</p>
+        <p id={fieldIds.position}>{text.initiativeOnly}</p>
       )}
 
       <TextField
         id={fieldIds.name}
         name="name"
-        label="Dein Name"
+        label={text.name}
         requirement="required"
         autoComplete="name"
         maxLength={100}
@@ -207,9 +215,9 @@ export function ApplicationForm() {
       <TextField
         id={fieldIds.phone}
         name="phone"
-        label="Telefonnummer"
+        label={text.phone}
         requirement="required"
-        hint="Wir melden uns zuerst telefonisch bei dir."
+        hint={text.phoneHint}
         type="tel"
         autoComplete="tel"
         maxLength={30}
@@ -222,7 +230,7 @@ export function ApplicationForm() {
       <TextField
         id={fieldIds.email}
         name="email"
-        label="E-Mail-Adresse"
+        label={text.email}
         requirement="optional"
         type="email"
         autoComplete="email"
@@ -236,9 +244,9 @@ export function ApplicationForm() {
       <RadioGroup
         id={fieldIds.qualification}
         name="qualification"
-        legend="Deine Qualifikation"
+        legend={text.qualification}
         requirement="required"
-        options={qualificationOptions}
+        options={careers.qualificationOptions}
         value={values.qualification}
         error={fieldErrors.qualification}
         onChange={(value) => {
@@ -248,10 +256,10 @@ export function ApplicationForm() {
       <FileField
         id={fieldIds.resume}
         name="resume"
-        label="Lebenslauf"
+        label={text.resume}
         requirement="optional"
         accept={RESUME_ACCEPT}
-        hint={"PDF, JPG oder PNG, höchstens 10\u00a0MB. Ein Foto vom Lebenslauf auf Papier genügt."}
+        hint={text.resumeHint}
         file={resume}
         error={fieldErrors.resume}
         onChange={setResume}
@@ -259,9 +267,9 @@ export function ApplicationForm() {
       <TextArea
         id={fieldIds.message}
         name="message"
-        label="Nachricht"
+        label={text.message}
         requirement="optional"
-        hint="Zum Beispiel, ab wann du anfangen kannst."
+        hint={text.messageHint}
         maxLength={1000}
         value={values.message}
         error={fieldErrors.message}
@@ -278,7 +286,7 @@ export function ApplicationForm() {
           setValue("consent", checked);
         }}
       >
-        {CONSENT_LABEL} (Pflichtangabe)
+        {CONSENT_LABEL} ({ui.form.required})
       </Checkbox>
       <Honeypot
         value={values.website}
@@ -288,7 +296,7 @@ export function ApplicationForm() {
       />
 
       <PrivacyNotice address="du" />
-      <SubmitButton label="Bewerbung senden" busy={isLoading} ready={hydrated} />
+      <SubmitButton label={text.submit} busy={isLoading} ready={hydrated} />
     </form>
   );
 }

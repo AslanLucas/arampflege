@@ -17,4 +17,12 @@ describe("fillNodes", () => {
 
     expect(container.innerHTML).toBe('<p><a href="/">Start</a> oder <a href="tel:1">anrufen</a>.</p>');
   });
+
+  it("wraps the template's own words but keeps the spaces outside", () => {
+    const { container } = render(
+      <p>{fillNodes("{phone} anrufen", { phone: "0123" }, (text) => <span>{text}</span>)}</p>,
+    );
+
+    expect(container.innerHTML).toBe("<p>0123 <span>anrufen</span></p>");
+  });
 });

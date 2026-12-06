@@ -1,4 +1,5 @@
 import type { RefObject } from "react";
+import { useDictionary } from "../../i18n/useDictionary";
 import styles from "./Form.module.css";
 
 export type SummaryEntry = {
@@ -13,6 +14,7 @@ type ErrorSummaryProps = {
 
 /** Receives focus after a failed submit and links each error to its field. */
 export function ErrorSummary({ entries, ref }: ErrorSummaryProps) {
+  const text = useDictionary().ui.form;
   if (entries.length === 0) {
     return null;
   }
@@ -20,7 +22,7 @@ export function ErrorSummary({ entries, ref }: ErrorSummaryProps) {
   return (
     <div ref={ref} tabIndex={-1} className={styles.summary}>
       <h2 className={styles.summaryTitle}>
-        Bitte prüfen Sie Ihre Angaben
+        {text.summaryTitle}
       </h2>
       <ul className={styles.summaryList}>
         {entries.map(({ fieldId, message }) => (

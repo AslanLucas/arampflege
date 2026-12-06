@@ -1,49 +1,52 @@
-import { contactFormLink, legalNavigation, mainNavigation } from "../../content/navigation";
 import { site } from "../../content/site";
 import { Container } from "../Container/Container";
 import { DetailList } from "../DetailList/DetailList";
 import { PostalAddress } from "../PostalAddress/PostalAddress";
 import { LocaleLink } from "../LocaleLink/LocaleLink";
+import { useDictionary } from "../../i18n/useDictionary";
 import styles from "./SiteFooter.module.css";
 
 export function SiteFooter() {
+  const { navigation, siteTexts, ui } = useDictionary();
+  const text = ui.footer;
+
   return (
     <footer className={styles.footer} data-surface="brand">
       <Container className={styles.grid}>
         <section aria-labelledby="footer-kontakt" className={styles.contact}>
           <p className={styles.wordmark}>
             <span className={styles.name}>{site.name}</span>
-            <span className={styles.tagline}>{site.tagline}</span>
+            <span className={styles.tagline}>{siteTexts.tagline}</span>
           </p>
           <h2 id="footer-kontakt" className={styles.heading}>
-            So erreichen Sie uns
+            {text.contactHeading}
           </h2>
           <PostalAddress />
           <DetailList
             details={[
               {
-                term: "Telefon",
+                term: text.phone,
                 description: (
                   <a href={site.phone.href} className={styles.numeric}>
                     {site.phone.display}
                   </a>
                 ),
               },
-              { term: "E-Mail", description: <a href={site.email.href}>{site.email.display}</a> },
-              { term: "Bürozeiten", description: site.officeHours },
+              { term: text.email, description: <a href={site.email.href}>{site.email.display}</a> },
+              { term: text.officeHours, description: siteTexts.officeHours },
             ]}
           />
           <p>
-            <LocaleLink to={contactFormLink.to}>{contactFormLink.label}</LocaleLink>
+            <LocaleLink to={navigation.contactForm.to}>{navigation.contactForm.label}</LocaleLink>
           </p>
         </section>
 
         <nav id="seitennavigation" aria-labelledby="footer-seiten" className={styles.pages}>
           <h2 id="footer-seiten" className={styles.heading}>
-            Seiten
+            {text.pagesHeading}
           </h2>
           <ul className={styles.list}>
-            {mainNavigation.map((item) => (
+            {navigation.main.map((item) => (
               <li key={item.to}>
                 <LocaleLink to={item.to}>{item.label}</LocaleLink>
               </li>
@@ -53,10 +56,10 @@ export function SiteFooter() {
 
         <nav aria-labelledby="footer-rechtliches" className={styles.legal}>
           <h2 id="footer-rechtliches" className={styles.heading}>
-            Rechtliches
+            {text.legalHeading}
           </h2>
           <ul className={styles.list}>
-            {legalNavigation.map((item) => (
+            {navigation.legal.map((item) => (
               <li key={item.to}>
                 <LocaleLink to={item.to}>{item.label}</LocaleLink>
               </li>
@@ -81,7 +84,7 @@ export function SiteFooter() {
       {/* Credit requested by the client; eulah.de is only contacted on click */}
       <Container className={styles.credit}>
         <a href="https://eulah.de" className={styles.creditLink}>
-          <span className={styles.creditLabel}>Designed by</span>
+          <span className={styles.creditLabel}>{text.credit}</span>
           <span className={styles.creditName}>Eulah IT</span>
           <span aria-hidden="true">↗</span>
         </a>

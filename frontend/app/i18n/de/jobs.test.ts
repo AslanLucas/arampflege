@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { INITIATIVE, jobs } from "./jobs";
+import { INITIATIVE } from "../../content/jobs";
+import { jobs } from "./jobs";
 
 describe("jobs content", () => {
   it("uses unique slugs that the API accepts", () => {

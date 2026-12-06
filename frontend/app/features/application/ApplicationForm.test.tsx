@@ -3,11 +3,14 @@ import { createRoutesStub } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { StoreProvider } from "../../store/StoreProvider";
 import { formTokenHandler, jsonResponse, mockApi } from "../../test/mockApi";
-import { applicationMessages as messages } from "../forms/messages";
+import { de } from "../../i18n/de";
 import { ApplicationForm } from "./ApplicationForm";
 
-vi.mock("../../content/jobs", async (importOriginal) => {
-  const original = await importOriginal<typeof import("../../content/jobs")>();
+const { messages } = de.forms.application;
+
+// One test position instead of the real ones, so the tests do not change with every posting.
+vi.mock("../../i18n/useDictionary", async () => {
+  const { de: german } = await import("../../i18n/de");
   const jobs = [
     {
       slug: "pflegefachkraft-teilzeit",
@@ -21,7 +24,12 @@ vi.mock("../../content/jobs", async (importOriginal) => {
       draft: false,
     },
   ];
-  return { ...original, jobs, jobBySlug: (slug: string | null | undefined) => jobs.find((job) => job.slug === slug) };
+  const dictionary = { ...german, jobs };
+  return {
+    useDictionary: () => dictionary,
+    useLocale: () => "de",
+    useLocaleData: () => ({ locale: "de", dir: "ltr", dictionary }),
+  };
 });
 
 const POST = "POST /api/applications";

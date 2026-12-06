@@ -1,17 +1,20 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router";
-import { firstConsultationLink, mainNavigation } from "../../content/navigation";
 import { useHydrated } from "../../hooks/useHydrated";
 import { site } from "../../content/site";
 import { ArrowRightIcon, CloseIcon, MenuIcon, MessagesSquareIcon } from "../Icon/icons";
 import { Container } from "../Container/Container";
 import { LocaleLink, LocaleNavLink } from "../LocaleLink/LocaleLink";
+import { useDictionary } from "../../i18n/useDictionary";
+import { fillNodes } from "../../i18n/format";
 import styles from "./SiteHeader.module.css";
 
 const NAVIGATION_ID = "hauptnavigation";
 
 export function SiteHeader() {
   const hydrated = useHydrated();
+  const { common, navigation, siteTexts, ui } = useDictionary();
+  const { firstConsultation } = navigation;
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuLocationKey, setMenuLocationKey] = useState(location.key);
@@ -70,20 +73,20 @@ export function SiteHeader() {
           />
           <span className={styles.wordmark}>
             <span className={styles.name}>{site.name}</span>
-            <span className={styles.tagline}>{site.tagline}</span>
+            <span className={styles.tagline}>{siteTexts.tagline}</span>
           </span>
         </LocaleLink>
 
         {/* Small screens: the number itself; from 40rem the free first consultation takes its place */}
         <a href={site.phone.href} className={styles.phone}>
-          {site.phone.display}
-          {" "}
-          <span className="visually-hidden">anrufen</span>
+          {fillNodes(common.callNumber, { phone: site.phone.display }, (part) => (
+            <span className="visually-hidden">{part}</span>
+          ))}
         </a>
-        <LocaleLink to={firstConsultationLink.to} className={styles.consult}>
+        <LocaleLink to={firstConsultation.to} className={styles.consult}>
           <span className={styles.consultShine} aria-hidden="true" />
           <MessagesSquareIcon size={20} />
-          {firstConsultationLink.label}
+          {firstConsultation.label}
           <ArrowRightIcon size={18} />
         </LocaleLink>
 
@@ -99,18 +102,18 @@ export function SiteHeader() {
             }}
           >
             {menuOpen ? <CloseIcon /> : <MenuIcon />}
-            Menü
+            {ui.header.menu}
           </button>
         ) : (
           <a href="#seitennavigation" className={styles.menuButton}>
             <MenuIcon />
-            Menü
+            {ui.header.menu}
           </a>
         )}
 
-        <nav id={NAVIGATION_ID} aria-label="Hauptnavigation" className={styles.nav} data-open={menuOpen}>
+        <nav id={NAVIGATION_ID} aria-label={ui.header.navigation} className={styles.nav} data-open={menuOpen}>
           <ul className={styles.navList}>
-            {mainNavigation.map((item) => (
+            {navigation.main.map((item) => (
               <li key={item.to}>
                 <LocaleNavLink to={item.to} className={styles.navLink}>
                   {item.label}
