@@ -127,7 +127,7 @@ Aufgaben:
 > - **Übersetzungsqualität:** Fachbegriffe wie Pflegegrad, Pflegekasse, Entlastungsbetrag oder Verhinderungspflege müssen korrekt übersetzt sein; den deutschen Begriff bitte in Klammern dazuschreiben. Keine reine Maschinenübersetzung ohne Prüfung. Bitte sagt uns, wie ihr die Übersetzungen erstellt und prüfen lasst und ob dafür Mehrkosten entstehen.
 > - Rechtlich verbindlich bleibt die deutsche Fassung von Impressum und Datenschutzerklärung; ein kurzer Hinweis darauf in den übersetzten Fassungen.
 
-**Erst einen eigenen Plan schreiben und bestätigen lassen.** Der Plan muss mindestens diese Punkte klären.
+**Erst einen eigenen Plan schreiben und bestätigen lassen.** Der Plan muss mindestens diese Punkte klären. Entwurf: [`docs/PLAN-MEHRSPRACHIGKEIT.md`](PLAN-MEHRSPRACHIGKEIT.md) (2026-12-06, wartet auf Freigabe).
 
 Ausgangslage im Repo:
 

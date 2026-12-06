@@ -1,0 +1,155 @@
+# Plan: Mehrsprachigkeit (A5 aus dem Kundenfeedback vom 30.11.2026)
+
+Stand 2026-12-06 · Status: **Entwurf, wartet auf Freigabe**
+
+Die Anforderungen des Kunden stehen wortgleich in `docs/AENDERUNGEN-KUNDENFEEDBACK-2026-11-30.md`, Abschnitt A5. Kurz: Die Seite soll zusätzlich auf Englisch, Niederländisch, Türkisch, Russisch und Arabisch erscheinen. Selbst programmiert, ohne Übersetzungsdienst. Jede Sprache bekommt eine eigene Adresse, Arabisch läuft von rechts nach links, die Schriften kommen vom eigenen Server, die Übersetzungen werden geprüft. Für Impressum und Datenschutz bleibt die deutsche Fassung verbindlich.
+
+---
+
+## 1. Ausgangslage
+
+| Bereich | Heute |
+|---|---|
+| Sprache | Nur Deutsch, `<html lang="de">` steht fest in `app/root.tsx`. Es gibt keine i18n-Bibliothek. |
+| Texte | Etwa **4 800 Wörter**, davon 1 200 in `content/services.ts`, 1 000 in `routes/datenschutz.tsx` und 650 in `routes/barrierefreiheit.tsx`. Der Rest verteilt sich auf `content/*.ts`, Routen, 9 Komponenten und die Formularmeldungen in `features/forms/messages.ts`. |
+| Routen | `app/routes.ts`, alle Seiten werden prerendert (`ssr: false`, `prerender: true`). Bisher nutzt keine Route einen `loader`. |
+| Formulare | Das Backend liefert deutsche Fehlermeldungen pro Feld (`FormMessages.cs`, `ApplicationMessages.cs`). Das Frontend zeigt sie direkt an. |
+| CSS | Etwa 40 physische Angaben (`padding-left`, `left:`, `text-align: right` …) und 14 Verschiebungen mit `translate`. Nur 10 Stellen sind schon logisch (`inline-start`). |
+| Schriften | Atkinson Hyperlegible Next und Plus Jakarta Sans liegen nur als `latin` und `latin-ext` vor. Damit sind Englisch, Niederländisch und Türkisch abgedeckt, Kyrillisch und Arabisch nicht. |
+| JS-Budget | 120 KB gzip pro Seite, auf den Formularseiten 150 KB (`frontend/AGENTS.md`). |
+
+Rechnung für die Übersetzung: 5 Sprachen × rund 4 800 Wörter ≈ **24 000 Wörter**. Das ist eine Grundlage für Angebote, keine Kostenschätzung.
+
+---
+
+## 2. Vorgeschlagene Lösung
+
+### 2.1 Adressen
+
+- **Deutsch bleibt ohne Präfix:** `/`, `/leistungen/grundpflege`. Bestehende Links, Anzeigen und Einträge funktionieren weiter.
+- **Andere Sprachen mit Präfix:** `/en/`, `/nl/`, `/tr/`, `/ru/`, `/ar/`, zum Beispiel `/tr/leistungen/grundpflege`.
+- **Die Pfade bleiben deutsch** in allen Sprachen. Das hält Routen, Sitemap, hreflang und Tests einfach. Übersetzte Pfade bringen für eine Seite dieser Größe kaum etwas für Suchmaschinen, verdoppeln aber die Pflege.
+- `routes.ts` erzeugt jede Route einmal pro Sprache, mit eigener ID, nach demselben Muster wie heute für Leistungen und Stellen. Prerendering erfasst damit automatisch alle Sprachversionen, rund 19 × 6 = 114 Seiten.
+
+### 2.2 Texte und Wörterbücher (ohne Bibliothek)
+
+Eine Bibliothek wie i18next ist nicht nötig. Die Seite hat keine Pluralregeln oder Formatierungen, die die Plattform nicht schon kann (`Intl.DateTimeFormat`, `Intl.NumberFormat`). Damit entfällt auch die Begründung einer neuen Abhängigkeit (`AGENTS.md` Regel 5).
+
+- **Ordner `app/i18n/`:**
+  - `locales.ts`: die Sprachen mit Code, Eigenname (Deutsch, English, Nederlands, Türkçe, Русский, العربية), Richtung (`ltr`/`rtl`), `og:locale` und Pfad-Präfix
+  - `de/`, `en/`, `nl/`, `tr/`, `ru/`, `ar/`: je ein Wörterbuch
+- **Deutsch ist die Quelle.** Der Typ der anderen Sprachen leitet sich aus dem deutschen Wörterbuch ab (`satisfies Dictionary`). TypeScript meldet dann jeden fehlenden oder überzähligen Schlüssel, und eine Sprache kann nicht halb übersetzt live gehen.
+- **Was wohin wandert:**
+  - Die Inhalte aus `content/*.ts` werden nach Sprache getrennt, also Leistungen, Stellen, Karriere, Start, Über uns und Navigation.
+  - Stammdaten ohne Sprache bleiben in `content/site.ts`: Telefon, Adresse, Register, IK, Bürozeiten als Daten, Orte.
+  - Feste Texte aus Komponenten und Routen werden in ein Wörterbuch `ui` herausgezogen, zum Beispiel „Menü“, „Sie sind hier“ und „Video anhalten“.
+- **Rechtsseiten:** Datenschutz, Impressum und Barrierefreiheit bestehen heute aus langem JSX. Sie bekommen je Sprache eine eigene Inhaltskomponente, zum Beispiel `i18n/en/legal/Datenschutz.tsx`, statt Hunderter Einzelschlüssel. Oben steht in jeder Übersetzung ein Hinweis mit Link: „Rechtlich verbindlich ist die deutsche Fassung.“
+- **Nur die eigene Sprache wird ausgeliefert.** Jede Route bekommt einen `loader`, der beim Build läuft und nur die Texte ihrer Sprache an die Seite gibt. Der Root-Loader liefert das `ui`-Wörterbuch für Kopf, Fuß und Formulare. So wächst das JavaScript pro Seite nicht mit der Zahl der Sprachen, und das 120-KB-Budget hält. **Das wird als Erstes in einem kleinen Spike geprüft** (Abschnitt 4, Phase 1), weil die Seite bisher keine Loader nutzt.
+- **Datum und Zahlen** über `Intl` mit dem Sprachcode, zum Beispiel `formatDate` in `utils/formatDate.ts`.
+
+### 2.3 Fachbegriffe
+
+- Pro Sprache ein Glossar `docs/glossar/<sprache>.md`. Ausgangspunkt ist die Tabelle in `docs/CONTENT.md`: Pflegegrad, Pflegekasse, Pflegesachleistung, Entlastungsbetrag, Verhinderungspflege, Grundpflege, Behandlungspflege, Beratungsbesuch nach § 37 Abs. 3 SGB XI.
+- **Wunsch des Kunden:** Beim ersten Vorkommen auf einer Seite steht der deutsche Begriff in Klammern dahinter, zum Beispiel „care level (Pflegegrad)“. Der deutsche Begriff bekommt `lang="de"`, damit Screenreader ihn richtig aussprechen.
+- Die Regeln aus `CONTENT.md` gelten sinngemäß: kurze Sätze, keine Werbesprache. Anrede:
+  - Deutsch, Niederländisch, Türkisch und Russisch kennen eine Höflichkeitsform. Wie im Deutschen gilt: auf den Karriereseiten die vertraute Form, sonst die Höflichkeitsform.
+  - Englisch hat keine Unterscheidung.
+  - Für Arabisch gilt Hocharabisch (Fusha) in neutraler Anrede.
+
+### 2.4 Sprachwahl in der Kopfzeile
+
+- Ein Knopf mit Weltkugel-Symbol und dem Kürzel der aktuellen Sprache („DE“), ab Tablet-Breite mit dem vollen Namen. Er öffnet eine Liste mit Links in der jeweiligen Sprache: Deutsch, English, Nederlands, Türkçe, Русский, العربية.
+- **Am Handy sichtbar in der oberen Leiste**, nicht nur im Menü, wie vom Kunden gewünscht. Platz bei 360 px: Logo, Telefonnummer, Sprache, Menü. Das wird mit Screenshots bei 320, 360 und 200 % Zoom geprüft. Wird es zu eng, rückt die Telefonnummer in die mobile Kontaktleiste unten, wo sie ohnehin steht.
+- **Jeder Link führt auf dieselbe Seite in der anderen Sprache.**
+- Jeder Eintrag hat `lang` und `hreflang`, Arabisch zusätzlich `dir="rtl"`. Die aktuelle Sprache ist mit `aria-current` markiert.
+- Bedienbar mit der Tastatur: öffnen, schließen mit Escape, der Fokus kehrt zum Knopf zurück. Es gibt einen RTL-Test.
+- Keine Flaggen. Sprachen sind keine Länder.
+- **Keine automatische Umleitung** nach Browsersprache. Das irritiert und schadet der Indexierung. Die gewählte Sprache wird auch nicht gespeichert, die Adresse genügt. Das braucht weder Cookie noch `localStorage`.
+
+### 2.5 Arabisch von rechts nach links
+
+- `<html lang="ar" dir="rtl">` über den Root-Loader.
+- Die rund 40 physischen CSS-Angaben werden auf logische umgestellt: `padding-inline-start`, `inset-inline-end`, `text-align: start`, `border-inline-start` usw. Das ist auch für die anderen Sprachen neutral.
+- Die 14 Verschiebungen (`translate`) und die Pfeil-Symbole (`ArrowRightIcon` u. a.) werden mit `:dir(rtl)` gespiegelt. Symbole ohne Richtung, wie Telefon, Uhr und Herz, bleiben.
+- Telefonnummern, E-Mail-Adressen, Postleitzahlen und Paragrafen bleiben links nach rechts (`dir="ltr"` bzw. `<bdi>`).
+- Bewegte Elemente prüfen: Einblenden, Fotos in der Leistungsübersicht, Drehkarten, Zeitleiste, Karte des Einsatzgebiets, mitlaufende Seitennavigation.
+- Ein Lint-Check (Skript oder Stylelint-Regel) verhindert, dass neue physische Angaben dazukommen.
+
+### 2.6 Schriften (eigener Server, OFL-Lizenz)
+
+| Sprachen | Lösung |
+|---|---|
+| en, nl, tr | Bestehende Dateien (`latin`, `latin-ext`), nichts zu tun |
+| ru | Erst prüfen, ob Atkinson Hyperlegible Next und Plus Jakarta Sans kyrillische Zeichen haben. Sonst **Noto Sans** mit den Subsets `cyrillic` und `cyrillic-ext`, gleiche Schnitte. |
+| ar | **Noto Sans Arabic** (400, 600, 700), gut lesbar, viele Schnitte, OFL. Alternative: IBM Plex Sans Arabic. |
+
+- WOFF2 mit `unicode-range` in `app/styles/fonts.css`. Deutsche Seiten laden dadurch nichts zusätzlich. Preload nur auf Seiten der jeweiligen Sprache. Lizenzdateien in `public/fonts/`.
+- Arabisch braucht etwas mehr Zeilenhöhe. Dafür gibt es einen eigenen Token unter `:lang(ar)`.
+- `docs/DESIGN.md`, Abschnitt Typografie, wird ergänzt.
+
+### 2.7 Formulare und Backend
+
+- **Das Backend liefert künftig Fehlercodes statt deutscher Sätze**, zum Beispiel `nameRequired` im ProblemDetails-Feld `errors`. Das Frontend übersetzt den Code mit dem Wörterbuch der Seite. Unbekannte Codes ergeben eine allgemeine Meldung in der Seitensprache. Die Schlüssel in `features/forms/messages.ts` gibt es schon, sie werden zum Vertrag zwischen Backend und Frontend. Dafür müssen die Backend-Tests angepasst werden.
+- **Neu, vorgeschlagen:** Formulare schicken die Sprache der Seite mit (`language: "tr"`). Das Backend speichert sie, und die Benachrichtigung ans Büro nennt sie. So weiß das Team, in welcher Sprache geantwortet werden sollte. Das braucht eine kleine Migration.
+- Die Einwilligungstexte (Art. 9 DSGVO) werden übersetzt. Die Versionskennung in `Consent.CurrentVersion` gilt weiter für den deutschen Text. Im Plan der Rechtsprüfung steht ausdrücklich, dass es Übersetzungen gibt.
+
+### 2.8 Suchmaschinen und Link-Vorschau
+
+- `pageMeta` (`app/meta.ts`) bekommt die Sprache und erzeugt:
+  - `<link rel="alternate" hreflang="…">` für alle 6 Sprachen und `x-default` (Deutsch)
+  - canonical pro Sprache
+  - `og:locale` (`de_DE`, `en_GB`, `nl_NL`, `tr_TR`, `ru_RU`, `ar_AR`) und `og:locale:alternate`
+- `scripts/seo-files.mjs` ergänzt die Sitemap um `xhtml:link`-Einträge je Sprache.
+- Die Firmendaten für Google (schema.org) bleiben einmal auf Deutsch. Dazu kommt `availableLanguage`, aber nur mit Sprachen, die das Team **am Telefon wirklich spricht** (siehe Abschnitt 5).
+- Das Vorschaubild bleibt sprachneutral. Text darauf: Name und Telefon. Der Satz „Wir pflegen Menschen zu Hause …“ wird entfernt, oder es gibt pro Sprache ein eigenes Bild. Vorschlag: ein Bild ohne Satz.
+
+---
+
+## 3. Übersetzungen erstellen und prüfen
+
+Vorschlag, als Antwort an den Kunden geeignet:
+
+1. **Entwurf durch Eulah IT mit KI-Unterstützung**, auf Grundlage des Glossars, für alle fünf Sprachen. Die deutschen Texte müssen vorher feststehen.
+2. **Prüfung durch Muttersprachler mit Pflege-Hintergrund**, eine Person pro Sprache. Möglich sind Pflegekräfte aus dem eigenen Team, Bekannte oder ein Übersetzungsbüro, das nur prüft (Lektorat), statt komplett neu zu übersetzen. Das Lektorat ist deutlich günstiger als eine vollständige Fachübersetzung.
+3. **Rechtsseiten:** Datenschutz, Impressum und Barrierefreiheit werden **erst nach der deutschen Rechtsprüfung** übersetzt. Sonst müssten sie zweimal übersetzt werden. Bis dahin zeigen die fremdsprachigen Fassungen dieser Seiten den deutschen Text mit einem Hinweis in der Seitensprache. Ob das für den Livegang genügt, entscheidet der Kunde.
+4. Jede Sprache steht in `docs/OFFENE-PUNKTE.md` mit dem Status „Entwurf“, „geprüft von …, am …“. Ungeprüfte Sprachen gehen nicht live. Die Sprachwahl zeigt nur Sprachen, die in `locales.ts` als geprüft markiert sind.
+5. **Pflege nach dem Start:** Jede Änderung an einem deutschen Text muss in fünf Sprachen nachgezogen werden. Ein Test meldet geänderte deutsche Texte, deren Übersetzung älter ist. Dafür wird pro Eintrag ein Hash des deutschen Textes gespeichert.
+
+**Mehrkosten** (Frage des Kunden) entstehen beim Lektorat durch Muttersprachler und laufend bei jeder Textänderung. Die Höhe legt Eulah IT fest. Grundlage: rund 24 000 Wörter.
+
+---
+
+## 4. Phasen
+
+Jede Phase endet mit grünem Lint, Typecheck, Unit- und E2E-Tests und wird einzeln committet.
+
+| Phase | Inhalt | Ergebnis |
+|---|---|---|
+| **1. Spike** | Loader mit Prerendering für zwei Routen ausprobieren, Bundle-Größe messen | Entscheidung, ob 2.2 so trägt |
+| **2. Grundgerüst** | `i18n/`, Routen pro Sprache, Root-Loader mit `lang`/`dir`, alle deutschen Texte in Wörterbücher verschoben | Die Seite sieht **exakt aus wie vorher**, alle Tests grün |
+| **3. CSS logisch** | Physische CSS-Angaben umstellen, Lint-Check | Sichtbar unverändert |
+| **4. Englisch** | Glossar, Übersetzung, Sprachwahl, hreflang, Sitemap, Backend-Fehlercodes | Erste Zweitsprache, intern prüfbar |
+| **5. nl, tr, ru** | Übersetzungen, kyrillische Schrift | Drei weitere Sprachen |
+| **6. Arabisch** | Übersetzung, arabische Schrift, RTL-Feinschliff, Screenshots | Gespiegelte Seite |
+| **7. Rechtsseiten** | Nach der deutschen Rechtsprüfung übersetzen, Hinweis auf die deutsche Fassung | Alle Seiten vollständig |
+| **8. Prüfung** | axe und Tastatur-Tests je Sprache, Navigation 768–1366 px je Sprache (A12), Lighthouse | Definition of Done |
+
+Phase 1 bis 3 ändern nichts Sichtbares und können sofort starten. Ab Phase 4 werden Texte übersetzt. Dafür müssen die deutschen Texte stabil sein, die Entscheidungen aus Abschnitt 5 gefallen sein und die Leistungsfotos (A13) feststehen, weil sich sonst die Alt-Texte doppelt ändern.
+
+---
+
+## 5. Offene Entscheidungen
+
+Mit Empfehlung:
+
+1. **Pfade deutsch lassen** (`/tr/leistungen/grundpflege`) statt übersetzt: empfohlen, siehe 2.1.
+2. **Backend liefert Fehlercodes:** empfohlen, siehe 2.7. Die Alternative wäre, dass das Frontend die deutschen Sätze zurückübersetzt. Das ist zerbrechlich.
+3. **Sprache der Anfrage speichern und im Büro anzeigen:** empfohlen, siehe 2.7.
+4. **Übersetzungsweg:** KI-Entwurf plus Lektorat durch Muttersprachler, empfohlen, siehe Abschnitt 3. Das entscheidet Eulah IT mit dem Kunden.
+5. **Rechtsseiten erst nach der Rechtsprüfung übersetzen:** empfohlen, siehe Abschnitt 3.
+
+Fragen an den Kunden, ohne Antwort geht es nicht:
+
+6. **Welche Sprachen spricht das Team am Telefon und beim Hausbesuch?** Wer die Seite auf Arabisch liest, ruft vielleicht an und spricht Arabisch. Die übersetzten Seiten sollten ehrlich sagen, in welchen Sprachen wir beraten können, zum Beispiel „Am Telefon sprechen wir Deutsch und Türkisch.“ Bis zur Antwort: `[[INHALT FEHLT: Sprachen des Teams]]`. Das Gleiche gilt für Antworten auf Formulare in fremder Sprache.
+7. **Wer prüft die Übersetzungen** in den einzelnen Sprachen, und bis wann?
+8. **Reicht für den Livegang** eine Teilmenge der Sprachen, zum Beispiel Englisch und Türkisch zuerst, wenn die Prüfung bei anderen länger dauert?
