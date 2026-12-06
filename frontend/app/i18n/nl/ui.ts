@@ -58,7 +58,7 @@ export const ui = {
     hint: "Wijs een plaats aan.",
     placesLabel: "Plaatsen in ons werkgebied",
     distancesLabel: "Plaatsen en afstanden vanaf ons kantoor",
-    distance: "ca. {km} km · ca. {minutes} min. met de auto",
+    distance: "ca. {km}\u00a0km · ca. {minutes}\u00a0min. met de auto",
     instructions: "Wijs een plaats aan om de geschatte route vanaf ons kantoor aan de {street} te zien.",
   },
   jobPosting: {
