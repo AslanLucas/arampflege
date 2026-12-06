@@ -93,6 +93,53 @@ public sealed class ContactEndpointTests(ApiFactory factory)
         Assert.Equal(expected, stored.Topic);
     }
 
+    [Theory]
+    [InlineData("en", "en")]
+    [InlineData("", null)]
+    [InlineData(null, null)]
+    public async Task Stores_the_language_of_the_page(string? language, string? expected)
+    {
+        using var client = factory.CreateClient();
+        var name = $"Test {Guid.NewGuid()}";
+        var token = await factory.GetValidFormTokenAsync(client);
+
+        var response = await client.PostAsJsonAsync(Path, new
+        {
+            name,
+            phone = "0521 123456",
+            message = "Please call me back.",
+            consent = true,
+            language,
+            formToken = token,
+        }, TestContext.Current.CancellationToken);
+
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        await using var scope = factory.Services.CreateAsyncScope();
+        var stored = await scope.ServiceProvider.GetRequiredService<AppDbContext>().ContactRequests
+            .SingleAsync(request => request.Name == name, TestContext.Current.CancellationToken);
+        Assert.Equal(expected, stored.Language);
+    }
+
+    [Fact]
+    public async Task Rejects_an_unknown_language()
+    {
+        using var client = factory.CreateClient();
+        var token = await factory.GetValidFormTokenAsync(client);
+
+        var response = await client.PostAsJsonAsync(Path, new
+        {
+            name = "Test",
+            phone = "0521 123456",
+            message = "Bitte melden Sie sich.",
+            consent = true,
+            language = "fr",
+            formToken = token,
+        }, TestContext.Current.CancellationToken);
+
+        var errors = await ProblemDetailsAssertions.ReadFieldErrorsAsync(response);
+        Assert.Equal(["languageInvalid"], errors["language"]);
+    }
+
     [Fact]
     public async Task Rejects_an_unknown_topic()
     {
@@ -110,7 +157,7 @@ public sealed class ContactEndpointTests(ApiFactory factory)
         }, TestContext.Current.CancellationToken);
 
         var errors = await ProblemDetailsAssertions.ReadFieldErrorsAsync(response);
-        Assert.Equal([FormMessages.TopicInvalid], errors["topic"]);
+        Assert.Equal(["topicInvalid"], errors["topic"]);
     }
 
     [Fact]
@@ -128,7 +175,7 @@ public sealed class ContactEndpointTests(ApiFactory factory)
         }, TestContext.Current.CancellationToken);
 
         var errors = await ProblemDetailsAssertions.ReadFieldErrorsAsync(response);
-        Assert.Equal([FormMessages.PhoneOrEmailRequired], errors["phone"]);
+        Assert.Equal(["phoneOrEmailRequired"], errors["phone"]);
     }
 
     [Fact]
@@ -147,10 +194,10 @@ public sealed class ContactEndpointTests(ApiFactory factory)
         }, TestContext.Current.CancellationToken);
 
         var errors = await ProblemDetailsAssertions.ReadFieldErrorsAsync(response);
-        Assert.Equal([FormMessages.NameTooLong], errors["name"]);
-        Assert.Equal([FormMessages.EmailInvalid], errors["email"]);
-        Assert.Equal([FormMessages.MessageTooLong], errors["message"]);
-        Assert.Equal([FormMessages.ConsentRequired], errors["consent"]);
+        Assert.Equal(["nameTooLong"], errors["name"]);
+        Assert.Equal(["emailInvalid"], errors["email"]);
+        Assert.Equal(["messageTooLong"], errors["message"]);
+        Assert.Equal(["consentRequired"], errors["consent"]);
     }
 
     [Fact]

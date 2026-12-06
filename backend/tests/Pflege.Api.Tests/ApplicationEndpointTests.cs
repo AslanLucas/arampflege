@@ -23,7 +23,8 @@ public sealed class ApplicationEndpointTests(ApiFactory factory)
         string name,
         (byte[] Content, string FileName, string ContentType)? resume = null,
         string? website = null,
-        string qualification = "pflegefachkraft")
+        string qualification = "pflegefachkraft",
+        string? language = null)
     {
         var form = new MultipartFormDataContent
         {
@@ -37,6 +38,10 @@ public sealed class ApplicationEndpointTests(ApiFactory factory)
         if (website is not null)
         {
             form.Add(new StringContent(website), "website");
+        }
+        if (language is not null)
+        {
+            form.Add(new StringContent(language), "language");
         }
         if (resume is { } file)
         {
@@ -145,7 +150,7 @@ public sealed class ApplicationEndpointTests(ApiFactory factory)
         var response = await client.PostAsync(Path, Form(token, name, (content, fileName, contentType)), TestContext.Current.CancellationToken);
 
         var errors = await ProblemDetailsAssertions.ReadFieldErrorsAsync(response);
-        Assert.Equal([ApplicationMessages.ResumeType], errors["resume"]);
+        Assert.Equal(["resumeType"], errors["resume"]);
         Assert.Null(await FindAsync(name));
         Assert.Equal(filesBefore, factory.StoredFileCount);
     }
@@ -162,12 +167,12 @@ public sealed class ApplicationEndpointTests(ApiFactory factory)
         var response = await client.PostAsync(Path, Form(token, name, (content, "lebenslauf.pdf", "application/pdf")), TestContext.Current.CancellationToken);
 
         var errors = await ProblemDetailsAssertions.ReadFieldErrorsAsync(response);
-        Assert.Equal([ApplicationMessages.ResumeTooLarge], errors["resume"]);
+        Assert.Equal(["resumeTooLarge"], errors["resume"]);
         Assert.Null(await FindAsync(name));
     }
 
     [Fact]
-    public async Task Returns_german_field_errors_for_missing_fields()
+    public async Task Returns_error_codes_for_missing_fields()
     {
         using var client = factory.CreateClient();
         var token = await factory.GetValidFormTokenAsync(client);
@@ -176,15 +181,29 @@ public sealed class ApplicationEndpointTests(ApiFactory factory)
         var response = await client.PostAsync(Path, form, TestContext.Current.CancellationToken);
 
         var errors = await ProblemDetailsAssertions.ReadFieldErrorsAsync(response);
-        Assert.Equal([ApplicationMessages.PositionRequired], errors["position"]);
-        Assert.Equal([ApplicationMessages.NameRequired], errors["name"]);
-        Assert.Equal([ApplicationMessages.PhoneRequired], errors["phone"]);
-        Assert.Equal([ApplicationMessages.QualificationRequired], errors["qualification"]);
-        Assert.Equal([ApplicationMessages.ConsentRequired], errors["consent"]);
+        Assert.Equal(["positionRequired"], errors["position"]);
+        Assert.Equal(["nameRequired"], errors["name"]);
+        Assert.Equal(["phoneRequired"], errors["phone"]);
+        Assert.Equal(["qualificationRequired"], errors["qualification"]);
+        Assert.Equal(["consentRequired"], errors["consent"]);
     }
 
     [Fact]
-    public async Task Addresses_applicants_informally_when_the_form_expired()
+    public async Task Stores_the_language_of_the_page()
+    {
+        using var client = factory.CreateClient();
+        var name = $"Bewerbung {Guid.NewGuid()}";
+        var token = await factory.GetValidFormTokenAsync(client);
+
+        using var form = Form(token, name, language: "tr");
+        var response = await client.PostAsync(Path, form, TestContext.Current.CancellationToken);
+
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        Assert.Equal("tr", (await FindAsync(name))?.Language);
+    }
+
+    [Fact]
+    public async Task Reports_an_expired_form()
     {
         using var client = factory.CreateClient();
 
@@ -192,7 +211,7 @@ public sealed class ApplicationEndpointTests(ApiFactory factory)
         var response = await client.PostAsync(Path, form, TestContext.Current.CancellationToken);
 
         var errors = await ProblemDetailsAssertions.ReadFieldErrorsAsync(response);
-        Assert.Equal([ApplicationMessages.FormExpired], errors["form"]);
+        Assert.Equal(["formExpired"], errors["form"]);
     }
 
     [Theory]
@@ -225,7 +244,7 @@ public sealed class ApplicationEndpointTests(ApiFactory factory)
         var response = await client.PostAsync(Path, form, TestContext.Current.CancellationToken);
 
         var errors = await ProblemDetailsAssertions.ReadFieldErrorsAsync(response);
-        Assert.Equal([ApplicationMessages.QualificationRequired], errors["qualification"]);
+        Assert.Equal(["qualificationRequired"], errors["qualification"]);
     }
 
     [Fact]

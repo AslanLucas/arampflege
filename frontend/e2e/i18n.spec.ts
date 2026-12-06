@@ -190,3 +190,29 @@ test.describe("Language hint for a browser language without pages", () => {
     await expect(page.getByRole("complementary", { name: /Sprache|Language/ })).toHaveCount(0);
   });
 });
+
+test("the English contact form sends its language and shows server errors in English", async ({ page }) => {
+  let body: unknown;
+  await page.route("**/api/form-tokens", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ token: "e2e-token" }) }),
+  );
+  await page.route("**/api/contact-requests", async (route) => {
+    body = route.request().postDataJSON();
+    await route.fulfill({
+      status: 400,
+      contentType: "application/problem+json",
+      body: JSON.stringify({ errors: { phone: ["phoneInvalid"] } }),
+    });
+  });
+  await page.goto("/en/kontakt");
+  await page.waitForLoadState("networkidle");
+
+  await page.getByLabel(/Your name/).fill("Erika Muster");
+  await page.getByLabel(/Phone number/).fill("0521 123456");
+  await page.getByLabel(/Your message/).fill("Please call me back.");
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "Send message" }).click();
+
+  await expect(page.getByLabel(/Phone number/)).toHaveAccessibleDescription(/using digits only/);
+  expect(body).toMatchObject({ language: "en" });
+});

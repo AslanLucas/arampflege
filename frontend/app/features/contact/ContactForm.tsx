@@ -12,7 +12,7 @@ import type { Service } from "../../content/services";
 import { site } from "../../content/site";
 import { useHydrated } from "../../hooks/useHydrated";
 import { fillNodes } from "../../i18n/format";
-import { useDictionary } from "../../i18n/useDictionary";
+import { useDictionary, useLocale } from "../../i18n/useDictionary";
 import { useGetFormTokenQuery } from "../forms/formApi";
 import { CONSENT_LABEL, NoScriptNotice, PrivacyNotice } from "../forms/FormNotices";
 import { EMAIL_PATTERN, PHONE_PATTERN, type ContactMessages } from "../forms/messages";
@@ -75,6 +75,7 @@ function validate(values: Values, messages: ContactMessages): FieldErrors {
 export function ContactForm() {
   const hydrated = useHydrated();
   const { forms, services, ui } = useDictionary();
+  const locale = useLocale();
   const text = forms.contact;
   const { messages } = text;
   const {
@@ -118,6 +119,7 @@ export function ContactForm() {
         topic: values.topic,
         message: values.message.trim(),
         consent: values.consent,
+        language: locale,
         website: values.website,
         formToken: token.token,
       }).unwrap();

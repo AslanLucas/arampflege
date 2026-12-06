@@ -69,4 +69,39 @@ public sealed class RequestNotifierTests(ApiFactory factory)
         Assert.DoesNotContain("Lebenslauf-Muster", mail.Body, StringComparison.Ordinal);
         Assert.DoesNotContain("0521", mail.Body, StringComparison.Ordinal);
     }
+
+    [Theory]
+    [InlineData("tr", "Gesendet von der Seite auf Türkisch.")]
+    [InlineData("de", null)]
+    [InlineData(null, null)]
+    public async Task Names_the_language_of_a_translated_page(string? language, string? expected)
+    {
+        var cancellationToken = TestContext.Current.CancellationToken;
+        using var client = factory.CreateClient();
+        var name = $"Test {Guid.NewGuid()}";
+        await client.PostAsJsonAsync("/api/contact-requests", new
+        {
+            name,
+            phone = "0521 987654",
+            message = "Bitte rufen Sie an.",
+            consent = true,
+            language,
+            formToken = await factory.GetValidFormTokenAsync(client),
+        }, cancellationToken);
+
+        await using var scope = factory.Services.CreateAsyncScope();
+        await scope.ServiceProvider.GetRequiredService<RequestNotifier>().NotifyPendingAsync(cancellationToken);
+
+        var contact = await scope.ServiceProvider.GetRequiredService<AppDbContext>().ContactRequests
+            .SingleAsync(request => request.Name == name, cancellationToken);
+        var mail = Assert.Single(factory.Mailer.Sent, sent => sent.Body.Contains(contact.Id.ToString(), StringComparison.Ordinal));
+        if (expected is null)
+        {
+            Assert.DoesNotContain("Gesendet von der Seite", mail.Body, StringComparison.Ordinal);
+        }
+        else
+        {
+            Assert.Contains(expected, mail.Body, StringComparison.Ordinal);
+        }
+    }
 }

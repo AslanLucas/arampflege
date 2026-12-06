@@ -18,6 +18,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             entity.Property(e => e.Email).HasMaxLength(254);
             entity.Property(e => e.Topic).HasMaxLength(50);
             entity.Property(e => e.Message).HasMaxLength(2000);
+            entity.Property(e => e.Language).HasMaxLength(5);
             entity.Property(e => e.ConsentVersion).HasMaxLength(50);
             entity.HasIndex(e => e.CreatedAt);
             entity.HasIndex(e => e.NotifiedAt);
@@ -31,6 +32,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             entity.Property(e => e.Email).HasMaxLength(254);
             entity.Property(e => e.Qualification).HasMaxLength(30);
             entity.Property(e => e.Message).HasMaxLength(1000);
+            entity.Property(e => e.Language).HasMaxLength(5);
             entity.Property(e => e.ResumeContentType).HasMaxLength(50);
             entity.Property(e => e.ConsentVersion).HasMaxLength(50);
             entity.HasIndex(e => e.CreatedAt);

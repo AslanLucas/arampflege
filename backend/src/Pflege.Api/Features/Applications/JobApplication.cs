@@ -15,6 +15,8 @@ public sealed class JobApplication : INotifiableRequest
     /// <summary>Encrypted file in the application file store; the original file name is not kept.</summary>
     public Guid? ResumeFileId { get; init; }
     public string? ResumeContentType { get; init; }
+    /// <summary>Language of the website page the request came from, e.g. "tr"; null before 2026-12.</summary>
+    public string? Language { get; init; }
     public required string ConsentVersion { get; init; }
     public required DateTimeOffset ConsentGivenAt { get; init; }
     public required DateTimeOffset CreatedAt { get; init; }

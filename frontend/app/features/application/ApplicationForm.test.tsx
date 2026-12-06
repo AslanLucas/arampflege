@@ -149,7 +149,7 @@ describe("ApplicationForm", () => {
   });
 
   it("shows the server's file check at the upload field", async () => {
-    mockApi({ ...formTokenHandler, [POST]: () => jsonResponse(400, { errors: { resume: [messages.resumeType] } }) });
+    mockApi({ ...formTokenHandler, [POST]: () => jsonResponse(400, { errors: { resume: ["resumeType"] } }) });
     await renderForm();
     fillRequired();
     chooseFile(["MZ"], "lebenslauf.pdf", "application/pdf");

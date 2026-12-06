@@ -158,6 +158,7 @@ export default function Datenschutz() {
           <li>Ihre Telefonnummer und/oder E-Mail-Adresse</li>
           <li>das gewählte Thema, wenn Sie eines auswählen</li>
           <li>Ihre Nachricht</li>
+          <li>die Sprache der Seite, von der Sie schreiben, damit wir möglichst in Ihrer Sprache antworten</li>
           <li>den Zeitpunkt der Anfrage und Ihrer Einwilligung</li>
         </ul>
         <p>
@@ -207,6 +208,7 @@ export default function Datenschutz() {
           <li>Ihre E-Mail-Adresse, wenn Sie sie angeben</li>
           <li>Ihre Qualifikation</li>
           <li>Ihre Nachricht und Ihren Lebenslauf, wenn Sie beides angeben</li>
+          <li>die Sprache der Seite, von der Sie sich bewerben</li>
           <li>den Zeitpunkt der Bewerbung und Ihrer Einwilligung</li>
         </ul>
         <p>

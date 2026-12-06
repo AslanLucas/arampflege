@@ -30,7 +30,8 @@ builder.Services.AddProblemDetails(options => options.CustomizeProblemDetails = 
 {
     if (context.ProblemDetails is HttpValidationProblemDetails validation)
     {
-        validation.Title = "Bitte prüfen Sie Ihre Angaben.";
+        // The website shows its own heading; the field errors are codes it translates (FormErrors).
+        validation.Title = "One or more fields are invalid.";
         // Field keys match the JSON property names the frontend sends (camelCase).
         var errors = validation.Errors.ToDictionary(
             entry => JsonNamingPolicy.CamelCase.ConvertName(entry.Key),

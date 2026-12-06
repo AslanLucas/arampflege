@@ -4,13 +4,13 @@ using Pflege.Api.Features.Forms;
 namespace Pflege.Api.Features.Contact;
 
 public sealed record CreateContactRequest(
-    [Required(ErrorMessage = FormMessages.NameRequired)]
-    [MaxLength(100, ErrorMessage = FormMessages.NameTooLong)]
+    [Required(ErrorMessage = FormErrors.NameRequired)]
+    [MaxLength(100, ErrorMessage = FormErrors.NameTooLong)]
     string? Name,
-    [RegularExpression(FormMessages.PhonePattern, ErrorMessage = FormMessages.PhoneInvalid)]
+    [RegularExpression(FormPatterns.Phone, ErrorMessage = FormErrors.PhoneInvalid)]
     string? Phone,
-    [OptionalEmailAddress(ErrorMessage = FormMessages.EmailInvalid)]
-    [MaxLength(254, ErrorMessage = FormMessages.EmailInvalid)]
+    [OptionalEmailAddress(ErrorMessage = FormErrors.EmailInvalid)]
+    [MaxLength(254, ErrorMessage = FormErrors.EmailInvalid)]
     string? Email,
     // Optional; the values mirror the service slugs in frontend/app/content/services.ts.
     [AllowedValues(
@@ -23,13 +23,16 @@ public sealed record CreateContactRequest(
         "verhinderungspflege",
         "pflegeberatung",
         "sonstiges",
-        ErrorMessage = FormMessages.TopicInvalid)]
+        ErrorMessage = FormErrors.TopicInvalid)]
     string? Topic,
-    [Required(ErrorMessage = FormMessages.MessageRequired)]
-    [MaxLength(2000, ErrorMessage = FormMessages.MessageTooLong)]
+    [Required(ErrorMessage = FormErrors.MessageRequired)]
+    [MaxLength(2000, ErrorMessage = FormErrors.MessageTooLong)]
     string? Message,
-    [Range(typeof(bool), "true", "true", ErrorMessage = FormMessages.ConsentRequired)]
+    [Range(typeof(bool), "true", "true", ErrorMessage = FormErrors.ConsentRequired)]
     bool Consent,
+    // The language of the page the form was sent from, so the office knows how to reply.
+    [AllowedValues(null, "", "de", "en", "nl", "tr", "ru", "ar", ErrorMessage = FormErrors.LanguageInvalid)]
+    string? Language,
     string? FormToken,
     string? Website) : IFormSubmission, IValidatableObject
 {
@@ -37,7 +40,7 @@ public sealed record CreateContactRequest(
     {
         if (string.IsNullOrWhiteSpace(Phone) && string.IsNullOrWhiteSpace(Email))
         {
-            yield return new ValidationResult(FormMessages.PhoneOrEmailRequired, [nameof(Phone)]);
+            yield return new ValidationResult(FormErrors.PhoneOrEmailRequired, [nameof(Phone)]);
         }
     }
 }

@@ -34,6 +34,7 @@ public static class ContactEndpoints
                 Email = NullIfEmpty(request.Email),
                 Topic = NullIfEmpty(request.Topic),
                 Message = request.Message!.Trim(),
+                Language = NullIfEmpty(request.Language),
                 ConsentVersion = Consent.CurrentVersion,
                 ConsentGivenAt = now,
                 CreatedAt = now,

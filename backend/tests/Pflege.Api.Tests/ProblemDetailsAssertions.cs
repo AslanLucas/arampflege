@@ -6,14 +6,17 @@ namespace Pflege.Api.Tests;
 
 public static class ProblemDetailsAssertions
 {
-    /// <summary>Reads the field errors of a 400 response. Keys must match the camelCase JSON fields exactly.</summary>
+    /// <summary>
+    /// Reads the field errors of a 400 response. Keys must match the camelCase JSON fields exactly;
+    /// values are error codes (FormErrors), which the website translates.
+    /// </summary>
     public static async Task<Dictionary<string, string[]>> ReadFieldErrorsAsync(HttpResponseMessage response)
     {
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         Assert.Equal("application/problem+json", response.Content.Headers.ContentType?.MediaType);
 
         var problem = await response.Content.ReadFromJsonAsync<JsonElement>(TestContext.Current.CancellationToken);
-        Assert.Equal("Bitte prüfen Sie Ihre Angaben.", problem.GetProperty("title").GetString());
+        Assert.Equal("One or more fields are invalid.", problem.GetProperty("title").GetString());
         return problem.GetProperty("errors")
             .EnumerateObject()
             .ToDictionary(

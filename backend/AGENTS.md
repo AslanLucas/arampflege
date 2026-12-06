@@ -53,7 +53,8 @@ Vertical Slices nach Feature. Keine Repository-Schicht über EF Core, keine Abst
 
 - Basis-Pfad `/api`, Ressourcen auf Englisch und im Plural: `/api/contact-requests`, `/api/applications`, `/api/jobs`
 - Fehler als **`ProblemDetails`** (RFC 9457) mit `errors`-Objekt je Feld, damit das Frontend Fehler direkt am Feld anzeigen kann
-- Fehlermeldungen für Nutzer auf Deutsch und gemäß `docs/CONTENT.md`; technische Logmeldungen auf Englisch
+- Fehler für Nutzer als **Codes** (`Features/Forms/FormErrors.cs`, z. B. `nameRequired`), nicht als Sätze. Die Webseite zeigt den Text aus dem Wörterbuch der Seitensprache (`frontend/app/i18n/<sprache>/forms.ts`, Entscheidung 2026-12-06); ein Frontend-Test gleicht die Codes ab. Technische Logmeldungen auf Englisch
+- Formulare schicken die Sprache der Seite mit (`language`); sie wird gespeichert und in der Benachrichtigung genannt
 - Request- und Response-DTOs als `record`, Entities nie direkt nach außen geben
 - `CancellationToken` in allen asynchronen Endpunkten durchreichen
 

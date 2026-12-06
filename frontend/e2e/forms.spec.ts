@@ -70,7 +70,7 @@ test.describe("Contact form", () => {
 
   test("shows server errors at the field", async ({ page }) => {
     await mockFormApi(page, "/api/contact-requests", 400, {
-      errors: { phone: ["Bitte geben Sie eine Telefonnummer nur mit Ziffern an, zum Beispiel 0521 123456."] },
+      errors: { phone: ["phoneInvalid"] },
     });
     await page.goto("/kontakt");
     await page.waitForLoadState("networkidle");

@@ -98,7 +98,7 @@ test.describe("Careers", () => {
 
   test("is accessible in the error state and shows the server's file check", async ({ page }) => {
     await mockApplicationApi(page, 400, {
-      errors: { resume: ["Bitte laden Sie Ihren Lebenslauf als PDF, JPG oder PNG hoch."] },
+      errors: { resume: ["resumeType"] },
     });
     await page.goto("/karriere/bewerben");
     await page.waitForLoadState("networkidle");
@@ -115,6 +115,6 @@ test.describe("Careers", () => {
     await page.getByRole("button", { name: "Bewerbung senden" }).click();
 
     await expect(page.getByLabel(/Lebenslauf/)).toHaveAttribute("aria-invalid", "true");
-    await expect(page.getByRole("link", { name: "Bitte laden Sie Ihren Lebenslauf als PDF, JPG oder PNG hoch." })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Bitte lade deinen Lebenslauf als PDF, JPG oder PNG hoch." })).toBeVisible();
   });
 });

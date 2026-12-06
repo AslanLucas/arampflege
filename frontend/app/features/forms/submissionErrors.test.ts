@@ -5,16 +5,22 @@ import { toSubmissionErrors } from "./submissionErrors";
 const { messages } = de.forms.contact;
 
 describe("toSubmissionErrors", () => {
-  it("maps the first message of each field and keeps form errors apart", () => {
+  it("translates the first error code of each field and keeps form errors apart", () => {
     expect(
       toSubmissionErrors(
         {
           status: 400,
-          data: { errors: { phone: ["A", "B"], form: ["Formular abgelaufen"] } },
+          data: { errors: { phone: ["phoneInvalid", "phoneOrEmailRequired"], form: ["formExpired"] } },
         },
         messages,
       ),
-    ).toEqual({ fields: { phone: "A" }, form: "Formular abgelaufen" });
+    ).toEqual({ fields: { phone: messages.phoneInvalid }, form: messages.formExpired });
+  });
+
+  it("shows the general message for codes it does not know, never the code", () => {
+    expect(
+      toSubmissionErrors({ status: 400, data: { errors: { language: ["languageInvalid"] } } }, messages),
+    ).toEqual({ fields: {}, form: messages.failed });
   });
 
   it("explains rate limiting", () => {

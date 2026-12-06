@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Pflege.Api.Features.Forms;
 using Pflege.Api.Infrastructure.BackgroundJobs;
 using Pflege.Api.Infrastructure.Email;
 using Pflege.Api.Infrastructure.Persistence;
@@ -50,19 +51,25 @@ public sealed class RequestNotifier(
 
         foreach (var request in pending)
         {
-            await mailer.SendAsync(subject, Body(kind, request.Id), cancellationToken);
+            await mailer.SendAsync(subject, Body(kind, request.Id, request.Language), cancellationToken);
             request.NotifiedAt = time.GetUtcNow();
             await db.SaveChangesAsync(cancellationToken);
         }
         return pending.Count;
     }
 
-    private static string Body(string kind, Guid id) =>
+    private static string Body(string kind, Guid id, string? language) =>
         $"""
         Über die Webseite ist eine neue {kind} eingegangen.
 
         Vorgangsnummer: {id}
-
+        {LanguageLine(language)}
         Aus Datenschutzgründen enthält diese E-Mail keine Angaben aus der Anfrage.
         """;
+
+    // Requests from a translated page name its language, so the team knows how to reply.
+    private static string LanguageLine(string? language) =>
+        language is null or "de" || !SiteLanguages.GermanNames.TryGetValue(language, out var name)
+            ? ""
+            : $"Gesendet von der Seite auf {name}. Bitte nach Möglichkeit in dieser Sprache antworten.\n";
 }

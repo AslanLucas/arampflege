@@ -82,6 +82,7 @@ describe("ContactForm", () => {
       topic: "",
       message: "Bitte rufen Sie zurück.",
       consent: true,
+      language: "de",
       formToken: "test-token",
     });
   });
@@ -110,7 +111,7 @@ describe("ContactForm", () => {
 
   it("asks to reload when the server reports an expired form", async () => {
     const expired = "Das Formular ist abgelaufen. Bitte laden Sie die Seite neu und senden Sie es noch einmal.";
-    mockApi({ ...formTokenHandler, [POST]: () => jsonResponse(400, { errors: { form: [expired] } }) });
+    mockApi({ ...formTokenHandler, [POST]: () => jsonResponse(400, { errors: { form: ["formExpired"] } }) });
     await renderForm();
     fireEvent.change(screen.getByLabelText(/Ihr Name/), { target: { value: "Erika Muster" } });
     fireEvent.change(screen.getByLabelText(/Telefonnummer/), { target: { value: "0521 123456" } });

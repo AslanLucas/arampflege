@@ -16,13 +16,15 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
 
-type FallbackTexts = Pick<ContactMessages, "failed" | "tooManyRequests">;
+type FormTexts = Pick<ContactMessages, "failed" | "tooManyRequests"> & Partial<Record<string, string>>;
 
 /**
- * Maps an RTK Query error (ProblemDetails from the API) to field and form errors. `texts` holds
- * the client's own messages, so a form can use its own form of address.
+ * Maps an RTK Query error (ProblemDetails from the API) to field and form errors. The API sends
+ * error codes (backend FormErrors.cs) such as "nameRequired"; `texts` is the form's message
+ * dictionary in the page's language and form of address. An unknown code gets the general
+ * message, so a visitor never sees a code.
  */
-export function toSubmissionErrors(error: unknown, texts: FallbackTexts): SubmissionErrors {
+export function toSubmissionErrors(error: unknown, texts: FormTexts): SubmissionErrors {
   if (!isRecord(error)) {
     return { fields: {}, form: texts.failed };
   }
@@ -35,13 +37,14 @@ export function toSubmissionErrors(error: unknown, texts: FallbackTexts): Submis
     const { errors = {} } = error.data as ValidationProblem;
     const fields: FieldErrors = {};
     let form: string | undefined;
-    for (const [key, values] of Object.entries(errors)) {
-      const message = values?.[0];
-      if (!message) {
+    for (const [key, codes] of Object.entries(errors)) {
+      const code = codes?.[0];
+      if (!code) {
         continue;
       }
-      if (key === "form") {
-        form = message;
+      const message = texts[code];
+      if (key === "form" || !message) {
+        form = message ?? texts.failed;
       } else {
         fields[key] = message;
       }

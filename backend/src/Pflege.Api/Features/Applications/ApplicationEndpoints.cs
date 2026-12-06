@@ -39,13 +39,13 @@ public static class ApplicationEndpoints
         {
             if (resume.Length > ResumeFileValidator.MaxBytes)
             {
-                return ResumeError(ApplicationMessages.ResumeTooLarge);
+                return ResumeError(FormErrors.ResumeTooLarge);
             }
             await using var header = resume.OpenReadStream();
             resumeContentType = await ResumeFileValidator.DetectContentTypeAsync(header, cancellationToken);
             if (resumeContentType is null)
             {
-                return ResumeError(ApplicationMessages.ResumeType);
+                return ResumeError(FormErrors.ResumeType);
             }
         }
 
@@ -67,6 +67,7 @@ public static class ApplicationEndpoints
                 Email = string.IsNullOrWhiteSpace(request.Email) ? null : request.Email.Trim(),
                 Qualification = request.Qualification!,
                 Message = string.IsNullOrWhiteSpace(request.Message) ? null : request.Message.Trim(),
+                Language = string.IsNullOrEmpty(request.Language) ? null : request.Language,
                 ResumeFileId = fileId,
                 ResumeContentType = resumeContentType,
                 ConsentVersion = Consent.CurrentVersion,
@@ -84,9 +85,9 @@ public static class ApplicationEndpoints
                 throw;
             }
             return entity.Id;
-        }, cancellationToken, ApplicationMessages.FormExpired);
+        }, cancellationToken);
     }
 
-    private static ValidationProblem ResumeError(string message) =>
-        TypedResults.ValidationProblem(new Dictionary<string, string[]> { ["resume"] = [message] });
+    private static ValidationProblem ResumeError(string code) =>
+        TypedResults.ValidationProblem(new Dictionary<string, string[]> { ["resume"] = [code] });
 }

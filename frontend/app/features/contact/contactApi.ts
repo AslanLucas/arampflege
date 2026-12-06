@@ -7,6 +7,8 @@ export type ContactRequestBody = {
   topic: string;
   message: string;
   consent: boolean;
+  /** Language of the page, so the office knows how to reply. */
+  language: string;
   formToken: string;
   website: string;
 };

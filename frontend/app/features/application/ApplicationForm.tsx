@@ -15,7 +15,7 @@ import { INITIATIVE, jobBySlug } from "../../content/jobs";
 import { site } from "../../content/site";
 import { useHydrated } from "../../hooks/useHydrated";
 import { fill, fillNodes } from "../../i18n/format";
-import { useDictionary } from "../../i18n/useDictionary";
+import { useDictionary, useLocale } from "../../i18n/useDictionary";
 import { useGetFormTokenQuery } from "../forms/formApi";
 import { CONSENT_LABEL, NoScriptNotice, PrivacyNotice } from "../forms/FormNotices";
 import {
@@ -78,6 +78,7 @@ function validate(values: Values, resume: File | null, messages: ApplicationMess
 export function ApplicationForm() {
   const hydrated = useHydrated();
   const { careers, forms, jobs, ui } = useDictionary();
+  const locale = useLocale();
   const text = forms.application;
   const { messages } = text;
   const positionOptions = [
@@ -130,6 +131,7 @@ export function ApplicationForm() {
     body.append("qualification", values.qualification);
     body.append("message", values.message.trim());
     body.append("consent", String(values.consent));
+    body.append("language", locale);
     body.append("website", values.website);
     body.append("formToken", token.token);
     if (resume) {

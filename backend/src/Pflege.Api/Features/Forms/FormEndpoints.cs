@@ -23,22 +23,20 @@ public static class FormEndpoints
 
     /// <summary>
     /// Shared handling for all form submissions. Suspected spam gets the same response as a
-    /// real submission but is not stored. <paramref name="formExpiredMessage"/> lets a form use
-    /// its own form of address.
+    /// real submission but is not stored.
     /// </summary>
     public static async Task<Results<Created, ValidationProblem>> HandleSubmissionAsync(
         IFormSubmission submission,
         FormTokenService tokens,
         ILogger logger,
         Func<CancellationToken, Task<Guid>> store,
-        CancellationToken cancellationToken,
-        string formExpiredMessage = FormMessages.FormExpired)
+        CancellationToken cancellationToken)
     {
         switch (tokens.Check(submission.FormToken, submission.Website))
         {
             case SubmissionCheck.Invalid:
                 return TypedResults.ValidationProblem(
-                    new Dictionary<string, string[]> { ["form"] = [formExpiredMessage] });
+                    new Dictionary<string, string[]> { ["form"] = [FormErrors.FormExpired] });
             case SubmissionCheck.Suspected:
                 logger.LogInformation("Discarded suspected automated submission");
                 return TypedResults.Created();

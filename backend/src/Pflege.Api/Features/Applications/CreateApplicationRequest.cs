@@ -4,34 +4,38 @@ using Pflege.Api.Features.Forms;
 namespace Pflege.Api.Features.Applications;
 
 // A class with settable properties rather than a positional record: form binding treats every
-// record constructor parameter as required and fails before validation can report German messages.
+// record constructor parameter as required and fails before validation can report its error codes.
 public sealed class CreateApplicationRequest : IFormSubmission
 {
-    [Required(ErrorMessage = ApplicationMessages.PositionRequired)]
-    [RegularExpression(@"^[a-z0-9-]{1,80}$", ErrorMessage = ApplicationMessages.PositionRequired)]
+    [Required(ErrorMessage = FormErrors.PositionRequired)]
+    [RegularExpression(@"^[a-z0-9-]{1,80}$", ErrorMessage = FormErrors.PositionRequired)]
     public string? Position { get; set; }
 
-    [Required(ErrorMessage = ApplicationMessages.NameRequired)]
-    [MaxLength(100, ErrorMessage = ApplicationMessages.NameTooLong)]
+    [Required(ErrorMessage = FormErrors.NameRequired)]
+    [MaxLength(100, ErrorMessage = FormErrors.NameTooLong)]
     public string? Name { get; set; }
 
-    [Required(ErrorMessage = ApplicationMessages.PhoneRequired)]
-    [RegularExpression(FormMessages.PhonePattern, ErrorMessage = ApplicationMessages.PhoneInvalid)]
+    [Required(ErrorMessage = FormErrors.PhoneRequired)]
+    [RegularExpression(FormPatterns.Phone, ErrorMessage = FormErrors.PhoneInvalid)]
     public string? Phone { get; set; }
 
-    [OptionalEmailAddress(ErrorMessage = ApplicationMessages.EmailInvalid)]
-    [MaxLength(254, ErrorMessage = ApplicationMessages.EmailInvalid)]
+    [OptionalEmailAddress(ErrorMessage = FormErrors.EmailInvalid)]
+    [MaxLength(254, ErrorMessage = FormErrors.EmailInvalid)]
     public string? Email { get; set; }
 
-    [Required(ErrorMessage = ApplicationMessages.QualificationRequired)]
-    [AllowedValues("pflegefachkraft", "pflegehilfskraft", "hauswirtschaft-betreuung", "ausbildung", "andere", ErrorMessage = ApplicationMessages.QualificationRequired)]
+    [Required(ErrorMessage = FormErrors.QualificationRequired)]
+    [AllowedValues("pflegefachkraft", "pflegehilfskraft", "hauswirtschaft-betreuung", "ausbildung", "andere", ErrorMessage = FormErrors.QualificationRequired)]
     public string? Qualification { get; set; }
 
-    [MaxLength(1000, ErrorMessage = ApplicationMessages.MessageTooLong)]
+    [MaxLength(1000, ErrorMessage = FormErrors.MessageTooLong)]
     public string? Message { get; set; }
 
-    [Range(typeof(bool), "true", "true", ErrorMessage = ApplicationMessages.ConsentRequired)]
+    [Range(typeof(bool), "true", "true", ErrorMessage = FormErrors.ConsentRequired)]
     public bool Consent { get; set; }
+
+    /// <summary>The language of the page the form was sent from, so the office knows how to reply.</summary>
+    [AllowedValues(null, "", "de", "en", "nl", "tr", "ru", "ar", ErrorMessage = FormErrors.LanguageInvalid)]
+    public string? Language { get; set; }
 
     public string? FormToken { get; set; }
 

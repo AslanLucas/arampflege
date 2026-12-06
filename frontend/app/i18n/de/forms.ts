@@ -1,5 +1,5 @@
 // Texts of the contact form ("Sie") and the short application ("du", docs/CONTENT.md).
-// The error messages have the same wording as the backend (FormMessages.cs, ApplicationMessages.cs).
+// The keys of the error messages are the codes the backend sends (FormErrors.cs).
 
 import { site } from "../../content/site";
 import { siteTexts } from "./site";
@@ -17,6 +17,7 @@ export const forms = {
       messageTooLong: "Bitte kürzen Sie Ihre Nachricht auf höchstens 2000 Zeichen.",
       consentRequired: "Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu.",
       notReady: "Das Formular wird noch geladen. Bitte senden Sie es in einem Moment noch einmal.",
+      formExpired: "Das Formular ist abgelaufen. Bitte laden Sie die Seite neu und senden Sie es noch einmal.",
       tooManyRequests: `Sie haben in kurzer Zeit mehrere Anfragen gesendet. Bitte versuchen Sie es später noch einmal oder rufen Sie uns an: ${site.phone.display}.`,
       failed: `Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es noch einmal oder rufen Sie uns an: ${site.phone.display}.`,
     },
@@ -50,6 +51,7 @@ export const forms = {
       resumeType: "Bitte lade deinen Lebenslauf als PDF, JPG oder PNG hoch.",
       consentRequired: "Bitte stimme der Verarbeitung deiner Angaben zu.",
       notReady: "Das Formular wird noch geladen. Bitte sende es in einem Moment noch einmal.",
+      formExpired: "Das Formular ist abgelaufen. Bitte lade die Seite neu und sende es noch einmal.",
       tooManyRequests: `Du hast in kurzer Zeit mehrere Anfragen gesendet. Bitte versuche es später noch einmal oder ruf uns an: ${site.phone.display}.`,
       failed: `Deine Bewerbung konnte nicht gesendet werden. Bitte versuche es noch einmal oder ruf uns an: ${site.phone.display}.`,
     },
