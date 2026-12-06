@@ -9,6 +9,8 @@
     "dev": "I18N_DRAFTS=1 react-router dev",
     "build": "react-router build && node scripts/seo-files.mjs",
     "preview": "node scripts/serve-static.mjs",
+    "i18n:export": "node scripts/translations.mjs export",
+    "i18n:import": "node scripts/translations.mjs import",
     "lint": "eslint . && node scripts/check-logical-css.mjs",
     "typecheck": "react-router typegen && tsc",
     "test": "vitest run",
