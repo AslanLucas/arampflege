@@ -39,7 +39,7 @@ export default function Kontakt() {
             Schreiben Sie uns
           </h2>
           <p className={styles.formIntro}>
-            Schreiben Sie kurz, worum es geht. Wir melden uns innerhalb von {site.replyTime}.
+            Schreiben Sie kurz, worum es geht. Wir melden uns {site.replyBy}.
           </p>
           <StoreProvider>
             <ContactForm />

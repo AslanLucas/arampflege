@@ -129,7 +129,7 @@ export function ContactForm() {
         <h2 ref={confirmationRef} tabIndex={-1}>
           Danke, wir haben Ihre Nachricht erhalten
         </h2>
-        <p>Wir melden uns innerhalb von {site.replyTime}.</p>
+        <p>Wir melden uns {site.replyBy}.</p>
         <p>
           Wenn es dringend ist, rufen Sie uns direkt an: <a href={site.phone.href}>{site.phone.display}</a>
         </p>

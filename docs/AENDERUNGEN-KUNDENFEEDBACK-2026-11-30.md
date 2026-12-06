@@ -349,14 +349,14 @@ Titel und Aufgaben bleiben.
 
 > **Kunde:** „Antwort innerhalb von 48 Stunden“ wirkt in der Pflege lang. Vorschlag: „Wir melden uns spätestens am nächsten Werktag.“
 
-- [ ] `frontend/app/content/site.ts` Z. 52, `replyTime: "48 Stunden"`. Bisher wird der Wert in Sätze eingesetzt („innerhalb von …“). Der neue Text ist ein ganzer Satz. Darum das Feld umbauen, z. B. zu `replySentence: "Wir melden uns spätestens am nächsten Werktag."`, oder an jeder Stelle passend formulieren. Verwendungen:
+- [x] `frontend/app/content/site.ts` Z. 52, `replyTime: "48 Stunden"`. Bisher wird der Wert in Sätze eingesetzt („innerhalb von …“). Der neue Text ist ein ganzer Satz. Darum das Feld umbauen, z. B. zu `replySentence: "Wir melden uns spätestens am nächsten Werktag."`, oder an jeder Stelle passend formulieren. Verwendungen:
   - `frontend/app/components/ContactPanel/ContactPanel.tsx` Z. 38
   - `frontend/app/routes/kontakt.tsx` Z. 39
   - `frontend/app/features/contact/ContactForm.tsx` Z. 132
   - `frontend/app/features/application/ApplicationForm.tsx` Z. 147. Karriere, also Du-Form: „Wir melden uns spätestens am nächsten Werktag bei dir.“
   - `frontend/app/routes/barrierefreiheit.tsx` Z. 208
-- [ ] Mit grep nach Resten suchen: `grep -rn "48" frontend/app | grep -i stunde`.
-- [ ] `docs/OFFENE-PUNKTE.md` Z. 55 und 59 aktualisieren: Antwortzeit am 2026-11-30 vom Kunden festgelegt.
+- [x] Mit grep nach Resten suchen: `grep -rn "48" frontend/app | grep -i stunde`.
+- [x] `docs/OFFENE-PUNKTE.md` Z. 55 und 59 aktualisieren: Antwortzeit am 2026-11-30 vom Kunden festgelegt.
 
 #### A10. Vorschau bei Facebook, WhatsApp und Instagram (Open Graph)
 

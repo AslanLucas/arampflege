@@ -195,7 +195,7 @@ export default function Barrierefreiheit() {
       <Section id="feedback">
         <p>
           Ist Ihnen eine Barriere aufgefallen, oder brauchen Sie einen Inhalt in einer anderen Form? Schreiben Sie uns
-          oder rufen Sie an. Wir antworten innerhalb von {site.replyTime}.
+          oder rufen Sie an. Wir antworten {site.replyBy}.
         </p>
         <PostalAddress />
         <p>

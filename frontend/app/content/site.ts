@@ -48,8 +48,8 @@ export const site = {
   ],
   /** For structured data (schema.org openingHoursSpecification). */
   openingHours: { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "16:00" },
-  /** Confirmed by the client on 2026-10-23; also used for applications. */
-  replyTime: "48 Stunden",
+  /** When we answer messages and applications, as worded by the client on 2026-11-30. */
+  replyBy: "spätestens am nächsten Werktag",
   /** Days after which requests and applications are deleted automatically (confirmed 2026-10-23); must match Retention__* in production. */
   retention: { requestDays: 90, applicationDays: 180 },
 } as const;

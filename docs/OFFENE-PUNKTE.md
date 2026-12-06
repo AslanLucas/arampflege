@@ -52,13 +52,13 @@ Format: `- [ ] Bereich – Beschreibung – Datei/Seite`
 - [x] Karriere – Drei Stellen mit Titel und Umfang (bestätigt 2026-10-22) – `frontend/app/content/jobs.ts`
 - [x] Karriere – Aufgaben, Voraussetzungen (Führerschein, Qualifikationen) und Angebot je Stelle; Einleitungstexte; Pflegefachkraft auch als stellvertretende Pflegedienstleitung; kein Veröffentlichungsdatum (Kunde, 2026-11-30) – `frontend/app/content/jobs.ts`
 - [ ] Karriere – Qualifikationsoptionen im Bewerbungsformular bestätigen (Pflegefachkraft, Pflegehilfskraft oder Pflegeassistenz, Hauswirtschafts- oder Betreuungskraft, in Ausbildung, andere) – `frontend/app/content/careers.ts`
-- [x] Karriere – Frist für die Rückmeldung auf Bewerbungen: 48 Stunden (bestätigt 2026-10-23) – Bestätigung im Bewerbungsformular
+- [x] Karriere – Frist für die Rückmeldung auf Bewerbungen: spätestens am nächsten Werktag (Kunde, 2026-11-30; vorher 48 Stunden) – Bestätigung im Bewerbungsformular
 - [x] Karriere – Dienstwagen, Diensthandy und Tablet (Kunde, 2026-11-30) – „Was dich bei uns erwartet“ (`frontend/app/content/careers.ts`)
 - [x] Karriere – Zuschläge, Einarbeitung, bezahlte Fortbildungen (Kunde, 2026-11-30); weitere Zusagen nur nach Bestätigung – `frontend/app/content/careers.ts`, `jobs.ts`
 - [x] Kontakt – Zusage, in welcher Frist Rückrufe erfolgen – entfallen: Rückruf wurde am 2026-10-23 auf Wunsch des Kunden entfernt
-- [x] Kontakt – Zusage, in welcher Frist auf Nachrichten geantwortet wird: 48 Stunden (bestätigt 2026-10-23) – `site.replyTime`: Kontakt-Karten (E-Mail), `/kontakt`, Bestätigung im Kontaktformular
+- [x] Kontakt – Zusage, in welcher Frist auf Nachrichten geantwortet wird: spätestens am nächsten Werktag (Kunde, 2026-11-30; vorher 48 Stunden) – `site.replyBy`: Kontakt-Karten (E-Mail), `/kontakt`, Bestätigung im Kontaktformular, Barrierefreiheitserklärung
 - [x] Kontakt – Rufbereitschaft rund um die Uhr – entfallen: am 2026-11-30 auf Wunsch des Kunden überall entfernt, nur noch Bürozeiten
-- [x] Kontakt – Das erste Beratungsgespräch ist kostenlos (bestätigt 2026-10-22) – Startseite oben
+- [x] Kontakt – Das Erstgespräch ist kostenlos (bestätigt 2026-10-22); überall „Kostenloses Erstgespräch“ (Kunde, 2026-11-30) – Startseite oben, Kopfzeile, mobile Leiste
 - [ ] Kontakt – Optional: Hinweise zu Parkplätzen und barrierefreiem Zugang zum Büro – Kontakt-Karten (Adresse)
 - [ ] Kontakt – Welcher Messenger für Angehörige? Vorher mit dem Datenschutzbeauftragten klären, ob er für Gesundheitsdaten zulässig ist – derzeit nirgends auf der Seite genannt; bei Bedarf in den Kontakt-Karten ergänzen
 - [x] Einsatzgebiet – Startseiten-Abschnitt „Kommen wir auch zu Ihnen?“ nennt Gronau (Westfalen) und Umgebung – `frontend/app/content/home.ts`

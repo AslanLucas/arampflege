@@ -35,7 +35,7 @@ export function ContactPanel() {
         <a href={site.email.href} className={styles.value}>
           {site.email.display}
         </a>
-        <p className={styles.cardText}>Antwort innerhalb von {site.replyTime}</p>
+        <p className={styles.cardText}>Wir melden uns {site.replyBy}.</p>
       </div>
 
       <div className={styles.card}>
