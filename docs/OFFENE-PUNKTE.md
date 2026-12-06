@@ -78,6 +78,7 @@ Format: `- [ ] Bereich – Beschreibung – Datei/Seite`
 - [ ] Betrieb – Prüfung hochgeladener Dateien auf Schadsoftware (z. B. ClamAV) gewünscht? Derzeit werden nur Typ (Magic Bytes) und Größe geprüft – Backend
 
 ## Mehrsprachigkeit
+- [ ] Rechtsseiten – Impressum, Datenschutz und Barrierefreiheit erst nach der deutschen Rechtsprüfung übersetzen (Plan Mehrsprachigkeit, Phase 7). Bis dahin zeigen die anderen Sprachfassungen den deutschen Text mit Hinweis in der Seitensprache. Kunde entscheidet: Genügt das für den Livegang? – `frontend/app/components/GermanOnly/`, `frontend/app/routes/{impressum,datenschutz,barrierefreiheit}.tsx`
 - [ ] Englisch – Übersetzung muttersprachlich und pflegefachlich prüfen lassen, danach in `localeInfo` auf `published: true` setzen. Bis dahin nur mit `I18N_DRAFTS=1` gebaut und `noindex`. Prüftabelle: `npm run i18n:export -- en` (im Ordner `frontend/`) – `frontend/app/i18n/en/`, Glossar `docs/glossar/en.md`
 - [ ] Niederländisch – Übersetzung muttersprachlich und pflegefachlich prüfen lassen, danach in `localeInfo` auf `published: true` setzen. Bis dahin nur mit `I18N_DRAFTS=1` gebaut und `noindex`. Prüftabelle: `npm run i18n:export -- nl` (im Ordner `frontend/`) – `frontend/app/i18n/nl/`, Glossar `docs/glossar/nl.md`
 - [ ] Türkisch – Übersetzung muttersprachlich und pflegefachlich prüfen lassen, danach in `localeInfo` auf `published: true` setzen. Bis dahin nur mit `I18N_DRAFTS=1` gebaut und `noindex`. Prüftabelle: `npm run i18n:export -- tr` (im Ordner `frontend/`) – `frontend/app/i18n/tr/`, Glossar `docs/glossar/tr.md`
