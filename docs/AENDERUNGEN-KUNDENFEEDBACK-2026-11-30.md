@@ -387,18 +387,18 @@ Titel und Aufgaben bleiben.
 
 > **Kunde:** `robots.txt` und `sitemap.xml` fehlen (404). Die Vorschau-Adresse `arampflege-467q.vercel.app` ist nicht auf „noindex“ gesetzt; bitte sperren bzw. nach dem Umzug auf arampflege.de umleiten.
 
-- [ ] **Zuerst `vercel.json` im Repo-Root reparieren.** Die Datei ist kein gültiges JSON. Sie beginnt mit der Shell-Zeile `cat > vercel.json <<'EOF'` und endet mit `EOF` (Commit `4a2fac7`). Beide Zeilen entfernen und das JSON validieren.
+- [x] **Zuerst `vercel.json` im Repo-Root reparieren.** Die Datei ist kein gültiges JSON. Sie beginnt mit der Shell-Zeile `cat > vercel.json <<'EOF'` und endet mit `EOF` (Commit `4a2fac7`). Beide Zeilen entfernen und das JSON validieren.
 
   Inhaltlich prüfen:
   - Die Frontend-Rewrite `/(.*)` → `/index.html` überschreibt die prerenderten Seiten und die eigene 404-Seite. Bei Prerendering sollen statische Dateien direkt ausgeliefert werden. Beim Umbau die `cleanUrls` und `trailingSlash` prüfen.
   - `backend/Dockerfile.vercel` ist **leer**, 0 Byte. Den Backend-Teil der Konfiguration klären oder vorerst entfernen. Rücksprache mit Eulah IT, nicht raten.
-- [ ] **noindex für die Vorschau-Domain:** in `vercel.json` per `headers` mit `has: [{ "type": "host", "value": "(.*)\\.vercel\\.app" }]` den Header `X-Robots-Tag: noindex, nofollow` setzen. Die Produktionsdomain bleibt indexierbar.
-- [ ] **robots.txt:** beim Build erzeugen oder statisch in `frontend/public/robots.txt` ablegen. Inhalt: alles erlauben, `Sitemap: https://arampflege.de/sitemap.xml`. Die Vorschau-Domain wird über den Header gesperrt, nicht über robots.txt. Ein `Disallow` würde verhindern, dass Google das noindex überhaupt sieht.
-- [ ] **sitemap.xml:**
+- [x] **noindex für die Vorschau-Domain:** in `vercel.json` per `headers` mit `has: [{ "type": "host", "value": "(.*)\\.vercel\\.app" }]` den Header `X-Robots-Tag: noindex, nofollow` setzen. Die Produktionsdomain bleibt indexierbar.
+- [x] **robots.txt:** beim Build erzeugen oder statisch in `frontend/public/robots.txt` ablegen. Inhalt: alles erlauben, `Sitemap: https://arampflege.de/sitemap.xml`. Die Vorschau-Domain wird über den Header gesperrt, nicht über robots.txt. Ein `Disallow` würde verhindern, dass Google das noindex überhaupt sieht.
+- [x] **sitemap.xml:**
   - Beim Build aus derselben Routenliste erzeugen, die das Prerendering nutzt (`frontend/app/routes.ts`, `react-router.config.ts`), z. B. mit einem kleinen Node-Skript nach `npm run build`. Ohne neue Abhängigkeit, wenn möglich.
   - Alle öffentlichen Seiten aufnehmen. Ohne 404 und ohne Formular-Bestätigungsseiten, falls vorhanden.
   - Nach A5 mit `xhtml:link`-hreflang für alle Sprachen.
-- [ ] Weiterleitung von der Vorschau-Domain auf `arampflege.de` nach dem Umzug: geht erst, wenn die Domain bei Vercel verbunden ist. In `OFFENE-PUNKTE.md` unter „Betrieb“ eintragen.
+- [x] Weiterleitung von der Vorschau-Domain auf `arampflege.de` nach dem Umzug: geht erst, wenn die Domain bei Vercel verbunden ist. In `OFFENE-PUNKTE.md` unter „Betrieb“ eintragen.
 - [ ] Nach dem Deploy prüfen: `curl -I https://arampflege-467q.vercel.app/` zeigt `X-Robots-Tag: noindex`, und `/robots.txt` und `/sitemap.xml` liefern 200.
 
 #### A12. Navigation bei mittlerer Bildschirmbreite

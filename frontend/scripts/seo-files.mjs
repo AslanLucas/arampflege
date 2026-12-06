@@ -1,0 +1,55 @@
+// Writes sitemap.xml and robots.txt into the prerendered build (runs after `react-router build`).
+// The sitemap lists the canonical URL of every prerendered page, so it always matches the routes
+// and the domain in app/content/site.ts (via pageMeta). Pages without a canonical link are skipped.
+import { readdir, readFile, writeFile } from "node:fs/promises";
+import { join, resolve } from "node:path";
+
+const root = resolve(import.meta.dirname, "../build/client");
+const canonicalPattern = /<link rel="canonical" href="([^"]+)"/;
+
+async function findPages(dir) {
+  const pages = [];
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      pages.push(...(await findPages(path)));
+    } else if (entry.name === "index.html") {
+      pages.push(path);
+    }
+  }
+  return pages;
+}
+
+const urls = [];
+for (const page of await findPages(root)) {
+  const match = canonicalPattern.exec(await readFile(page, "utf8"));
+  if (match) {
+    urls.push(match[1]);
+  }
+}
+
+if (urls.length === 0) {
+  throw new Error(`No prerendered page with a canonical link in ${root}`);
+}
+
+// Home first, then alphabetically, so diffs between builds stay small.
+const isHome = (url) => new URL(url).pathname === "/";
+urls.sort((a, b) => Number(isHome(b)) - Number(isHome(a)) || a.localeCompare(b));
+const origin = new URL(urls[0]).origin;
+
+const escapeXml = (value) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const sitemap = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...urls.map((url) => `  <url><loc>${escapeXml(url)}</loc></url>`),
+  "</urlset>",
+  "",
+].join("\n");
+
+// Everything may be crawled. Preview deployments are kept out of search results by the
+// X-Robots-Tag header in vercel.json, not here: a Disallow would hide that header from crawlers.
+const robots = ["User-agent: *", "Allow: /", "", `Sitemap: ${origin}/sitemap.xml`, ""].join("\n");
+
+await writeFile(join(root, "sitemap.xml"), sitemap);
+await writeFile(join(root, "robots.txt"), robots);
+console.log(`sitemap.xml with ${String(urls.length)} pages and robots.txt written to ${root}`);
