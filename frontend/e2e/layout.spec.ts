@@ -88,7 +88,7 @@ test.describe("Header", () => {
   });
 
   test("menu works with the keyboard only", async ({ page }) => {
-    test.skip(!isCompact(page), "Menu button exists below 960 px only");
+    test.skip(!isCompact(page), "Menu button exists below 1152 px only");
     await page.goto("/");
     const menuButton = page.getByRole("button", { name: "Menü" });
     const navigation = page.getByRole("navigation", { name: "Hauptnavigation" });
@@ -132,7 +132,7 @@ test.describe("Header", () => {
 
 test.describe("Mobile contact bar", () => {
   test("offers a call and the free first consultation on small screens without covering the page end", async ({ page }) => {
-    test.skip(!isCompact(page), "Contact bar exists below 960 px only");
+    test.skip(!isCompact(page), "Contact bar exists below 1152 px only");
     await page.goto("/");
     const bar = page.getByRole("complementary", { name: "Schnellkontakt" });
 

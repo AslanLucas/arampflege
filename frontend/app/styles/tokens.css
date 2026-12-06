@@ -86,7 +86,8 @@
 
   /*
    * Layout. Breakpoints cannot be custom properties inside media queries;
-   * use 40rem (640 px), 60rem (960 px) and 80rem (1280 px).
+   * use 40rem (640 px), 60rem (960 px) and 80rem (1280 px). Exception: header and mobile contact
+   * bar switch to the desktop layout at 72rem (1152 px), where the navigation fits in one row.
    */
   --container-max: 80rem;
   --gutter: var(--space-4);

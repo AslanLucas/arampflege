@@ -407,7 +407,9 @@ Titel und Aufgaben bleiben.
 
 **Als letzte Aufgabe erledigen**, nach A6 (längerer Logo-Text) und A5 (Sprachwahl).
 
-- [ ] Der Umschaltpunkt zwischen Menü-Button und Desktop-Navigation liegt in `frontend/app/components/SiteHeader/SiteHeader.module.css` Z. 289 bei `@media (min-width: 60rem)`. Weitere Stellen mit derselben Grenze:
+**Stand 2026-12-06:** Umschaltpunkt für Header und mobile Kontaktleiste auf 72rem (1152 px) verschoben, gemessen ab etwa 1120 px passt die Navigation in eine Zeile. Geprüft auf Deutsch von 768 bis 1376 px und bei 200 % Zoom. Nach A5 mit Sprachwahl und allen Sprachen erneut prüfen.
+
+- [x] Der Umschaltpunkt zwischen Menü-Button und Desktop-Navigation liegt in `frontend/app/components/SiteHeader/SiteHeader.module.css` Z. 289 bei `@media (min-width: 60rem)`. Weitere Stellen mit derselben Grenze:
   - Z. 342 (`60rem … 79.99rem`, schmaler Button)
   - Z. 266 (`40rem`, Telefonnummer und Button)
   - `MobileContactBar.module.css` Z. 25

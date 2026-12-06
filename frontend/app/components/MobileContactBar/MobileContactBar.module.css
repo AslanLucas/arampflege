@@ -22,7 +22,8 @@
   background-color: var(--color-surface);
 }
 
-@media (min-width: 60rem) {
+/* Same breakpoint as the desktop header in SiteHeader.module.css */
+@media (min-width: 72rem) {
   .spacer,
   .bar {
     display: none;

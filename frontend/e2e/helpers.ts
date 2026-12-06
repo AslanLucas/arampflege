@@ -36,7 +36,7 @@ export async function tabTo(page: Page, isTarget: () => Promise<boolean>, maxPre
   throw new Error(`Target not reached after ${String(maxPresses)} Tab presses`);
 }
 
-/** The menu button only exists below the 960 px breakpoint. */
+/** The menu button only exists below the 1152 px (72rem) breakpoint. */
 export function isCompact(page: Page) {
-  return (page.viewportSize()?.width ?? 0) < 960;
+  return (page.viewportSize()?.width ?? 0) < 1152;
 }
