@@ -11,7 +11,7 @@ const source = readFileSync(
   resolve(import.meta.dirname, "../../../../backend/src/Pflege.Api/Features/Forms/FormErrors.cs"),
   "utf8",
 );
-const codes = [...source.matchAll(/public const string \w+ = "(\w+)";/g)].map((match) => match[1]);
+const codes = [...source.matchAll(/public const string \w+ = "(\w+)";/g)].map((match) => match[1] ?? "");
 
 const contactCodes = [
   "nameRequired",
