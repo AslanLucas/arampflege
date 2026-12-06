@@ -29,7 +29,9 @@ Wir schreiben so, wie eine erfahrene Pflegedienstleitung am Telefon spricht: fre
 - „Ihr kompetenter Partner“, „Qualität, die man spürt“
 - „Lebensqualität“ als leeres Schlagwort ohne konkreten Bezug
 
-Einzige Ausnahme (Entscheidung 2026-10-22): der eigene Leitsatz des Kunden „Pflege, die von Herzen kommt.“, einmal als Zitat oben auf „Über uns“, sonst nirgends.
+Ausnahme (Entscheidung 2026-10-22): der eigene Leitsatz des Kunden „Pflege, die von Herzen kommt.“, einmal als Zitat oben auf „Über uns“, sonst nirgends.
+
+Ausnahme (Entscheidung 2026-11-30, auf ausdrücklichen Wunsch des Kunden): Die Karriereseiten verwenden die vom Kunden formulierten Texte in herzlichem, positivem Ton, darunter „Pflege ist Herzenssache“, „mit Herz“, „großes Herz“, „herzliches Team“, „attraktives Gehalt“ und die Einstiegsfragen der Stellenanzeigen („Du pflegst mit Herz und …?“). Das gilt nur für diese Texte in `frontend/app/content/careers.ts` und `jobs.ts`, nicht für den Rest der Seite und nicht für neue Texte.
 
 ### Typische KI-Muster
 - Dreierreihungen als Stilmittel („kompetent, zuverlässig und herzlich“)
@@ -42,13 +44,13 @@ Einzige Ausnahme (Entscheidung 2026-10-22): der eigene Leitsatz des Kunden „Pf
 - Emojis
 
 ### Inhalte, die nicht erfunden werden dürfen
-- Digitale Angebote, die der Kunde nicht bestätigt hat (bestätigt am 2026-10-21: Kontakt per E-Mail und Messenger; **nicht** vorhanden: digitale Pflegedokumentation, Online-Termine). Über die Webseite selbst darf gesagt werden, was technisch stimmt: Kontaktformular und Kurzbewerbung online, verschlüsselte Übertragung, keine Tracking-Cookies.
+- Digitale Angebote, die der Kunde nicht bestätigt hat (bestätigt am 2026-10-21: Kontakt per E-Mail und Messenger; **nicht** vorhanden: Online-Termine; bestätigt am 2026-11-30: digitale Pflegedokumentation mit Diensthandy und Tablet, genannt auf den Karriereseiten). Über die Webseite selbst darf gesagt werden, was technisch stimmt: Kontaktformular und Kurzbewerbung online, verschlüsselte Übertragung, keine Tracking-Cookies.
 - Kundenstimmen, Zitate, Bewertungen, Sterne
 - Zahlen zu Kunden, Mitarbeitenden, Jahren, Einsätzen oder Zufriedenheit
 - MDK-/MD-Noten, Siegel, Zertifikate, Auszeichnungen
 - Preise, Eigenanteile, Leistungsbeträge der Pflegekasse
 - Namen, Funktionen und Qualifikationen von Mitarbeitenden
-- Gehälter, Zuschläge und Benefits in Stellenanzeigen
+- Gehälter, Zuschläge und Benefits in Stellenanzeigen (bestätigt am 2026-11-30: Gehalt am Tarif orientiert plus Zuschläge, Dienstwagen, Diensthandy und Tablet, bezahlte Fortbildungen auch zur Pflegedienstleitung; Beträge weiterhin nicht nennen)
 
 Fehlt etwas, wird `[[INHALT FEHLT: …]]` gesetzt und der Punkt in `docs/OFFENE-PUNKTE.md` eingetragen.
 

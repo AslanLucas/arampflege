@@ -8,9 +8,9 @@ import { JobPosting } from "./JobPosting";
 const job: Job = {
   slug: "pflegefachkraft-teilzeit",
   title: "Pflegefachkraft in Teilzeit",
+  intro: "Willkommen im Team.",
   scope: "Teilzeit, 20 Stunden pro Woche",
   location: "Testort",
-  postedOn: "2026-10-01",
   tasks: ["Behandlungspflege bei Hausbesuchen"],
   requirements: ["Examen als Pflegefachkraft"],
   offer: [],
@@ -23,11 +23,12 @@ function renderWithRouter(element: React.ReactElement) {
 }
 
 describe("JobPosting", () => {
-  it("shows the facts with the publication date and links to the application", () => {
+  it("shows the heading, intro and facts without a publication date and links to the application", () => {
     renderWithRouter(<JobPosting job={job} />);
 
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Pflegefachkraft in Teilzeit");
-    expect(screen.getByText("01.10.2026")).toHaveAttribute("dateTime", "2026-10-01");
+    expect(screen.getByText("Willkommen im Team.")).toBeInTheDocument();
+    expect(screen.queryByText(/Veröffentlicht/)).not.toBeInTheDocument();
     for (const link of screen.getAllByRole("link", { name: "Auf diese Stelle bewerben" })) {
       expect(link).toHaveAttribute("href", "/karriere/bewerben?stelle=pflegefachkraft-teilzeit");
     }
@@ -43,14 +44,29 @@ describe("JobPosting", () => {
 });
 
 describe("JobList", () => {
-  it("links each job and shows scope, location and date", () => {
+  it("links each job and shows scope and location", () => {
     renderWithRouter(<JobList jobs={[job]} />);
 
     expect(screen.getByRole("link", { name: "Pflegefachkraft in Teilzeit" })).toHaveAttribute(
       "href",
       "/karriere/pflegefachkraft-teilzeit",
     );
-    expect(screen.getByText(/Teilzeit, 20 Stunden pro Woche · Testort · Veröffentlicht am/)).toBeInTheDocument();
+    expect(screen.getByText("Teilzeit, 20 Stunden pro Woche · Testort")).toBeInTheDocument();
+  });
+
+  it("adds the subtitle after a comma in the list and after a dash in the heading", () => {
+    const deputy = { ...job, subtitle: "gern auch als Stellvertretung" };
+    renderWithRouter(
+      <>
+        <JobList jobs={[deputy]} />
+        <JobPosting job={deputy} />
+      </>,
+    );
+
+    expect(screen.getByRole("link", { name: "Pflegefachkraft in Teilzeit, gern auch als Stellvertretung" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "Pflegefachkraft in Teilzeit – gern auch als Stellvertretung",
+    );
   });
 
   it("marks unreviewed tasks and requirements as a draft", () => {

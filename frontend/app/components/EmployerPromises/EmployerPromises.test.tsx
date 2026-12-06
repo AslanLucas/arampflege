@@ -13,10 +13,10 @@ describe("EmployerPromises", () => {
     }
   });
 
-  it("promises nothing the client has not confirmed", () => {
+  it("names no amounts, the client confirmed benefits but no figures", () => {
     render(<EmployerPromises />);
     const text = screen.getByRole("region", { name: employerPromises.title }).textContent;
 
-    expect(text).not.toMatch(/Zuschl[äa]g|Fortbildung|Weiterbildung|Einarbeitung|Mentor|€|\d+\s*Euro/i);
+    expect(text).not.toMatch(/€|\d+\s*Euro|\d+\s*%/i);
   });
 });

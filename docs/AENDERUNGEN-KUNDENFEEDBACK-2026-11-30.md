@@ -36,13 +36,13 @@ Der Kunde wünscht einige Dinge ausdrücklich, die gegen bestehende Regeln verst
 - [ ] **Leistungsfotos mit Menschen (A13).** Diese Stellen anpassen:
   - `AGENTS.md` Regel 2: Die Leistungsseiten zeigen jetzt lizenzfreie Fotos **mit Personen** statt Gegenständen. Lizenzen stehen in `frontend/public/images/leistungen/LICENSES.txt`. Die Fotos werden ersetzt, sobald eigene vorliegen.
   - `docs/DESIGN.md` Z. 120 („Stockfotos … verboten“) und Z. 178 (Absatz zu den Übergangsfotos): Ausnahme für die Leistungsbilder ergänzen.
-- [ ] **Ton der Karriereseiten (A7).** Diese Kundentexte verletzen `docs/CONTENT.md`:
+- [x] **Ton der Karriereseiten (A7).** Diese Kundentexte verletzen `docs/CONTENT.md`:
   - Floskeln: „Pflege ist Herzenssache“, „mit Herz“, „großes Herz“, „herzliches Team“, „attraktives Gehalt“
   - KI-Muster: rhetorische Einstiegsfragen wie „Du pflegst mit Herz und …?“ und „Du hast ein großes Herz …?“
 
   In `CONTENT.md` unter „Verboten“ eine Ausnahme eintragen: Sie gilt **nur für die Karriereseiten** und nur für die Texte aus A7. Den Rest der Seite betrifft sie nicht.
-- [ ] **Digitale Pflegedokumentation.** `docs/CONTENT.md` Z. 45 nennt die digitale Pflegedokumentation „nicht vorhanden“. Der Kunde schreibt jetzt „Diensthandy und Tablet für die digitale Pflegedokumentation“. Ändere Z. 45 so: Die digitale Pflegedokumentation wurde am 2026-11-30 bestätigt, für die Karriereseiten.
-- [ ] **Benefits in Stellenanzeigen.** `docs/CONTENT.md` Z. 51 verbietet erfundene Gehälter, Zuschläge und Benefits. Die Benefits aus A7 hat der Kunde selbst geliefert. Vermerke, dass sie am 2026-11-30 bestätigt wurden. Konkrete Beträge bleiben verboten.
+- [x] **Digitale Pflegedokumentation.** `docs/CONTENT.md` Z. 45 nennt die digitale Pflegedokumentation „nicht vorhanden“. Der Kunde schreibt jetzt „Diensthandy und Tablet für die digitale Pflegedokumentation“. Ändere Z. 45 so: Die digitale Pflegedokumentation wurde am 2026-11-30 bestätigt, für die Karriereseiten.
+- [x] **Benefits in Stellenanzeigen.** `docs/CONTENT.md` Z. 51 verbietet erfundene Gehälter, Zuschläge und Benefits. Die Benefits aus A7 hat der Kunde selbst geliefert. Vermerke, dass sie am 2026-11-30 bestätigt wurden. Konkrete Beträge bleiben verboten.
 - [x] **Rufbereitschaft (A1).** In `docs/DESIGN.md` Z. 143 und Z. 154 „Rufbereitschaft“ streichen. Es gibt keine Rufbereitschaft rund um die Uhr. Genannt werden nur noch die Bürozeiten.
 - [ ] **Startseite (A8).** In `docs/DESIGN.md` Z. 282 „kostenloses Beratungsgespräch“ durch „kostenloses Erstgespräch“ ersetzen.
 
@@ -200,7 +200,7 @@ Anforderungen an die Umsetzung:
 - [x] Logo-Text in `frontend/app/components/SiteHeader/SiteHeader.tsx` Z. 61–74 und `SiteFooter.tsx` Z. 13–14: „Aram Pflege“, Tagline darunter wie bisher.
 - [x] `frontend/app/meta.ts`, `pageMeta`: Das Titel-Suffix „– Aram“ wird „– Aram Pflege GmbH“.
 - [x] `frontend/app/routes/home.tsx` Z. 30–36: Der Titel wird „Ambulante Pflege in Gronau – Aram Pflege GmbH“.
-- [x] *(Start und Kontakt erledigt, Bewerbung und Stellen mit A7)* Die Meta-Beschreibung der Startseite ist noch der Platzhalter `[[INHALT FEHLT…]]`, ebenso `routes/stelle.tsx` Z. 18. Mit vorhandenen, bestätigten Inhalten füllen (Leistungen, Einsatzgebiet). Sonst als offenen Punkt belassen. Wird für A10 gebraucht.
+- [x] Die Meta-Beschreibung der Startseite ist noch der Platzhalter `[[INHALT FEHLT…]]`, ebenso `routes/stelle.tsx` Z. 18. Mit vorhandenen, bestätigten Inhalten füllen (Leistungen, Einsatzgebiet). Sonst als offenen Punkt belassen. Wird für A10 gebraucht.
 - [x] Fehlerseiten-Titel in `root.tsx` Z. 68 anpassen.
 - [x] Schema.org (`structuredData.ts`): `name` = „Aram Pflege GmbH“, falls dort `site.name` verwendet wird.
 - [ ] Karriere-Überschrift „Arbeiten bei Aram“, siehe A7.
@@ -225,66 +225,66 @@ Betroffene Dateien:
 
 Strukturänderungen:
 
-- [ ] Der Typ `Job` braucht ein neues Feld für den **kurzen Einleitungstext** unter dem Titel, z. B. `intro: string`. Es wird in `JobPosting.tsx` gerendert.
-- [ ] Der Typ `EmployerPromise.icon` braucht ein Symbol für die neue Kachel „Fortbildungen“, z. B. `"training"` mit einem Buch- oder Hut-Symbol in `icons.tsx`. Keine Herzen oder Hände als Symbol (`DESIGN.md` Z. 90).
-- [ ] **„Veröffentlicht am 22.10.2026“ weglassen** (der Kunde bietet „weglassen oder aktuelles Datum“; Weglassen veraltet nicht).
+- [x] Der Typ `Job` braucht ein neues Feld für den **kurzen Einleitungstext** unter dem Titel, z. B. `intro: string`. Es wird in `JobPosting.tsx` gerendert.
+- [x] Der Typ `EmployerPromise.icon` braucht ein Symbol für die neue Kachel „Fortbildungen“, z. B. `"training"` mit einem Buch- oder Hut-Symbol in `icons.tsx`. Keine Herzen oder Hände als Symbol (`DESIGN.md` Z. 90).
+- [x] **„Veröffentlicht am 22.10.2026“ weglassen** (der Kunde bietet „weglassen oder aktuelles Datum“; Weglassen veraltet nicht).
   - Die Anzeige in `JobList.tsx` Z. 23 und `JobPosting.tsx` Z. 43 entfernen.
   - Das Feld `postedOn` in `jobs.ts` entfernen, falls es sonst nirgends gebraucht wird.
   - Test `JobPosting.test.tsx` Z. 53 anpassen.
-- [ ] Die Kommentare in `careers.ts` und `jobs.ts` aktualisieren. Dort steht „No bonuses, training or other benefits“, und `MISSING_OFFER` wird nicht mehr gebraucht. Neu: am 2026-11-30 vom Kunden bestätigt.
-- [ ] Die Aufgabenlisten hat der Kunde bestätigt („Eure Liste bleibt“). Prüfen, was `draft: true` bewirkt, und auf `false` setzen, wenn keine Platzhalter mehr übrig sind.
-- [ ] Erledigte offene Punkte aus `OFFENE-PUNKTE.md` entfernen: Dienstwagen oder Fahrtkosten, Führerschein, Arbeitsbedingungen, Qualifikationen.
+- [x] Die Kommentare in `careers.ts` und `jobs.ts` aktualisieren. Dort steht „No bonuses, training or other benefits“, und `MISSING_OFFER` wird nicht mehr gebraucht. Neu: am 2026-11-30 vom Kunden bestätigt.
+- [x] Die Aufgabenlisten hat der Kunde bestätigt („Eure Liste bleibt“). Prüfen, was `draft: true` bewirkt, und auf `false` setzen, wenn keine Platzhalter mehr übrig sind.
+- [x] Erledigte offene Punkte aus `OFFENE-PUNKTE.md` entfernen: Dienstwagen oder Fahrtkosten, Führerschein, Arbeitsbedingungen, Qualifikationen.
 
 ##### 7.1 Übersichtsseite /karriere
 
-- [ ] **Einleitung** (`careersIntro`)
+- [x] **Einleitung** (`careersIntro`)
   - Bisher: Wir versorgen Menschen in Gronau, Epe und Umgebung zu Hause. Dafür suchen wir dich: als Pflegefachkraft, Pflegehilfskraft oder Hauswirtschafts- und Betreuungskraft in unserem Team mit einer qualifizierten Pflegedienstleitung.
   - Neu: **Wir versorgen Menschen in Gronau, Epe und Umgebung zu Hause. Gerade bauen wir unser Team auf und suchen dich: als Pflegefachkraft, Pflegehilfskraft oder Hauswirtschafts- und Betreuungskraft. Sei von Anfang an dabei und gestalte mit, wie gute Pflege bei uns aussieht.**
-- [ ] **Überschrift** (`employerPromises.eyebrow`; prüfen, ob „Arbeiten bei Aram“ noch an anderer Stelle steht, z. B. als `h1` oder Seitentitel)
+- [x] **Überschrift** (`employerPromises.eyebrow`; prüfen, ob „Arbeiten bei Aram“ noch an anderer Stelle steht, z. B. als `h1` oder Seitentitel)
   - Bisher: Arbeiten bei Aram
   - Neu: **Arbeiten bei der Aram Pflege GmbH**
-- [ ] **Einleitungssatz „Was dich bei uns erwartet“** (`employerPromises.intro`)
+- [x] **Einleitungssatz „Was dich bei uns erwartet“** (`employerPromises.intro`)
   - Bisher: Wir wissen, wie anstrengend Pflege sein kann. Darauf kannst du dich bei uns verlassen.
   - Neu: **Pflege ist Herzenssache. Wer jeden Tag für andere Menschen da ist, gibt viel, und verdient ein Team, das genauso für einen da ist. Darauf kannst du dich bei uns verlassen:**
-- [ ] **Kachel „Zeit für die Menschen, die du pflegst“** (`featured`), Titel bleibt
+- [x] **Kachel „Zeit für die Menschen, die du pflegst“** (`featured`), Titel bleibt
   - Bisher: Deine Einsätze sind so geplant, dass du genug Zeit für deine Patientinnen und Patienten hast. Eine Minutentaktung gibt es bei uns nicht.
   - Neu: **Deine Einsätze sind so geplant, dass du genug Zeit für deine Patientinnen und Patienten hast. Für ein Gespräch, ein Lächeln und das, was den Menschen gerade wichtig ist.**
-- [ ] **Kachel „Dienstpläne, die zu deinem Leben passen“**, Titel bleibt
+- [x] **Kachel „Dienstpläne, die zu deinem Leben passen“**, Titel bleibt
   - Bisher: Wir planen mit Rücksicht auf Familie, Studium und Hobbys. Wunschdienste sind möglich.
   - Neu: **Verlässliche Dienstpläne, bei denen deine Wünsche mitzählen. Wir planen mit Rücksicht auf Familie, Studium und Hobbys.**
-- [ ] **Kachel „Tariforientierte Vergütung“**, Titel bleibt
+- [x] **Kachel „Tariforientierte Vergütung“**, Titel bleibt
   - Bisher: Deine Bezahlung orientiert sich am Tarif. Die Einzelheiten besprechen wir im Gespräch mit dir.
   - Neu: **Ein attraktives Gehalt, das sich am Tarif orientiert, plus Zuschläge. Die Einzelheiten besprechen wir persönlich mit dir.**
-- [ ] **Kachel „Fahrten zu den Einsätzen“**, Symbol `car` bleibt
+- [x] **Kachel „Fahrten zu den Einsätzen“**, Symbol `car` bleibt
   - Neue Überschrift: **Dienstwagen, Diensthandy und Tablet**
   - Neu: **Zu deinen Einsätzen fährst du mit dem Dienstwagen. Für die digitale Pflegedokumentation bekommst du Diensthandy und Tablet.**
   - Ersetzt den bisherigen Text samt `[[INHALT FEHLT: Dienstwagen oder Fahrtkostenerstattung?]]`.
-- [ ] **Neue Kachel**
+- [x] **Neue Kachel**
   - Überschrift: **Fortbildungen, die dich weiterbringen**
   - Text: **Wir bezahlen deine Fortbildungen, auch die Weiterbildung zur Pflegedienstleitung. Wir freuen uns, wenn du mit uns wächst.**
   - Einordnen vor „Kurze Wege im Team“. Prüfen, ob das Raster mit jetzt 5 statt 4 Kacheln neben der hervorgehobenen Kachel sauber aufgeht, bei 360 px, Tablet und Desktop.
-- [ ] **Kachel „Kurze Wege im Team“**, Titel bleibt
+- [x] **Kachel „Kurze Wege im Team“**, Titel bleibt
   - Bisher: Ein kleines Team mit flachen Hierarchien und direktem Draht zur Leitung.
   - Neu: **Ein kleines, herzliches Team mit flachen Hierarchien, direktem Draht zur Leitung und echter Mitsprache.**
-- [ ] **Offene Stellen (Liste)**
+- [x] **Offene Stellen (Liste)**
   - „Pflegefachkraft (m/w/d)“ wird **„Pflegefachkraft (m/w/d), gern auch als stellvertretende Pflegedienstleitung“**.
   - „Veröffentlicht am 22.10.2026“ bei allen drei Stellen entfernen, siehe oben.
 
 ##### 7.2 Stelle Pflegefachkraft (/karriere/pflegefachkraft)
 
-- [ ] **Titel:** **Pflegefachkraft (m/w/d) – gern auch als stellvertretende Pflegedienstleitung**
+- [x] **Titel:** **Pflegefachkraft (m/w/d) – gern auch als stellvertretende Pflegedienstleitung**
   - In der Liste mit Komma, siehe 7.1, auf der Stellenseite mit Gedankenstrich. Entweder ein Titel für beide Stellen oder zwei Felder (`title` und `listTitle`). Der Seitentitel (`<title>`) darf gekürzt sein.
-- [ ] **Kurzer Einleitungstext (neu, unter dem Titel):**
+- [x] **Kurzer Einleitungstext (neu, unter dem Titel):**
   > Du pflegst mit Herz und möchtest mehr als nur „eine von vielen“ sein? Wir bauen in Gronau einen neuen ambulanten Pflegedienst auf. Bei uns gestaltest du von Anfang an mit, und wenn du möchtest, übernimmst du als stellvertretende Pflegedienstleitung Verantwortung.
-- [ ] **Deine Aufgaben:** Die bestehende Liste bleibt, mit zwei Änderungen:
+- [x] **Deine Aufgaben:** Die bestehende Liste bleibt, mit zwei Änderungen:
   - „Pflegedokumentation“ wird **„Pflegeplanung und Pflegedokumentation“**.
   - Neu am Ende: **„Als stellvertretende Pflegedienstleitung: Vertretung der Pflegedienstleitung, Mitarbeit bei Dienstplanung und Qualität“**
-- [ ] **Was du mitbringst** (ersetzt die bisherige Liste samt `[[INHALT FEHLT: Führerschein …]]`):
+- [x] **Was du mitbringst** (ersetzt die bisherige Liste samt `[[INHALT FEHLT: Führerschein …]]`):
   - Abgeschlossene Ausbildung als Pflegefachfrau oder Pflegefachmann, Gesundheits- und Krankenpflegerin oder -pfleger oder Altenpflegerin oder -pfleger
   - Führerschein Klasse B
   - Freude daran, Menschen in ihrem Zuhause zu begleiten
   - Für die stellvertretende Pflegedienstleitung: Berufserfahrung, gern in der ambulanten Pflege. Die Weiterbildung kannst du auch bei uns machen.
-- [ ] **Was wir dir bieten** (ersetzt `offer` samt `MISSING_OFFER`):
+- [x] **Was wir dir bieten** (ersetzt `offer` samt `MISSING_OFFER`):
   - Vollzeit oder Teilzeit, Start ab sofort oder nach Vereinbarung
   - Attraktives Gehalt, am Tarif orientiert, plus Zuschläge
   - Dienstwagen für deine Einsätze
@@ -297,14 +297,14 @@ Strukturänderungen:
 
 Titel und Aufgaben bleiben.
 
-- [ ] **Kurzer Einleitungstext (neu):**
+- [x] **Kurzer Einleitungstext (neu):**
   > Du hast ein großes Herz und packst gern mit an? Dann unterstütze unsere Pflegefachkräfte und schenke unseren Patientinnen und Patienten Sicherheit und Nähe im eigenen Zuhause.
-- [ ] **Was du mitbringst** (ersetzt den Platzhalter):
+- [x] **Was du mitbringst** (ersetzt den Platzhalter):
   - Erfahrung in der Pflege, ein Pflegebasiskurs oder eine Ausbildung in der Pflegeassistenz
   - Gern auch Quereinsteigerinnen und Quereinsteiger mit Herz für Menschen
   - Führerschein Klasse B von Vorteil
   - Zuverlässigkeit und Freude an der Arbeit mit älteren Menschen
-- [ ] **Was wir dir bieten** (ersetzt `offer`):
+- [x] **Was wir dir bieten** (ersetzt `offer`):
   - Teilzeit oder Minijob
   - Bezahlung am Tarif orientiert, plus Zuschläge
   - Gründliche Einarbeitung und feste Ansprechpartner im Team
@@ -316,14 +316,14 @@ Titel und Aufgaben bleiben.
 
 Titel und Aufgaben bleiben.
 
-- [ ] **Kurzer Einleitungstext (neu):**
+- [x] **Kurzer Einleitungstext (neu):**
   > Manchmal sind es die kleinen Dinge, die den Tag schöner machen: ein gemeinsamer Einkauf, ein Spaziergang oder ein gutes Gespräch. Genau dafür suchen wir dich.
-- [ ] **Was du mitbringst** (ersetzt den Platzhalter):
+- [x] **Was du mitbringst** (ersetzt den Platzhalter):
   - Freude am Umgang mit älteren Menschen und Gespür für ihre Bedürfnisse
   - Für die Betreuung: Qualifikation als Betreuungskraft nach § 53b SGB XI wünschenswert, gern auch in Planung
   - Für die Hauswirtschaft ist keine besondere Ausbildung nötig
   - Führerschein Klasse B von Vorteil
-- [ ] **Was wir dir bieten** (ersetzt `offer`):
+- [x] **Was wir dir bieten** (ersetzt `offer`):
   - Teilzeit oder Minijob
   - Faire Bezahlung, am Tarif orientiert
   - Gründliche Einarbeitung

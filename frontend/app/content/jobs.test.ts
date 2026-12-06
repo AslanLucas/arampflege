@@ -11,10 +11,10 @@ describe("jobs content", () => {
     }
   });
 
-  it("dates every posting", () => {
-    for (const { slug, postedOn } of jobs) {
-      expect(postedOn, slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-      expect(Number.isNaN(Date.parse(postedOn)), slug).toBe(false);
+  it("keeps (m/w/d) in every title and has no open placeholders", () => {
+    for (const job of jobs) {
+      expect(job.title, job.slug).toContain("(m/w/d)");
+      expect(JSON.stringify(job), job.slug).not.toMatch(/INHALT FEHLT|ENTWURF/);
     }
   });
 });

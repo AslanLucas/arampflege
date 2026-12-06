@@ -8,7 +8,10 @@ import type { Route } from "./+types/bewerben";
 import styles from "./formPage.module.css";
 
 export const meta: Route.MetaFunction = () =>
-  pageMeta("Kurzbewerbung", "[[INHALT FEHLT: Kurzbeschreibung für Suchergebnisse]]");
+  pageMeta(
+    "Kurzbewerbung",
+    `Kurzbewerbung bei der ${site.legalName} in ${site.region}: in wenigen Minuten am Smartphone, ohne Anschreiben. Ein Lebenslauf hilft, ist aber keine Pflicht.`,
+  );
 
 export default function Bewerben() {
   return (

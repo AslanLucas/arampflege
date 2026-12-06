@@ -1,5 +1,4 @@
 import { applyPath, type Job } from "../../content/jobs";
-import { formatDate } from "../../utils/formatDate";
 import { Breadcrumbs } from "../Breadcrumbs/Breadcrumbs";
 import { ButtonLink } from "../ButtonLink/ButtonLink";
 import styles from "./JobPosting.module.css";
@@ -29,7 +28,17 @@ export function JobPosting({ job }: JobPostingProps) {
   return (
     <div className={styles.posting}>
       <Breadcrumbs trail={[{ label: "Karriere", to: "/karriere" }]} current={job.title} />
-      <h1>{job.title}</h1>
+      <h1>
+        {job.title}
+        {job.subtitle && (
+          <>
+            {/* The dash keeps the heading a sentence for screen readers; visually the line break separates. */}
+            <span className="visually-hidden"> – </span>
+            <span className={styles.subtitle}>{job.subtitle}</span>
+          </>
+        )}
+      </h1>
+      <p className={styles.intro}>{job.intro}</p>
       <dl className={styles.facts}>
         <div>
           <dt>Umfang</dt>
@@ -38,12 +47,6 @@ export function JobPosting({ job }: JobPostingProps) {
         <div>
           <dt>Ort</dt>
           <dd>{job.location}</dd>
-        </div>
-        <div>
-          <dt>Veröffentlicht</dt>
-          <dd>
-            <time dateTime={job.postedOn}>{formatDate(job.postedOn)}</time>
-          </dd>
         </div>
       </dl>
       <p>

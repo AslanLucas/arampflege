@@ -2,7 +2,7 @@ import type { ComponentType, CSSProperties } from "react";
 import { employerPromises, type EmployerPromise } from "../../content/careers";
 import { useReveal } from "../../hooks/useReveal";
 import { Eyebrow } from "../Eyebrow/Eyebrow";
-import { CarIcon, ClockIcon, EuroIcon, HeartIcon, UsersIcon } from "../Icon/icons";
+import { CarIcon, ClockIcon, EuroIcon, GraduationCapIcon, HeartIcon, UsersIcon } from "../Icon/icons";
 import { Reveal } from "../Reveal/Reveal";
 import styles from "./EmployerPromises.module.css";
 
@@ -11,6 +11,7 @@ const icons: Record<EmployerPromise["icon"], ComponentType<{ size?: number }>> =
   clock: ClockIcon,
   euro: EuroIcon,
   car: CarIcon,
+  training: GraduationCapIcon,
   team: UsersIcon,
 };
 

@@ -50,11 +50,11 @@ Format: `- [ ] Bereich – Beschreibung – Datei/Seite`
 - [x] Karriere – Hinweis auf offene Stellen für die Startseite – `frontend/app/content/home.ts`
 - [x] Karriere – Einleitung der Karriereseite – `frontend/app/content/careers.ts`
 - [x] Karriere – Drei Stellen mit Titel und Umfang (bestätigt 2026-10-22) – `frontend/app/content/jobs.ts`
-- [ ] Karriere – Entwürfe für Aufgaben und Voraussetzungen prüfen; Führerschein nötig?; Qualifikation für Pflegehilfskraft und Betreuungskraft; Arbeitsbedingungen (Arbeitszeiten, Dienstfahrzeug, Vergütung, falls veröffentlicht) – `frontend/app/content/jobs.ts`
+- [x] Karriere – Aufgaben, Voraussetzungen (Führerschein, Qualifikationen) und Angebot je Stelle; Einleitungstexte; Pflegefachkraft auch als stellvertretende Pflegedienstleitung; kein Veröffentlichungsdatum (Kunde, 2026-11-30) – `frontend/app/content/jobs.ts`
 - [ ] Karriere – Qualifikationsoptionen im Bewerbungsformular bestätigen (Pflegefachkraft, Pflegehilfskraft oder Pflegeassistenz, Hauswirtschafts- oder Betreuungskraft, in Ausbildung, andere) – `frontend/app/content/careers.ts`
 - [x] Karriere – Frist für die Rückmeldung auf Bewerbungen: 48 Stunden (bestätigt 2026-10-23) – Bestätigung im Bewerbungsformular
-- [ ] Karriere – Dienstwagen oder Fahrtkostenerstattung? – „Was dich bei uns erwartet“ (`frontend/app/content/careers.ts`)
-- [ ] Karriere – Weitere Zusagen nur nach Bestätigung, z. B. Zuschläge, Einarbeitung mit fester Ansprechperson, bezahlte Fortbildung – `frontend/app/content/careers.ts`
+- [x] Karriere – Dienstwagen, Diensthandy und Tablet (Kunde, 2026-11-30) – „Was dich bei uns erwartet“ (`frontend/app/content/careers.ts`)
+- [x] Karriere – Zuschläge, Einarbeitung, bezahlte Fortbildungen (Kunde, 2026-11-30); weitere Zusagen nur nach Bestätigung – `frontend/app/content/careers.ts`, `jobs.ts`
 - [x] Kontakt – Zusage, in welcher Frist Rückrufe erfolgen – entfallen: Rückruf wurde am 2026-10-23 auf Wunsch des Kunden entfernt
 - [x] Kontakt – Zusage, in welcher Frist auf Nachrichten geantwortet wird: 48 Stunden (bestätigt 2026-10-23) – `site.replyTime`: Kontakt-Karten (E-Mail), `/kontakt`, Bestätigung im Kontaktformular
 - [x] Kontakt – Rufbereitschaft rund um die Uhr – entfallen: am 2026-11-30 auf Wunsch des Kunden überall entfernt, nur noch Bürozeiten

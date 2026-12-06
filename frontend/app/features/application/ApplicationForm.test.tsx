@@ -14,7 +14,7 @@ vi.mock("../../content/jobs", async (importOriginal) => {
       title: "Pflegefachkraft",
       scope: "Teilzeit",
       location: "Testort",
-      postedOn: "2026-10-01",
+      intro: "",
       tasks: [],
       requirements: [],
       offer: [],

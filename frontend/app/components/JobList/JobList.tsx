@@ -1,6 +1,5 @@
 import { Link } from "react-router";
-import { jobPath, type Job } from "../../content/jobs";
-import { formatDate } from "../../utils/formatDate";
+import { jobListTitle, jobPath, type Job } from "../../content/jobs";
 import { ArrowRightIcon } from "../Icon/icons";
 import styles from "./JobList.module.css";
 
@@ -15,12 +14,12 @@ export function JobList({ jobs }: JobListProps) {
         <li key={job.slug} className={styles.item}>
           <h3 className={styles.title}>
             <Link to={jobPath(job)} className={styles.link}>
-              {job.title}
+              {jobListTitle(job)}
               <ArrowRightIcon size={20} />
             </Link>
           </h3>
           <p className={styles.meta}>
-            {job.scope} · {job.location} · Veröffentlicht am <time dateTime={job.postedOn}>{formatDate(job.postedOn)}</time>
+            {job.scope} · {job.location}
           </p>
         </li>
       ))}
