@@ -92,17 +92,19 @@ Aufgaben:
 
 #### A3. Favicon: das Aram-Herz statt orangefarbenem Pfeil
 
+**Befund (2026-12-06):** Die Vorschau-Adresse lieferte bereits das Herz mit Schriftzug aus (`/favicon.ico`, 200). Der Pfeil kam vermutlich aus dem Browser-Cache. Neu: Herz ohne Schriftzug (bei 16 px lesbarer), Links mit `?v=2`.
+
 > **Kunde:** Favicon (Symbol im Browser-Tab) ist ein orangefarbener Pfeil, nicht unser Logo. Bitte das Aram-Herz als Favicon einsetzen.
 
-- [ ] Es gibt **keine SVG-Datei** des Logos, nur `frontend/public/images/logo-aram-160.png` und `logo-aram-320.png`. Schneide das Herzmotiv aus `logo-aram-320.png` aus und erzeuge daraus:
+- [x] Es gibt **keine SVG-Datei** des Logos, nur `frontend/public/images/logo-aram-160.png` und `logo-aram-320.png`. Schneide das Herzmotiv aus `logo-aram-320.png` aus und erzeuge daraus:
   - `frontend/public/favicon.ico` (16, 32 und 48 px)
   - `frontend/public/favicon-32.png`
   - `frontend/public/apple-touch-icon.png` (180 px, mit hellem Hintergrund statt transparent)
 
   Das Motiv muss auch bei 16 px erkennbar sein.
-- [ ] Prüfen, ob `frontend/app/root.tsx` Z. 30–32 (`links`) auf diese Dateien zeigt. Den Browser-Cache umgehen, z. B. mit einem Versions-Query-Parameter.
-- [ ] Prüfen, ob irgendwo noch ein altes Favicon mit dem orangefarbenen Pfeil liegt, z. B. ein Vite- oder Vercel-Standard oder im Build-Output. Das Pfeil-Symbol kommt wahrscheinlich von Vercel, weil das Favicon dort nicht ausgeliefert wird. Dazu passt der kaputte `vercel.json`, siehe A11.
-- [ ] Eintrag in `OFFENE-PUNKTE.md`: Das Logo als Vektordatei (SVG) vom Kunden anfordern. Damit lassen sich Favicon und Logo dann sauber neu erzeugen.
+- [x] Prüfen, ob `frontend/app/root.tsx` Z. 30–32 (`links`) auf diese Dateien zeigt. Den Browser-Cache umgehen, z. B. mit einem Versions-Query-Parameter.
+- [x] Prüfen, ob irgendwo noch ein altes Favicon mit dem orangefarbenen Pfeil liegt, z. B. ein Vite- oder Vercel-Standard oder im Build-Output. Das Pfeil-Symbol kommt wahrscheinlich von Vercel, weil das Favicon dort nicht ausgeliefert wird. Dazu passt der kaputte `vercel.json`, siehe A11.
+- [x] Eintrag in `OFFENE-PUNKTE.md`: Das Logo als Vektordatei (SVG) vom Kunden anfordern. Damit lassen sich Favicon und Logo dann sauber neu erzeugen.
 
 #### A4. Barrierefreiheitserklärung ohne Mitarbeiterzahl
 

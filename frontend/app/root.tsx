@@ -28,9 +28,11 @@ export const links: Route.LinksFunction = () => [
     type: "font/woff2",
     crossOrigin: "anonymous" as const,
   })),
-  { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
-  { rel: "icon", href: "/favicon-32.png", type: "image/png", sizes: "32x32" },
-  { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+  // The heart from the logo without the wordmark, which is unreadable at tab size. "?v=2" makes
+  // browsers drop icons they cached from earlier deployments.
+  { rel: "icon", href: "/favicon.ico?v=2", sizes: "16x16 32x32 48x48" },
+  { rel: "icon", href: "/favicon-32.png?v=2", type: "image/png", sizes: "32x32" },
+  { rel: "apple-touch-icon", href: "/apple-touch-icon.png?v=2" },
 ];
 
 type LayoutProps = {
