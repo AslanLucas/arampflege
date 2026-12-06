@@ -21,10 +21,7 @@ export default defineConfig({
   projects: [
     {
       name: "desktop",
-      use: {
-        ...devices["Desktop Chrome"],
-        viewport: { width: 1280, height: 800 },
-      },
+      use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } },
     },
     {
       name: "tablet-768",
@@ -37,7 +34,7 @@ export default defineConfig({
   ],
   webServer: {
     // With the draft languages: the tests cover the language switcher and the translated pages.
-    // The production build without the flag is checked in app/i18n/dictionary.test.ts.
+    // That a production build has no draft pages is checked in app/i18n/dictionary.test.ts.
     command: `I18N_DRAFTS=1 npm run build && npm run preview -- --port ${String(port)}`,
     url: baseURL,
     reuseExistingServer: false,

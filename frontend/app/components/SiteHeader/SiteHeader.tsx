@@ -3,12 +3,7 @@ import { useLocation } from "react-router";
 import { useHydrated } from "../../hooks/useHydrated";
 import { site } from "../../content/site";
 import { cx } from "../../utils/cx";
-import {
-  ArrowRightIcon,
-  CloseIcon,
-  MenuIcon,
-  MessagesSquareIcon,
-} from "../Icon/icons";
+import { ArrowRightIcon, CloseIcon, MenuIcon, MessagesSquareIcon } from "../Icon/icons";
 import { Container } from "../Container/Container";
 import { LanguageSwitcher } from "../LanguageSwitcher/LanguageSwitcher";
 import { LocaleLink, LocaleNavLink } from "../LocaleLink/LocaleLink";
@@ -79,9 +74,7 @@ export function SiteHeader() {
         </nav>
       )}
       <header ref={header} className={styles.header}>
-        <Container
-          className={cx(styles.bar, multilingual && styles.multilingual)}
-        >
+        <Container className={cx(styles.bar, multilingual && styles.multilingual)}>
           <LocaleLink to="/" className={styles.logo}>
             <img
               src="/images/logo-aram-160.png"
@@ -99,13 +92,9 @@ export function SiteHeader() {
 
           {/* Small screens: the number itself; from 40rem the free first consultation takes its place */}
           <a href={site.phone.href} className={styles.phone}>
-            {fillNodes(
-              common.callNumber,
-              { phone: site.phone.display },
-              (part) => (
-                <span className="visually-hidden">{part}</span>
-              ),
-            )}
+            {fillNodes(common.callNumber, { phone: site.phone.display }, (part) => (
+              <span className="visually-hidden">{part}</span>
+            ))}
           </a>
           <LocaleLink to={firstConsultation.to} className={styles.consult}>
             <span className={styles.consultShine} aria-hidden="true" />
@@ -141,12 +130,7 @@ export function SiteHeader() {
             </a>
           )}
 
-          <nav
-            id={NAVIGATION_ID}
-            aria-label={ui.header.navigation}
-            className={styles.nav}
-            data-open={menuOpen}
-          >
+          <nav id={NAVIGATION_ID} aria-label={ui.header.navigation} className={styles.nav} data-open={menuOpen}>
             <ul className={styles.navList}>
               {navigation.main.map((item) => (
                 <li key={item.to}>
