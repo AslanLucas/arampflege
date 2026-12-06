@@ -7,17 +7,25 @@ import { Fragment, type ReactNode } from "react";
 
 const term = /\{de:([^}]+)\}/g;
 
-/** "care level ({de:Pflegegrad})" → care level (<span lang="de">Pflegegrad</span>). */
+/**
+ * "care level ({de:Pflegegrad})" → <span>care level (<span lang="de">Pflegegrad</span>)</span>.
+ * One wrapping span, so that in flex and grid containers (check lists, cards) the text stays
+ * one item and wraps as a whole instead of splitting into columns around the term.
+ */
 export function rich(text: string): ReactNode {
   if (!text.includes("{de:")) {
     return text;
   }
-  return text.split(term).map((part, index) =>
-    index % 2 === 0 ? part : (
-      <span key={index} lang="de" dir="ltr">
-        {part}
-      </span>
-    ),
+  return (
+    <span>
+      {text.split(term).map((part, index) =>
+        index % 2 === 0 ? part : (
+          <span key={index} lang="de" dir="ltr">
+            {part}
+          </span>
+        ),
+      )}
+    </span>
   );
 }
 
