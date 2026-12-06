@@ -14,6 +14,8 @@ export type LocaleInfo = {
   ogLocale: string;
   /** Locale for Intl date and number formats. Arabic keeps Western digits, like phone numbers. */
   intl: string;
+  /** Extra font files the pages of this language need first (app/styles/fonts.css), preloaded there only. */
+  fonts?: string[];
   /**
    * Only published languages get routes, appear in the switcher, hreflang and the sitemap.
    * A language is published once a native speaker has reviewed it (docs/OFFENE-PUNKTE.md).
@@ -26,7 +28,14 @@ export const localeInfo: Record<Locale, LocaleInfo> = {
   en: { name: "English", dir: "ltr", ogLocale: "en_GB", intl: "en-GB", published: false },
   nl: { name: "Nederlands", dir: "ltr", ogLocale: "nl_NL", intl: "nl-NL", published: false },
   tr: { name: "Türkçe", dir: "ltr", ogLocale: "tr_TR", intl: "tr-TR", published: false },
-  ru: { name: "Русский", dir: "ltr", ogLocale: "ru_RU", intl: "ru-RU", published: false },
+  ru: {
+    name: "Русский",
+    dir: "ltr",
+    ogLocale: "ru_RU",
+    intl: "ru-RU",
+    fonts: ["/fonts/noto-sans-cyrillic-400-normal.woff2", "/fonts/noto-sans-cyrillic-500-normal.woff2"],
+    published: false,
+  },
   ar: { name: "العربية", dir: "rtl", ogLocale: "ar_AR", intl: "ar-u-nu-latn", published: false },
 };
 

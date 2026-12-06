@@ -65,6 +65,9 @@ export function Layout({ children }: LayoutProps) {
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <Meta />
         <Links />
+        {localeInfo[locale].fonts?.map((href) => (
+          <link key={href} rel="preload" href={href} as="font" type="font/woff2" crossOrigin="anonymous" />
+        ))}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(localBusiness) }} />
       </head>
       <body>
