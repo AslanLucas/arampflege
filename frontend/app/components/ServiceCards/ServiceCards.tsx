@@ -1,5 +1,4 @@
 import type { ComponentType } from "react";
-import { Link } from "react-router";
 import { serviceHighlights, servicePath, type Service } from "../../content/services";
 import { useReveal } from "../../hooks/useReveal";
 import {
@@ -15,6 +14,7 @@ import {
   UsersIcon,
 } from "../Icon/icons";
 import { ServicePhoto } from "../ServicePhoto/ServicePhoto";
+import { LocaleLink } from "../LocaleLink/LocaleLink";
 import styles from "./ServiceCards.module.css";
 
 const icons: Partial<Record<string, ComponentType<{ size?: number }>>> = {
@@ -72,11 +72,11 @@ function ServiceCard({ service, index }: ServiceCardProps) {
               </li>
             ))}
           </ul>
-          <Link to={servicePath(service)} className={styles.link}>
+          <LocaleLink to={servicePath(service)} className={styles.link}>
             Zur Leistung{" "}
             <span className="visually-hidden">{service.name}</span>
             <ArrowRightIcon size={18} />
-          </Link>
+          </LocaleLink>
         </div>
       </div>
     </li>

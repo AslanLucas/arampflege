@@ -1,6 +1,6 @@
-import { Link } from "react-router";
 import { jobListTitle, jobPath, type Job } from "../../content/jobs";
 import { ArrowRightIcon } from "../Icon/icons";
+import { LocaleLink } from "../LocaleLink/LocaleLink";
 import styles from "./JobList.module.css";
 
 type JobListProps = {
@@ -13,10 +13,10 @@ export function JobList({ jobs }: JobListProps) {
       {jobs.map((job) => (
         <li key={job.slug} className={styles.item}>
           <h3 className={styles.title}>
-            <Link to={jobPath(job)} className={styles.link}>
+            <LocaleLink to={jobPath(job)} className={styles.link}>
               {jobListTitle(job)}
               <ArrowRightIcon size={20} />
-            </Link>
+            </LocaleLink>
           </h3>
           <p className={styles.meta}>
             {job.scope} · {job.location}

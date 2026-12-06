@@ -1,5 +1,5 @@
-import { Link } from "react-router";
 import type { NavigationItem } from "../../content/navigation";
+import { LocaleLink } from "../LocaleLink/LocaleLink";
 import styles from "./Breadcrumbs.module.css";
 
 type BreadcrumbsProps = {
@@ -14,7 +14,7 @@ export function Breadcrumbs({ trail = [], current }: BreadcrumbsProps) {
       <ol className={styles.list}>
         {[{ label: "Start", to: "/" }, ...trail].map((item) => (
           <li key={item.to} className={styles.item}>
-            <Link to={item.to}>{item.label}</Link>
+            <LocaleLink to={item.to}>{item.label}</LocaleLink>
           </li>
         ))}
         <li className={styles.item}>

@@ -1,18 +1,24 @@
 import type { ReactNode } from "react";
 import {
   isRouteErrorResponse,
-  Link,
   Links,
   Meta,
   Outlet,
   Scripts,
   ScrollRestoration,
+  useRouteLoaderData,
+  type ShouldRevalidateFunction,
 } from "react-router";
 import type { Route } from "./+types/root";
 import { Container } from "./components/Container/Container";
+import { LocaleLink } from "./components/LocaleLink/LocaleLink";
 import { SiteLayout } from "./components/SiteLayout/SiteLayout";
 import { site } from "./content/site";
 import { localBusiness, toJsonLd } from "./content/structuredData";
+import { localeData, type LocaleData } from "./i18n/dictionary";
+import { fill, fillNodes } from "./i18n/format";
+import { defaultLocale, localeInfo, splitLocale } from "./i18n/locales";
+import { useDictionary } from "./i18n/useDictionary";
 import "./styles/fonts.css";
 import "./styles/tokens.css";
 import "./styles/base.css";
@@ -35,13 +41,25 @@ export const links: Route.LinksFunction = () => [
   { rel: "apple-touch-icon", href: "/apple-touch-icon.png?v=2" },
 ];
 
+// Runs at build time for every prerendered page: the page's language comes from its URL prefix.
+export function loader({ request }: Route.LoaderArgs): LocaleData {
+  return localeData(splitLocale(new URL(request.url).pathname).locale);
+}
+
+// Load the other dictionary when a link leads into another language.
+export const shouldRevalidate: ShouldRevalidateFunction = ({ currentUrl, nextUrl, defaultShouldRevalidate }) =>
+  splitLocale(currentUrl.pathname).locale !== splitLocale(nextUrl.pathname).locale || defaultShouldRevalidate;
+
 type LayoutProps = {
   children: ReactNode;
 };
 
 export function Layout({ children }: LayoutProps) {
+  const data = useRouteLoaderData<LocaleData>("root");
+  const locale = data?.locale ?? defaultLocale;
+
   return (
-    <html lang="de">
+    <html lang={locale} dir={localeInfo[locale].dir}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -63,14 +81,18 @@ export default function App() {
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
+  const { common, errors } = useDictionary();
   const notFound = isRouteErrorResponse(error) && error.status === 404;
 
   return (
     <Container>
-      <title>{notFound ? `Seite nicht gefunden – ${site.legalName}` : `Fehler – ${site.legalName}`}</title>
-      <h1>{notFound ? "Diese Seite gibt es nicht." : "Die Seite konnte nicht geladen werden."}</h1>
+      <title>{`${notFound ? errors.notFoundTitle : errors.errorTitle} – ${site.legalName}`}</title>
+      <h1>{notFound ? errors.notFoundHeading : errors.errorHeading}</h1>
       <p>
-        <Link to="/">Zur Startseite</Link> oder <a href={site.phone.href}>{site.phone.display} anrufen</a>.
+        {fillNodes(errors.help, {
+          home: <LocaleLink to="/">{errors.home}</LocaleLink>,
+          call: <a href={site.phone.href}>{fill(common.callNumber, { phone: site.phone.display })}</a>,
+        })}
       </p>
       {import.meta.env.DEV && error instanceof Error && <pre>{error.stack}</pre>}
     </Container>

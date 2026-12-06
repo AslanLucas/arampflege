@@ -1,8 +1,8 @@
-import { Link } from "react-router";
 import { serviceHighlights, servicePath, type Service } from "../../content/services";
 import { useReveal } from "../../hooks/useReveal";
 import { ArrowRightIcon, CheckIcon } from "../Icon/icons";
 import { ServicePhoto } from "../ServicePhoto/ServicePhoto";
+import { LocaleLink } from "../LocaleLink/LocaleLink";
 import styles from "./ServiceShowcase.module.css";
 
 type ShowcaseItemProps = {
@@ -24,9 +24,9 @@ function ShowcaseItem({ service }: ShowcaseItemProps) {
           {payer.value}
         </p>
         <h2 className={styles.name}>
-          <Link to={servicePath(service)} className={styles.link}>
+          <LocaleLink to={servicePath(service)} className={styles.link}>
             {service.name}
-          </Link>
+          </LocaleLink>
         </h2>
         <p className={styles.summary}>{service.summary}</p>
         <ul className={styles.highlights}>

@@ -1,7 +1,7 @@
-import { Link } from "react-router";
 import { servicePath, type Service } from "../../content/services";
 import { ArrowRightIcon } from "../Icon/icons";
 import { ServicePhoto } from "../ServicePhoto/ServicePhoto";
+import { LocaleLink } from "../LocaleLink/LocaleLink";
 import styles from "./ServiceList.module.css";
 
 type ServiceListProps = {
@@ -24,9 +24,9 @@ export function ServiceList({ services, headingLevel: Heading, showPhotos = fals
             </span>
           )}
           <Heading className={styles.name}>
-            <Link to={servicePath(service)} className={styles.link}>
+            <LocaleLink to={servicePath(service)} className={styles.link}>
               {service.name}
-            </Link>
+            </LocaleLink>
           </Heading>
           <p className={styles.summary}>{service.summary}</p>
           <span className={styles.arrow} aria-hidden="true">

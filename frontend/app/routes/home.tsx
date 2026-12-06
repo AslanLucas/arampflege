@@ -1,4 +1,3 @@
-import { Link } from "react-router";
 import { ContactPanel } from "../components/ContactPanel/ContactPanel";
 import { ServiceAreaMap } from "../components/ServiceAreaMap/ServiceAreaMap";
 import { ArrowLink } from "../components/ArrowLink/ArrowLink";
@@ -26,6 +25,7 @@ import { services } from "../content/services";
 import { site } from "../content/site";
 import { pageMeta } from "../meta";
 import type { Route } from "./+types/home";
+import { LocaleLink } from "../components/LocaleLink/LocaleLink";
 import styles from "./home.module.css";
 
 export const meta: Route.MetaFunction = ({ location }) =>
@@ -52,10 +52,10 @@ export default function Home() {
                 <PhoneIcon />
                 {site.phone.display} anrufen
               </ButtonLink>
-              <Link to={firstConsultationLink.to} className={styles.consult}>
+              <LocaleLink to={firstConsultationLink.to} className={styles.consult}>
                 {firstConsultationLink.label}
                 <ArrowRightIcon size={18} />
-              </Link>
+              </LocaleLink>
             </div>
             <dl className={styles.availabilityList} aria-label="Erreichbarkeit">
               <div>

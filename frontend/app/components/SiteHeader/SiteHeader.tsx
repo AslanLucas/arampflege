@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router";
+import { useLocation } from "react-router";
 import { firstConsultationLink, mainNavigation } from "../../content/navigation";
 import { useHydrated } from "../../hooks/useHydrated";
 import { site } from "../../content/site";
 import { ArrowRightIcon, CloseIcon, MenuIcon, MessagesSquareIcon } from "../Icon/icons";
 import { Container } from "../Container/Container";
+import { LocaleLink, LocaleNavLink } from "../LocaleLink/LocaleLink";
 import styles from "./SiteHeader.module.css";
 
 const NAVIGATION_ID = "hauptnavigation";
@@ -58,7 +59,7 @@ export function SiteHeader() {
   return (
     <header ref={header} className={styles.header}>
       <Container className={styles.bar}>
-        <Link to="/" className={styles.logo}>
+        <LocaleLink to="/" className={styles.logo}>
           <img
             src="/images/logo-aram-160.png"
             srcSet="/images/logo-aram-160.png 1x, /images/logo-aram-320.png 2x"
@@ -71,7 +72,7 @@ export function SiteHeader() {
             <span className={styles.name}>{site.name}</span>
             <span className={styles.tagline}>{site.tagline}</span>
           </span>
-        </Link>
+        </LocaleLink>
 
         {/* Small screens: the number itself; from 40rem the free first consultation takes its place */}
         <a href={site.phone.href} className={styles.phone}>
@@ -79,12 +80,12 @@ export function SiteHeader() {
           {" "}
           <span className="visually-hidden">anrufen</span>
         </a>
-        <Link to={firstConsultationLink.to} className={styles.consult}>
+        <LocaleLink to={firstConsultationLink.to} className={styles.consult}>
           <span className={styles.consultShine} aria-hidden="true" />
           <MessagesSquareIcon size={20} />
           {firstConsultationLink.label}
           <ArrowRightIcon size={18} />
-        </Link>
+        </LocaleLink>
 
         {hydrated ? (
           <button
@@ -111,9 +112,9 @@ export function SiteHeader() {
           <ul className={styles.navList}>
             {mainNavigation.map((item) => (
               <li key={item.to}>
-                <NavLink to={item.to} className={styles.navLink}>
+                <LocaleNavLink to={item.to} className={styles.navLink}>
                   {item.label}
-                </NavLink>
+                </LocaleNavLink>
               </li>
             ))}
           </ul>

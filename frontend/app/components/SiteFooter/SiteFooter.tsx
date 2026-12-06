@@ -1,9 +1,9 @@
-import { Link } from "react-router";
 import { contactFormLink, legalNavigation, mainNavigation } from "../../content/navigation";
 import { site } from "../../content/site";
 import { Container } from "../Container/Container";
 import { DetailList } from "../DetailList/DetailList";
 import { PostalAddress } from "../PostalAddress/PostalAddress";
+import { LocaleLink } from "../LocaleLink/LocaleLink";
 import styles from "./SiteFooter.module.css";
 
 export function SiteFooter() {
@@ -34,7 +34,7 @@ export function SiteFooter() {
             ]}
           />
           <p>
-            <Link to={contactFormLink.to}>{contactFormLink.label}</Link>
+            <LocaleLink to={contactFormLink.to}>{contactFormLink.label}</LocaleLink>
           </p>
         </section>
 
@@ -45,7 +45,7 @@ export function SiteFooter() {
           <ul className={styles.list}>
             {mainNavigation.map((item) => (
               <li key={item.to}>
-                <Link to={item.to}>{item.label}</Link>
+                <LocaleLink to={item.to}>{item.label}</LocaleLink>
               </li>
             ))}
           </ul>
@@ -58,7 +58,7 @@ export function SiteFooter() {
           <ul className={styles.list}>
             {legalNavigation.map((item) => (
               <li key={item.to}>
-                <Link to={item.to}>{item.label}</Link>
+                <LocaleLink to={item.to}>{item.label}</LocaleLink>
               </li>
             ))}
           </ul>

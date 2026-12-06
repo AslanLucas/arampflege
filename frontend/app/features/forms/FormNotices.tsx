@@ -1,5 +1,5 @@
-import { Link } from "react-router";
 import { site } from "../../content/site";
+import { LocaleLink } from "../../components/LocaleLink/LocaleLink";
 import styles from "../../components/Form/Form.module.css";
 
 /** "sie" everywhere, "du" on the careers pages (docs/CONTENT.md). */
@@ -16,7 +16,7 @@ export function PrivacyNotice({ address = "sie" }: NoticeProps) {
       {address === "du"
         ? `Wir verwenden deine Angaben nur, um deine Bewerbung zu bearbeiten, und löschen sie nach ${String(site.retention.applicationDays)} Tagen. `
         : `Wir verwenden Ihre Angaben nur, um Ihre Anfrage zu bearbeiten, und löschen sie nach ${String(site.retention.requestDays)} Tagen. `}
-      Mehr dazu in unserer <Link to="/datenschutz">Datenschutzerklärung</Link>.
+      Mehr dazu in unserer <LocaleLink to="/datenschutz">Datenschutzerklärung</LocaleLink>.
     </p>
   );
 }

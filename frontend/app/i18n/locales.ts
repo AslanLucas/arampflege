@@ -1,0 +1,67 @@
+// Languages of the site (docs/PLAN-MEHRSPRACHIGKEIT.md). German is the source and has no URL prefix;
+// every other language lives under /<code>/ with the same German paths behind it.
+
+export const locales = ["de", "en", "nl", "tr", "ru", "ar"] as const;
+export type Locale = (typeof locales)[number];
+
+export const defaultLocale: Locale = "de";
+
+export type LocaleInfo = {
+  /** The language's own name, as the language switcher shows it. */
+  name: string;
+  dir: "ltr" | "rtl";
+  /** Open Graph locale, e.g. "de_DE". */
+  ogLocale: string;
+  /**
+   * Only published languages get routes, appear in the switcher, hreflang and the sitemap.
+   * A language is published once a native speaker has reviewed it (docs/OFFENE-PUNKTE.md).
+   */
+  published: boolean;
+};
+
+export const localeInfo: Record<Locale, LocaleInfo> = {
+  de: { name: "Deutsch", dir: "ltr", ogLocale: "de_DE", published: true },
+  en: { name: "English", dir: "ltr", ogLocale: "en_GB", published: false },
+  nl: { name: "Nederlands", dir: "ltr", ogLocale: "nl_NL", published: false },
+  tr: { name: "Türkçe", dir: "ltr", ogLocale: "tr_TR", published: false },
+  ru: { name: "Русский", dir: "ltr", ogLocale: "ru_RU", published: false },
+  ar: { name: "العربية", dir: "rtl", ogLocale: "ar_AR", published: false },
+};
+
+export const publishedLocales: Locale[] = locales.filter((locale) => localeInfo[locale].published);
+
+export function isLocale(value: string | undefined): value is Locale {
+  return (locales as readonly string[]).includes(value ?? "");
+}
+
+/** "" for German, "/en" etc. for the others. */
+export function localePrefix(locale: Locale): string {
+  return locale === defaultLocale ? "" : `/${locale}`;
+}
+
+/**
+ * Splits "/en/leistungen" into the locale and the German path behind it ("/leistungen").
+ * Paths without a known prefix are German.
+ */
+export function splitLocale(pathname: string): { locale: Locale; path: string } {
+  const [, first, ...rest] = pathname.split("/");
+  if (first !== defaultLocale && isLocale(first)) {
+    return { locale: first, path: `/${rest.join("/")}` };
+  }
+  return { locale: defaultLocale, path: pathname || "/" };
+}
+
+/**
+ * Puts an internal path ("/kontakt#nachricht") into a language. Anything that is not an
+ * absolute site path, such as "tel:", "mailto:", "https://" or "#anchor", stays as it is.
+ */
+export function localizePath(path: string, locale: Locale): string {
+  if (!path.startsWith("/") || path.startsWith("//")) {
+    return path;
+  }
+  const prefix = localePrefix(locale);
+  if (!prefix) {
+    return path;
+  }
+  return path === "/" ? `${prefix}/` : `${prefix}${path}`;
+}

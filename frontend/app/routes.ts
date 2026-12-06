@@ -1,20 +1,40 @@
-import { index, route, type RouteConfig } from "@react-router/dev/routes";
+import { index, route, type RouteConfig, type RouteConfigEntry } from "@react-router/dev/routes";
 import { jobs } from "./content/jobs";
 import { services } from "./content/services";
+import { defaultLocale, publishedLocales, type Locale } from "./i18n/locales";
 
-export default [
-  index("routes/home.tsx"),
-  route("leistungen", "routes/leistungen.tsx"),
-  ...services.map((service) =>
-    route(`leistungen/${service.slug}`, "routes/leistung.tsx", { id: `leistung-${service.slug}` }),
-  ),
-  route("einsatzgebiet", "routes/einsatzgebiet.tsx"),
-  route("ueber-uns", "routes/ueber-uns.tsx"),
-  route("karriere", "routes/karriere.tsx"),
-  route("karriere/bewerben", "routes/bewerben.tsx"),
-  ...jobs.map((job) => route(`karriere/${job.slug}`, "routes/stelle.tsx", { id: `stelle-${job.slug}` })),
-  route("kontakt", "routes/kontakt.tsx"),
-  route("impressum", "routes/impressum.tsx"),
-  route("datenschutz", "routes/datenschutz.tsx"),
-  route("barrierefreiheit", "routes/barrierefreiheit.tsx"),
-] satisfies RouteConfig;
+// Every published language gets the same pages: German without a prefix, the others under
+// "/<code>/" with the German paths behind it (docs/PLAN-MEHRSPRACHIGKEIT.md, 2.1).
+
+type Page = { path: string; file: string; id?: string };
+
+const pages: Page[] = [
+  { path: "", file: "routes/home.tsx" },
+  { path: "leistungen", file: "routes/leistungen.tsx" },
+  ...services.map((service) => ({
+    path: `leistungen/${service.slug}`,
+    file: "routes/leistung.tsx",
+    id: `leistung-${service.slug}`,
+  })),
+  { path: "einsatzgebiet", file: "routes/einsatzgebiet.tsx" },
+  { path: "ueber-uns", file: "routes/ueber-uns.tsx" },
+  { path: "karriere", file: "routes/karriere.tsx" },
+  { path: "karriere/bewerben", file: "routes/bewerben.tsx" },
+  ...jobs.map((job) => ({ path: `karriere/${job.slug}`, file: "routes/stelle.tsx", id: `stelle-${job.slug}` })),
+  { path: "kontakt", file: "routes/kontakt.tsx" },
+  { path: "impressum", file: "routes/impressum.tsx" },
+  { path: "datenschutz", file: "routes/datenschutz.tsx" },
+  { path: "barrierefreiheit", file: "routes/barrierefreiheit.tsx" },
+];
+
+function localeRoutes(locale: Locale): RouteConfigEntry[] {
+  if (locale === defaultLocale) {
+    return pages.map(({ path, file, id }) => (path === "" ? index(file) : route(path, file, id ? { id } : {})));
+  }
+  // A module used by several routes needs a distinct id for each of them.
+  return pages.map(({ path, file, id }) =>
+    route(path === "" ? locale : `${locale}/${path}`, file, { id: `${id ?? file.replace(/\.tsx$/, "")}-${locale}` }),
+  );
+}
+
+export default publishedLocales.flatMap(localeRoutes) satisfies RouteConfig;
