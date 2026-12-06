@@ -37,6 +37,8 @@ export const site = {
     number: "HRB 24086",
   },
   managingDirector: "Stephan Gabriel",
+  /** Institutionskennzeichen for billing with health and care insurers (client, 2026-11-30). */
+  institutionCode: "462560774",
   supervisoryAuthority: {
     name: "Kreis Borken, WTG-Behörde (Heimaufsicht)",
     street: "Burloer Straße 93",

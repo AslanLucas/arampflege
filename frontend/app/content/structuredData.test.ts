@@ -10,6 +10,7 @@ describe("structured data", () => {
     expect(data.telephone).toBe("+4925628162218");
     expect(data.address).toMatchObject({ postalCode: "48599", addressLocality: "Gronau (Westfalen)" });
     expect(data.areaServed.map((place) => place.name)).toEqual(site.places.map((place) => place.name));
+    expect(data.identifier).toEqual({ "@type": "PropertyValue", propertyID: "IK", value: "462560774" });
     expect(JSON.stringify(data)).not.toMatch(/\[\[/);
   });
 

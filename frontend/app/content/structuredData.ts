@@ -22,6 +22,7 @@ export const localBusiness = {
     closes: site.openingHours.closes,
   },
   areaServed: site.places.map((place) => ({ "@type": "City", name: place.name })),
+  identifier: { "@type": "PropertyValue", propertyID: "IK", value: site.institutionCode },
 };
 
 /** JSON for a script element; "<" is escaped so the content can never close the element. */

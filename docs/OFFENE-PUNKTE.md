@@ -19,7 +19,7 @@ Format: `- [ ] Bereich – Beschreibung – Datei/Seite`
 ## Rechtliches
 - [x] Recht – Impressum: Firma, Anschrift, E-Mail, Registereintrag (Amtsgericht Coesfeld, HRB 24086) – `/impressum`
 - [x] Recht – Impressum ergänzt: Geschäftsführer Stephan Gabriel, Telefon, Aufsichtsbehörde Kreis Borken (WTG-Behörde); keine USt-IdNr. (umsatzsteuerfreie Pflegeleistungen) – `/impressum`
-- [ ] Recht – Impressum rechtlich prüfen lassen; IK-Nummer angeben, falls gewünscht – `/impressum`
+- [ ] Recht – Impressum rechtlich prüfen lassen (IK 462560774 am 2026-11-30 vom Kunden geliefert und ergänzt) – `/impressum`
 - [ ] Recht – **Blockiert den Livegang:** Datenschutzerklärung liegt als Entwurf vor (2026-10-23, nach dem tatsächlichen Verhalten der Seite geschrieben); von Anwalt bzw. Datenschutzbeauftragtem prüfen und freigeben lassen – `/datenschutz`
 - [ ] Recht – **Blockiert den Livegang:** Name und Kontakt des externen Datenschutzbeauftragten – `/datenschutz`
 - [ ] Betrieb – **Blockiert den Livegang:** Hosting-Anbieter für Webseite und Backend mit Sitz und Rechenzentrum in der EU (Vercel abgelehnt, 2026-10-23), Auftragsverarbeitungsvertrag, Speicherdauer der Server-Logs – `/datenschutz`

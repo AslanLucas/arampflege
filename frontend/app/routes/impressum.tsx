@@ -32,6 +32,7 @@ export default function Impressum() {
           },
           { term: "Registergericht", description: site.register.court },
           { term: "Registernummer", description: site.register.number },
+          { term: "Institutionskennzeichen (IK)", description: site.institutionCode },
           {
             term: "Zuständige Aufsichtsbehörde",
             description: (

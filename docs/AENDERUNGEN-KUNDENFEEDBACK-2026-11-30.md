@@ -463,10 +463,10 @@ Der Kunde markiert diese Punkte als „kein Muss“. Zwei davon liefern den Inha
 
 > **Kunde:** Institutionskennzeichen (IK 462560774) im Impressum ergänzen (für Ärzte, Kliniken und Kassen hilfreich).
 
-- [ ] `site.ts`: neues Feld `institutionCode: "462560774"`.
-- [ ] Im Impressum (`frontend/app/routes/impressum.tsx`) ausgeben, z. B. „Institutionskennzeichen (IK): 462560774“, beim Register oder den Angaben zur Aufsichtsbehörde.
-- [ ] Optional in schema.org (`structuredData.ts`) als `identifier` (`PropertyValue`, `propertyID: "IK"`).
-- [ ] Test für das Impressum ergänzen, falls vorhanden.
+- [x] `site.ts`: neues Feld `institutionCode: "462560774"`.
+- [x] Im Impressum (`frontend/app/routes/impressum.tsx`) ausgeben, z. B. „Institutionskennzeichen (IK): 462560774“, beim Register oder den Angaben zur Aufsichtsbehörde.
+- [x] Optional in schema.org (`structuredData.ts`) als `identifier` (`PropertyValue`, `propertyID: "IK"`).
+- [x] Test für das Impressum ergänzen, falls vorhanden.
 
 #### A15. Pflegeberatung: „Unterstützung beim Widerspruch“
 
