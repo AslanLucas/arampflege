@@ -234,6 +234,7 @@ Regeln:
 - **Schnitte**: Plus Jakarta Sans 500 und 700, Atkinson Hyperlegible Next 400 und 600
 - Maximal zwei Familien und vier Schnitte, **selbst gehostet** als WOFF2 unter `public/fonts/`, mit `font-display: swap`
 - **Kyrillisch** (russische Fassung, Entscheidung 2026-12-06): Beide Familien haben keine kyrillischen Zeichen. *Noto Sans* (SIL OFL) springt unter denselben Familiennamen und Schnitten ein, per `unicode-range` nur für kyrillische Zeichen; Seiten ohne Kyrillisch laden sie nicht
+- **Arabisch** (Entscheidung 2026-12-06): *Noto Sans Arabic* (SIL OFL) auf dieselbe Weise, nur für arabische Zeichen. Auf arabischen Seiten keine Laufweite (sie zerreißt die verbundene Schrift) und mehr Zeilenhöhe: 1,8 im Fließtext, 1,4 in Überschriften (`tokens.css`, `:root:lang(ar)`)
 - Grundschriftgröße **18 px** (`1.125rem`), Zeilenhöhe 1,6, wegen der älteren Zielgruppe
 - Skala mit Faktor 1,25 für kleine Überschriften; Seiten- und Sektionsüberschriften größer und fluid, die große Aussage der Startseite höchstens 64 px (`--font-size-display`). Große Überschriften mit höchstens −0,01 em Laufweite, sonst normal.
 - Große Überschriften (h1, h2) mit Gewicht 500, kleine Überschriften (h3, h4) 700, Fließtext 400, Hervorhebungen 600 (sparsam)
