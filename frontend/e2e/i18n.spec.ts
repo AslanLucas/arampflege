@@ -83,7 +83,7 @@ test.describe("Language switcher", () => {
     // The visible text is part of the name: "DE" on phones, the globe only from 360 to 383 px
     // (so the phone number fits), the full name from 640 px.
     const width = page.viewportSize()?.width ?? 0;
-    const showsCode = width < 640 && (width < 360 || width >= 384);
+    const showsCode = width < 640 && (width < 360 || width >= 432);
     await expect(summary).toHaveAccessibleName(showsCode ? "Sprache: DE" : "Sprache: Deutsch");
 
     await tabTo(page, () => summary.evaluate((element) => element === document.activeElement));

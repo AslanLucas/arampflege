@@ -51,7 +51,7 @@
 
 /*
  * With more than one language the switcher sits in the top bar (plan 2.4), next to the menu
- * button, globe only up to 24rem. Below 22.5rem (320 px phones, high zoom) it takes the place
+ * button, globe only up to 27rem. Below 22.5rem (320 px phones, high zoom) it takes the place
  * of the number, which the mobile contact bar at the bottom shows anyway.
  */
 .multilingual {
@@ -150,6 +150,23 @@
 @media (min-width: 22.5rem) {
   .name {
     white-space: nowrap;
+  }
+}
+
+/* With the language switcher, phones from 360 to 431 px are tight: a smaller mark, and the name
+   may wrap rather than run into the switcher (as below 360 px). */
+@media (min-width: 22.5rem) and (max-width: 26.99rem) {
+  .multilingual .logo {
+    gap: var(--space-2);
+  }
+
+  .multilingual .logoMark {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .multilingual .name {
+    white-space: normal;
   }
 }
 

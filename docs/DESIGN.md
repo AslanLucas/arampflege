@@ -258,7 +258,7 @@ Regeln:
 ### Sprachwahl (Entscheidung 2026-12-06)
 - Erscheint nur, wenn der Build mehr als eine Sprache hat (`LanguageSwitcher`). Ein `<details>`-Element, funktioniert also ohne JavaScript; mit JavaScript schließen Escape (Fokus zurück auf den Knopf), ein Klick daneben und jeder Seitenwechsel die Liste.
 - Weltkugel und Kürzel („DE“), ab 640 px der Name („Deutsch“). Keine Flaggen. Jeder Eintrag steht in seiner eigenen Sprache mit `lang`, `hreflang` und bei Arabisch `dir="rtl"`, führt auf dieselbe Seite in der anderen Sprache; die aktuelle ist mit `aria-current`, Haken und Linie markiert.
-- **Mobil** in der oberen Leiste neben dem Menü-Knopf. Von 360 bis 383 px nur die Weltkugel, damit die Telefonnummer daneben Platz hat. Unter 360 px (320-px-Geräte, starke Vergrößerung) nimmt die Sprachwahl den Platz der Nummer ein; die Nummer steht dann in der Kontaktleiste unten.
+- **Mobil** in der oberen Leiste neben dem Menü-Knopf. Von 360 bis 431 px nur die Weltkugel und ein kleineres Logo (2,5 rem), der Name darf umbrechen; sonst stößt der Logo-Text an die Sprachwahl (geprüft in allen sechs Sprachen, `e2e/languages.spec.ts`). Unter 360 px (320-px-Geräte, starke Vergrößerung) nimmt die Sprachwahl den Platz der Nummer ein; die Nummer steht dann in der Kontaktleiste unten.
 - **Ab 1152 px** in einer schmalen Leiste über dem Header, rechtsbündig. In der Header-Zeile ist neben Logo, fünf Links und „Kostenloses Erstgespräch“ kein Platz, auch nicht für längere Sprachen.
 - In Übersetzungen stehen deutsche Fachbegriffe in Klammern dahinter, mit `lang="de"` (`docs/glossar/`).
 
