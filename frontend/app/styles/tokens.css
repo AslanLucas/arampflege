@@ -143,3 +143,14 @@
   --inline-start: right;
   --inline-end: left;
 }
+
+/*
+ * Arabic (docs/PLAN-MEHRSPRACHIGKEIT.md, 2.6): letter spacing would tear the joined letters
+ * apart, and the script needs more room above and below the line.
+ */
+:root:lang(ar) {
+  --tracking-display: 0;
+  --tracking-caps: 0;
+  --line-height-base: 1.8;
+  --line-height-heading: 1.4;
+}

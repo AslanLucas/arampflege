@@ -36,7 +36,14 @@ export const localeInfo: Record<Locale, LocaleInfo> = {
     fonts: ["/fonts/noto-sans-cyrillic-400-normal.woff2", "/fonts/noto-sans-cyrillic-500-normal.woff2"],
     published: false,
   },
-  ar: { name: "العربية", dir: "rtl", ogLocale: "ar_AR", intl: "ar-u-nu-latn", published: false },
+  ar: {
+    name: "العربية",
+    dir: "rtl",
+    ogLocale: "ar_AR",
+    intl: "ar-u-nu-latn",
+    fonts: ["/fonts/noto-sans-arabic-400-normal.woff2", "/fonts/noto-sans-arabic-500-normal.woff2"],
+    published: false,
+  },
 };
 
 export const publishedLocales: Locale[] = locales.filter((locale) => localeInfo[locale].published);
