@@ -64,7 +64,43 @@ Eine Bibliothek wie i18next ist nicht nötig. Die Seite hat keine Pluralregeln o
 - Jeder Eintrag hat `lang` und `hreflang`, Arabisch zusätzlich `dir="rtl"`. Die aktuelle Sprache ist mit `aria-current` markiert.
 - Bedienbar mit der Tastatur: öffnen, schließen mit Escape, der Fokus kehrt zum Knopf zurück. Es gibt einen RTL-Test.
 - Keine Flaggen. Sprachen sind keine Länder.
-- **Keine automatische Umleitung** nach Browsersprache. Das irritiert und schadet der Indexierung. Die gewählte Sprache wird auch nicht gespeichert, die Adresse genügt. Das braucht weder Cookie noch `localStorage`.
+- **Keine automatische Umleitung** nach Browsersprache. Das irritiert und schadet der Indexierung. Die gewählte Sprache wird auch nicht gespeichert, die Adresse genügt. Das braucht weder Cookie noch `localStorage`. Stattdessen gibt es einen Hinweis auf die passende Sprache (2.4a).
+
+### 2.4a Hinweis auf die passende Sprache (Entscheidung 2026-12-06)
+
+Passt die Browsersprache zu einer anderen vorhandenen Fassung, erscheint ein dezenter Hinweis. Ein Beispiel: Ein Handy ist auf Türkisch eingestellt und öffnet die deutsche Seite. Dann steht dort „Bu sayfa Türkçe olarak da mevcut.“ mit dem Link „Türkçe sürüme geç“. Die besuchte Seite bleibt, wie sie ist.
+
+- **Wann er erscheint:**
+  - Die Seite geht `navigator.languages` der Reihe nach durch. Die erste Sprache, die es als **geprüfte** Fassung gibt (`locales.ts`), gilt.
+  - Ist das die Sprache der aktuellen Seite, erscheint nichts.
+  - Auf die regionale Variante kommt es nicht an: `tr-TR` und `tr` zählen beide als Türkisch, ebenso `en-US` und `en-GB` als Englisch.
+- **Text in der Zielsprache:**
+  - Der Hinweis steht in der Sprache, auf die er verweist, nicht in der Sprache der Seite. Wer kein Deutsch liest, versteht ihn trotzdem.
+  - Er trägt `lang` und gegebenenfalls `dir="rtl"`.
+  - Pro Sprache gibt es nur einen Satz, einen Linktext und den Namen für „Schließen“. Das sind wenige hundert Byte für alle Sprachen, die im Root-Bundle mitgeliefert werden dürfen.
+- **Ziel des Links:** dieselbe Seite in der anderen Sprache, wie bei der Sprachwahl (2.4).
+- **Erst nach dem Laden:**
+  - Der Hinweis wird nur im Browser nach der Hydration eingeblendet, per `useEffect`. Prerenderte Seiten enthalten ihn nicht.
+  - So gibt es keinen Hydration-Fehler. Ohne JavaScript erscheint kein Hinweis, die Sprachwahl reicht dann.
+- **Kein Verrutschen der Seite (Lighthouse, CLS):**
+  - Der Hinweis wird nicht oben eingeschoben. Er erscheint als schmale Leiste unten, über der mobilen Kontaktleiste.
+  - Ein gleich hoher Platzhalter am Seitenende sorgt dafür, dass nichts dauerhaft verdeckt wird.
+  - `scroll-padding-bottom` wächst um die Höhe der Leiste. So bleibt ein fokussiertes Element nie unter dem Hinweis versteckt (WCAG 2.2, 2.4.11).
+- **Barrierefreiheit:**
+  - Eigener Bereich `<aside>` mit Namen in der Zielsprache.
+  - Kein automatischer Fokus und keine Live-Region, damit niemand unterbrochen wird.
+  - Link und Schließen-Knopf sind per Tastatur erreichbar, mindestens 44 px groß und haben sichtbaren Fokus.
+  - Bei „Bewegung reduzieren“ erscheint der Hinweis ohne Animation.
+- **Schließen ohne Speicherung:**
+  - Nach dem Schließen bleibt der Hinweis bei Klicks innerhalb der Seite verborgen. Das ist React-Zustand, die Seite wird dabei nicht neu geladen.
+  - Erst nach einem echten Neuladen erscheint er wieder.
+  - Nichts wird auf dem Gerät gespeichert, kein Cookie, kein `localStorage`, kein `sessionStorage`. Dafür braucht es keine Einwilligung (§ 25 TDDDG).
+- **Auch auf fremdsprachigen Seiten:** Wer auf `/en/` landet und Deutsch als Browsersprache hat, bekommt den Hinweis auf Deutsch.
+- **Tests:**
+  - Playwright mit `locale: "tr-TR"` auf einer deutschen Seite: Der Hinweis erscheint, der Link führt zur türkischen Fassung derselben Seite. Schließen funktioniert, auch nur mit der Tastatur.
+  - Mit `locale: "de-DE"` erscheint nichts.
+  - Mit einer Sprache ohne geprüfte Fassung, z. B. `fr-FR`, erscheint nichts.
+  - axe-Prüfung mit sichtbarem Hinweis, Prüfung bei 360 px und 200 % Zoom.
 
 ### 2.5 Arabisch von rechts nach links
 
@@ -128,7 +164,7 @@ Jede Phase endet mit grünem Lint, Typecheck, Unit- und E2E-Tests und wird einze
 | **1. Spike** | Loader mit Prerendering für zwei Routen ausprobieren, Bundle-Größe messen | Entscheidung, ob 2.2 so trägt |
 | **2. Grundgerüst** | `i18n/`, Routen pro Sprache, Root-Loader mit `lang`/`dir`, alle deutschen Texte in Wörterbücher verschoben | Die Seite sieht **exakt aus wie vorher**, alle Tests grün |
 | **3. CSS logisch** | Physische CSS-Angaben umstellen, Lint-Check | Sichtbar unverändert |
-| **4. Englisch** | Glossar, Übersetzung, Sprachwahl, hreflang, Sitemap, Backend-Fehlercodes | Erste Zweitsprache, intern prüfbar |
+| **4. Englisch** | Glossar, Übersetzung, Sprachwahl, Hinweis auf die passende Sprache (2.4a), hreflang, Sitemap, Backend-Fehlercodes | Erste Zweitsprache, intern prüfbar |
 | **5. nl, tr, ru** | Übersetzungen, kyrillische Schrift | Drei weitere Sprachen |
 | **6. Arabisch** | Übersetzung, arabische Schrift, RTL-Feinschliff, Screenshots | Gespiegelte Seite |
 | **7. Rechtsseiten** | Nach der deutschen Rechtsprüfung übersetzen, Hinweis auf die deutsche Fassung | Alle Seiten vollständig |
@@ -147,9 +183,10 @@ Mit Empfehlung:
 3. **Sprache der Anfrage speichern und im Büro anzeigen:** empfohlen, siehe 2.7.
 4. **Übersetzungsweg:** KI-Entwurf plus Lektorat durch Muttersprachler, empfohlen, siehe Abschnitt 3. Das entscheidet Eulah IT mit dem Kunden.
 5. **Rechtsseiten erst nach der Rechtsprüfung übersetzen:** empfohlen, siehe Abschnitt 3.
+6. ~~Hinweis auf die passende Sprache statt automatischer Umleitung~~: **entschieden am 2026-12-06**, siehe 2.4a.
 
 Fragen an den Kunden, ohne Antwort geht es nicht:
 
-6. **Welche Sprachen spricht das Team am Telefon und beim Hausbesuch?** Wer die Seite auf Arabisch liest, ruft vielleicht an und spricht Arabisch. Die übersetzten Seiten sollten ehrlich sagen, in welchen Sprachen wir beraten können, zum Beispiel „Am Telefon sprechen wir Deutsch und Türkisch.“ Bis zur Antwort: `[[INHALT FEHLT: Sprachen des Teams]]`. Das Gleiche gilt für Antworten auf Formulare in fremder Sprache.
-7. **Wer prüft die Übersetzungen** in den einzelnen Sprachen, und bis wann?
-8. **Reicht für den Livegang** eine Teilmenge der Sprachen, zum Beispiel Englisch und Türkisch zuerst, wenn die Prüfung bei anderen länger dauert?
+7. **Welche Sprachen spricht das Team am Telefon und beim Hausbesuch?** Wer die Seite auf Arabisch liest, ruft vielleicht an und spricht Arabisch. Die übersetzten Seiten sollten ehrlich sagen, in welchen Sprachen wir beraten können, zum Beispiel „Am Telefon sprechen wir Deutsch und Türkisch.“ Bis zur Antwort: `[[INHALT FEHLT: Sprachen des Teams]]`. Das Gleiche gilt für Antworten auf Formulare in fremder Sprache.
+8. **Wer prüft die Übersetzungen** in den einzelnen Sprachen, und bis wann?
+9. **Reicht für den Livegang** eine Teilmenge der Sprachen, zum Beispiel Englisch und Türkisch zuerst, wenn die Prüfung bei anderen länger dauert?
