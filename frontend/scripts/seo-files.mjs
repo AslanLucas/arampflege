@@ -1,7 +1,8 @@
 // Writes sitemap.xml and robots.txt into the prerendered build (runs after `react-router build`).
 // The sitemap lists the canonical URL of every prerendered page, so it always matches the routes
 // and the domain in app/content/site.ts (via pageMeta). Pages without a canonical link or with
-// noindex are skipped.
+// noindex are skipped. A page's hreflang links (published languages only) become xhtml:link
+// entries, so search engines find every language version (docs/PLAN-MEHRSPRACHIGKEIT.md, 2.8).
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 
@@ -24,12 +25,21 @@ async function findPages(dir) {
 // Unreviewed translations on preview builds (I18N_DRAFTS=1) carry noindex and stay out.
 const noindexPattern = /<meta name="robots" content="noindex/;
 
+const alternatePattern = /<link[^>]*\brel="alternate"[^>]*>/g;
+// Attribute names are case-insensitive in HTML; React writes "hrefLang".
+const attribute = (tag, name) => new RegExp(`\\b${name}="([^"]+)"`, "i").exec(tag)?.[1];
+
 const urls = [];
+const alternatesByUrl = new Map();
 for (const page of await findPages(root)) {
   const html = await readFile(page, "utf8");
   const match = canonicalPattern.exec(html);
   if (match && !noindexPattern.test(html)) {
     urls.push(match[1]);
+    const alternates = [...html.matchAll(alternatePattern)]
+      .map(([tag]) => ({ hreflang: attribute(tag, "hreflang"), href: attribute(tag, "href") }))
+      .filter((alternate) => alternate.hreflang && alternate.href);
+    alternatesByUrl.set(match[1], alternates);
   }
 }
 
@@ -43,10 +53,21 @@ urls.sort((a, b) => Number(isHome(b)) - Number(isHome(a)) || a.localeCompare(b))
 const origin = new URL(urls[0]).origin;
 
 const escapeXml = (value) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const multilingual = [...alternatesByUrl.values()].some((alternates) => alternates.length > 0);
+const entry = (url) => {
+  const links = (alternatesByUrl.get(url) ?? []).map(
+    ({ hreflang, href }) => `\n    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${escapeXml(href)}"/>`,
+  );
+  return links.length === 0
+    ? `  <url><loc>${escapeXml(url)}</loc></url>`
+    : `  <url>\n    <loc>${escapeXml(url)}</loc>${links.join("")}\n  </url>`;
+};
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...urls.map((url) => `  <url><loc>${escapeXml(url)}</loc></url>`),
+  multilingual
+    ? '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
+    : '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...urls.map(entry),
   "</urlset>",
   "",
 ].join("\n");
