@@ -151,7 +151,7 @@ Diese Muster lassen eine Seite sofort generisch oder KI-generiert wirken. Sie we
 
 Die Seite soll wie ein neuer, digital aufgestellter Pflegedienst wirken. Dafür:
 
-- **Erreichbarkeit im oberen Bereich**: Die Bürozeiten stehen über dem Video direkt unter „Anrufen“ und „Kostenloses Beratungsgespräch“.
+- **Erreichbarkeit im oberen Bereich**: Die Bürozeiten stehen über dem Video direkt unter „Anrufen“ und „Kostenloses Erstgespräch“. Die Aktion heißt überall gleich: „Kostenloses Erstgespräch“ (Entscheidung 2026-11-30).
 - **Karte des Einsatzgebiets** (`ServiceAreaMap`, Entscheidung 2026-10-22, ersetzt die Lupen-Grafik): echte Umrisse von Gronau, Gronau-Epe, Ochtrup, Heek und Ahaus aus OpenStreetMap, einmalig mit `frontend/scripts/service-area-map.py` erzeugt (dazu Fahrstrecke und Fahrzeit vom Büro über OSRM, als feste Werte gespeichert). Beim Zeigen hebt sich der Ort an, die Route vom Standort zeichnet sich, das Standort-Schild zeigt Entfernung und Fahrzeit. Die Liste unter der Karte ist die zugängliche Fassung für Tastatur, Touch und Screenreader; die Karte selbst ist dekorativ. Keine Anfragen an Kartendienste beim Seitenaufruf.
 - **Kontakt-Karten** (`ContactPanel`, Entscheidung 2026-10-21): Telefon (hervorgehoben in Markenfarbe), E-Mail, Adresse mit Karte, Bürozeiten als Tabelle, Hinweis aufs Einsatzgebiet. Die Karten stehen untereinander. Auf `/kontakt` neben dem Formular, auf der Startseite neben kurzem Text mit Button zum Formular, dort ohne Formular (JS-Budget). Einen Rückrufwunsch gibt es nicht mehr (Entscheidung 2026-10-23).
 - **Statisches Kartenbild**: einmalig mit `frontend/scripts/static-map.py` aus OpenStreetMap-Kacheln erzeugt und selbst ausgeliefert (AVIF/WebP), Pin als SVG darüber, Quellenangabe „© OpenStreetMap-Mitwirkende“ und Link „In Google Maps öffnen“ (Entscheidung 2026-10-23; Google wird erst beim Klick aufgerufen). Keine eingebettete Karte, keine Anfragen an Kartendienste beim Seitenaufruf.
@@ -279,7 +279,7 @@ Regeln:
 
 | Seite | Kerninhalt |
 |-------|------------|
-| Start | Oberer Bereich: ein Satz, was der Dienst macht und wo, dazu Telefon und kostenloses Beratungsgespräch. Danach Leistungen als verlinkte Liste, Ablauf der Versorgung, Team-Ausschnitt mit echtem Foto, Karriere-Hinweis, Kontakt. |
+| Start | Oberer Bereich: ein Satz, was der Dienst macht und wo, dazu Telefon und kostenloses Erstgespräch. Danach Leistungen als verlinkte Liste, Ablauf der Versorgung, Team-Ausschnitt mit echtem Foto, Karriere-Hinweis, Kontakt. |
 | Leistungen | Eine Übersicht und eine Unterseite je Leistung. Jede Unterseite beantwortet: Für wen? Was genau? Wer bezahlt? Wie beantrage ich das? |
 | Einsatzgebiet | Liste der Orte und Postleitzahlen, statisches Kartenbild ohne Google-Maps-Einbettung |
 | Über uns | Geschichte, Team mit Namen und Funktion, Pflegedienstleitung |

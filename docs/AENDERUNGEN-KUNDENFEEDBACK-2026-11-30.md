@@ -44,7 +44,7 @@ Der Kunde wünscht einige Dinge ausdrücklich, die gegen bestehende Regeln verst
 - [x] **Digitale Pflegedokumentation.** `docs/CONTENT.md` Z. 45 nennt die digitale Pflegedokumentation „nicht vorhanden“. Der Kunde schreibt jetzt „Diensthandy und Tablet für die digitale Pflegedokumentation“. Ändere Z. 45 so: Die digitale Pflegedokumentation wurde am 2026-11-30 bestätigt, für die Karriereseiten.
 - [x] **Benefits in Stellenanzeigen.** `docs/CONTENT.md` Z. 51 verbietet erfundene Gehälter, Zuschläge und Benefits. Die Benefits aus A7 hat der Kunde selbst geliefert. Vermerke, dass sie am 2026-11-30 bestätigt wurden. Konkrete Beträge bleiben verboten.
 - [x] **Rufbereitschaft (A1).** In `docs/DESIGN.md` Z. 143 und Z. 154 „Rufbereitschaft“ streichen. Es gibt keine Rufbereitschaft rund um die Uhr. Genannt werden nur noch die Bürozeiten.
-- [ ] **Startseite (A8).** In `docs/DESIGN.md` Z. 282 „kostenloses Beratungsgespräch“ durch „kostenloses Erstgespräch“ ersetzen.
+- [x] **Startseite (A8).** In `docs/DESIGN.md` Z. 282 „kostenloses Beratungsgespräch“ durch „kostenloses Erstgespräch“ ersetzen.
 
 ---
 
@@ -341,9 +341,9 @@ Titel und Aufgaben bleiben.
 
 > **Kunde:** Mal „Kostenloses Erstgespräch“, mal „Kostenloses Beratungsgespräch“. Bitte überall gleich: **„Kostenloses Erstgespräch“**.
 
-- [ ] `frontend/app/content/home.ts` Z. 8 (`hero.consultation`), gerendert in `home.tsx` Z. 56. Am besten `firstConsultationLink` aus `content/navigation.ts` Z. 24 wiederverwenden statt eines eigenen Textes.
-- [ ] Mit grep prüfen: `grep -rni "beratungsgespräch" frontend/app docs`. Achtung: Bei der Leistung „Pflegeberatung“ kann „Beratungsgespräch“ fachlich richtig sein, z. B. bei der Lottie-Szene oder beim Beratungsbesuch nach § 37 Abs. 3. Nur die Stellen ändern, die das kostenlose Erstgespräch meinen.
-- [ ] `docs/DESIGN.md` Z. 282, siehe Abschnitt 1.
+- [x] `frontend/app/content/home.ts` Z. 8 (`hero.consultation`), gerendert in `home.tsx` Z. 56. Am besten `firstConsultationLink` aus `content/navigation.ts` Z. 24 wiederverwenden statt eines eigenen Textes.
+- [x] Mit grep prüfen: `grep -rni "beratungsgespräch" frontend/app docs`. Achtung: Bei der Leistung „Pflegeberatung“ kann „Beratungsgespräch“ fachlich richtig sein, z. B. bei der Lottie-Szene oder beim Beratungsbesuch nach § 37 Abs. 3. Nur die Stellen ändern, die das kostenlose Erstgespräch meinen.
+- [x] `docs/DESIGN.md` Z. 282, siehe Abschnitt 1.
 
 #### A9. Antwortzeit: „spätestens am nächsten Werktag“
 

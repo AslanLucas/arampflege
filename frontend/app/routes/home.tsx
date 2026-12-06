@@ -53,7 +53,7 @@ export default function Home() {
                 {site.phone.display} anrufen
               </ButtonLink>
               <Link to={firstConsultationLink.to} className={styles.consult}>
-                {hero.consultation}
+                {firstConsultationLink.label}
                 <ArrowRightIcon size={18} />
               </Link>
             </div>
