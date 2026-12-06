@@ -29,8 +29,10 @@ test.describe("Careers", () => {
     for (const job of jobs) {
       await expect(positions.getByRole("link", { name: job.title })).toHaveAttribute("href", `/karriere/${job.slug}`);
     }
-    await positions.getByRole("link", { name: "Pflegefachkraft (m/w/d)" }).click();
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Pflegefachkraft (m/w/d)");
+    await positions.getByRole("link", { name: "Pflegefachkraft (m/w/d), gern auch als stellvertretende" }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "Pflegefachkraft (m/w/d) – gern auch als stellvertretende Pflegedienstleitung",
+    );
 
     await page.getByRole("link", { name: "Auf diese Stelle bewerben" }).first().click();
     await expect(page).toHaveURL(/\/karriere\/bewerben\?stelle=pflegefachkraft$/);
