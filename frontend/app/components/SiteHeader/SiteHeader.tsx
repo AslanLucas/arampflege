@@ -78,7 +78,9 @@ export function SiteHeader() {
           <LocaleLink to="/" className={styles.logo}>
             <img
               src="/images/logo-aram-160.png"
-              srcSet="/images/logo-aram-160.png 1x, /images/logo-aram-320.png 2x"
+              // Shown at 4rem at most, so 160 px is enough up to a 2.5x display
+              srcSet="/images/logo-aram-160.png 160w, /images/logo-aram-320.png 320w"
+              sizes="4rem"
               width={64}
               height={64}
               alt=""

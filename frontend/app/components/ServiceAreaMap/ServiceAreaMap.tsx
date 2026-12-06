@@ -118,7 +118,7 @@ export function ServiceAreaMap({ listPosition = "below" }: ServiceAreaMapProps) 
         {/* Office badge in the empty corner; shows the route to the active place */}
         <div className={styles.badge} aria-hidden="true">
           <div className={styles.badgeOffice}>
-            <img src="/images/logo-aram-160.png" width={160} height={160} alt="" className={styles.badgeLogo} />
+            <img src="/images/logo-aram-160.png" width={160} height={160} alt="" loading="lazy" decoding="async" className={styles.badgeLogo} />
             <span className={styles.badgeText}>
               <span className={styles.badgeTitle}>{text.office}</span>
               <span>{site.address.street}</span>
