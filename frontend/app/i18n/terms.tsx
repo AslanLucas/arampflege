@@ -3,6 +3,7 @@ import { Fragment, type ReactNode } from "react";
 // Translations name official German terms in brackets, because relatives meet them in letters
 // from their insurance: "care level ({de:Pflegegrad})". rich() shows the term with lang="de",
 // so screen readers pronounce it in German (WCAG 3.1.2); plain() is for titles and attributes.
+// dir="ltr" isolates the term, so in Arabic text it stays one unit with its punctuation.
 
 const term = /\{de:([^}]+)\}/g;
 
@@ -13,7 +14,7 @@ export function rich(text: string): ReactNode {
   }
   return text.split(term).map((part, index) =>
     index % 2 === 0 ? part : (
-      <span key={index} lang="de">
+      <span key={index} lang="de" dir="ltr">
         {part}
       </span>
     ),

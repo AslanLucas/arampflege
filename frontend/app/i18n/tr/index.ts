@@ -18,6 +18,8 @@ import { ui } from "./ui";
 export const tr = {
   common: {
     callNumber: "Arayın: {phone}",
+    /** Joins a job title and its subtitle in lists. */
+    listSeparator: ", ",
   },
   errors: {
     notFoundTitle: "Sayfa bulunamadı",

@@ -5,9 +5,11 @@ type IconProps = {
   size?: number;
 };
 
-function Icon({ size = 20, children }: IconProps & { children: ReactNode }) {
+/** `directional` icons point along the reading direction and are mirrored on right-to-left pages (base.css). */
+function Icon({ size = 20, directional, children }: IconProps & { directional?: boolean; children: ReactNode }) {
   return (
     <svg
+      data-directional={directional ? "" : undefined}
       xmlns="http://www.w3.org/2000/svg"
       width={size}
       height={size}
@@ -64,7 +66,7 @@ export function CloseIcon(props: IconProps) {
 
 export function ArrowRightIcon(props: IconProps) {
   return (
-    <Icon {...props}>
+    <Icon {...props} directional>
       <path d="M5 12h14" />
       <path d="m12 5 7 7-7 7" />
     </Icon>

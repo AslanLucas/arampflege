@@ -18,6 +18,8 @@ import { ui } from "./ui";
 export const en = {
   common: {
     callNumber: "Call {phone}",
+    /** Joins a job title and its subtitle in lists. */
+    listSeparator: ", ",
   },
   errors: {
     notFoundTitle: "Page not found",

@@ -17,12 +17,12 @@ function jobAt(jobs: Job[], pathname: string): Job {
 
 // Generic type: without any jobs this module is not registered, so no route types are generated.
 export const meta: MetaFunction = (args) => {
-  const { jobs, pages } = metaDictionary(args);
+  const { common, jobs, pages } = metaDictionary(args);
   const job = jobAt(jobs, args.location.pathname);
   return pageMeta(
     args,
     job.title,
-    fill(pages.job.description, { title: jobListTitle(job), scope: job.scope, location: job.location }),
+    fill(pages.job.description, { title: jobListTitle(job, common.listSeparator), scope: job.scope, location: job.location }),
   );
 };
 

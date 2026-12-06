@@ -8,7 +8,7 @@ describe("CostsInfo", () => {
 
     expect(screen.getByText("Erster Absatz.")).toBeInTheDocument();
     expect(screen.getByText("Zweiter Absatz.")).toBeInTheDocument();
-    expect(screen.getByText(/Quelle: § 36 SGB XI · Stand: \[\[INHALT FEHLT/)).toBeInTheDocument();
+    expect(screen.getByText(/Quelle: § 36 SGB XI/).closest("p")).toHaveTextContent(/Stand: \[\[INHALT FEHLT/);
   });
 
   it("always shows source and check date next to the cost information", () => {

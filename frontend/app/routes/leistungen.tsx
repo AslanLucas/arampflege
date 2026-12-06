@@ -28,7 +28,7 @@ function PayerCard({ payer, index }: { payer: Payer; index: number }) {
   return (
     <li ref={ref} className={styles.payer}>
       <h3 className={styles.payerName}>{rich(payer.name)}</h3>
-      <p className={styles.payerBasis}>{payer.basis}</p>
+      <p className={styles.payerBasis}>{rich(payer.basis)}</p>
       <p className={styles.payerText}>{rich(payer.text)}</p>
     </li>
   );

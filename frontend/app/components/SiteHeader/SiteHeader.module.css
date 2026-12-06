@@ -128,9 +128,12 @@
   height: 3rem;
 }
 
+/* min-width: 0 lets the tagline wrap within the logo column; otherwise it is as wide as the
+   name and runs into the language button (Arabic tagline at 360 px). */
 .wordmark {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   line-height: 1.1;
 }
 
@@ -151,6 +154,8 @@
 }
 
 .tagline {
+  overflow-wrap: normal; /* break between words only, never inside "PFLEGEDIENST" */
+  hyphens: manual;
   color: var(--color-text-muted);
   font-size: var(--font-size-label);
   font-weight: var(--font-weight-semibold);

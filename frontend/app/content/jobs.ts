@@ -24,8 +24,8 @@ export type Job = {
 export const INITIATIVE = "initiativ";
 
 /** "Title, subtitle" for lists and running text. */
-export function jobListTitle(job: Job): string {
-  return job.subtitle ? `${job.title}, ${job.subtitle}` : job.title;
+export function jobListTitle(job: Job, separator = ", "): string {
+  return job.subtitle ? `${job.title}${separator}${job.subtitle}` : job.title;
 }
 
 export function jobPath(job: Job): string {

@@ -83,7 +83,7 @@ export function SiteFooter() {
 
       {/* Credit requested by the client; eulah.de is only contacted on click */}
       <Container className={styles.credit}>
-        <a href="https://eulah.de" className={styles.creditLink}>
+        <a href="https://eulah.de" lang="en" dir="ltr" className={styles.creditLink}>
           <span className={styles.creditLabel}>{text.credit}</span>
           <span className={styles.creditName}>Eulah IT</span>
           <span aria-hidden="true">↗</span>

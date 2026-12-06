@@ -2,7 +2,7 @@ import type { Costs } from "../../content/services";
 import { formatDate } from "../../utils/formatDate";
 import { localeInfo } from "../../i18n/locales";
 import { useLocaleData } from "../../i18n/useDictionary";
-import { fill, fillNodes } from "../../i18n/format";
+import { fillNodes } from "../../i18n/format";
 import { rich } from "../../i18n/terms";
 import styles from "./CostsInfo.module.css";
 
@@ -21,13 +21,15 @@ export function CostsInfo({ costs }: CostsInfoProps) {
         <p key={paragraph}>{rich(paragraph)}</p>
       ))}
       <p className={styles.source}>
-        {fill(text.source, { source: costs.source })}
+        {fillNodes(text.source, { source: rich(costs.source) })}
         {" · "}
         {fillNodes(text.checkedOn, {
           date: costs.checkedOn ? (
             <time dateTime={costs.checkedOn}>{formatDate(costs.checkedOn, localeInfo[locale].intl)}</time>
           ) : (
-            "[[INHALT FEHLT: Prüfdatum, vom Kunden freigegeben]]"
+            <span lang="de" dir="ltr">
+              [[INHALT FEHLT: Prüfdatum, vom Kunden freigegeben]]
+            </span>
           ),
         })}
       </p>

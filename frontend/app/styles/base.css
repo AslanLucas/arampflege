@@ -143,6 +143,12 @@ video {
   height: auto;
 }
 
+/* Arrows point along the reading direction: to the left on right-to-left pages. "scale" keeps
+   the hover movements, which use "transform". */
+[dir="rtl"] svg[data-directional] {
+  scale: -1 1;
+}
+
 button,
 input,
 select,
