@@ -3,6 +3,8 @@
   flex-direction: column;
   min-height: 100vh;
   min-height: 100svh;
+  /* Room for the language hint at the bottom, so it never covers the end of the page */
+  padding-block-end: var(--language-hint-height, 0px);
 }
 
 .main {

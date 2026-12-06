@@ -12,7 +12,7 @@ html {
   background-color: var(--color-bg);
   /* Keep focused elements and jump targets clear of the sticky header and the mobile contact bar */
   scroll-padding-top: 7rem;
-  scroll-padding-bottom: 5rem;
+  scroll-padding-bottom: calc(5rem + var(--language-hint-height, 0px));
 }
 
 body {

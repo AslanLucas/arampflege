@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { localeInfo, localizePath, locales, publishedLocales, splitLocale } from "./locales";
+import {
+  localeInfo,
+  localizePath,
+  locales,
+  preferredLocale,
+  publishedLocales,
+  splitLocale,
+  switchLocale,
+} from "./locales";
 
 describe("locales", () => {
   it("names every language in its own language and marks Arabic right-to-left", () => {
@@ -35,5 +43,32 @@ describe("locales", () => {
     for (const external of ["tel:+4925628162218", "mailto:info@arampflege.de", "https://example.org", "#inhalt", "//cdn"]) {
       expect(localizePath(external, "tr")).toBe(external);
     }
+  });
+});
+
+describe("switchLocale", () => {
+  it("leads to the same page in another language", () => {
+    expect(switchLocale("/en/kontakt", "de")).toBe("/kontakt");
+    expect(switchLocale("/kontakt", "en")).toBe("/en/kontakt");
+    expect(switchLocale("/", "ar")).toBe("/ar/");
+    expect(switchLocale("/en/", "de")).toBe("/");
+  });
+});
+
+describe("preferredLocale", () => {
+  it("takes the first browser language that has pages, ignoring the region", () => {
+    expect(preferredLocale(["tr-TR", "de-DE"], ["de", "tr"])).toBe("tr");
+    expect(preferredLocale(["en-US"], ["de", "en"])).toBe("en");
+    expect(preferredLocale(["EN"], ["de", "en"])).toBe("en");
+  });
+
+  it("skips languages without pages and gives nothing if none has", () => {
+    expect(preferredLocale(["fr-FR", "en-GB"], ["de", "en"])).toBe("en");
+    expect(preferredLocale(["fr-FR"], ["de", "en"])).toBeUndefined();
+    expect(preferredLocale([], ["de"])).toBeUndefined();
+  });
+
+  it("does not jump over the first match: German first means German", () => {
+    expect(preferredLocale(["de-DE", "en"], ["de", "en"])).toBe("de");
   });
 });

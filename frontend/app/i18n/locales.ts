@@ -67,3 +67,22 @@ export function localizePath(path: string, locale: Locale): string {
   }
   return path === "/" ? `${prefix}/` : `${prefix}${path}`;
 }
+
+/** The same page in another language: "/en/kontakt" becomes "/kontakt" for German. */
+export function switchLocale(pathname: string, target: Locale): string {
+  return localizePath(splitLocale(pathname).path, target);
+}
+
+/**
+ * The first browser language that has pages in this build, by primary subtag ("tr-TR" and
+ * "tr" are both Turkish). Undefined if none of them has.
+ */
+export function preferredLocale(browserLanguages: readonly string[], available: readonly Locale[]): Locale | undefined {
+  for (const tag of browserLanguages) {
+    const primary = tag.split("-")[0]?.toLowerCase();
+    if (isLocale(primary) && available.includes(primary)) {
+      return primary;
+    }
+  }
+  return undefined;
+}

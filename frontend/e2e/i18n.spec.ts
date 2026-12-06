@@ -1,9 +1,5 @@
 import { expect, test } from "@playwright/test";
-import {
-  expectNoAxeViolations,
-  expectNoHorizontalScroll,
-  tabTo,
-} from "./helpers";
+import { expectNoAxeViolations, expectNoHorizontalScroll, tabTo } from "./helpers";
 
 // Playwright builds with I18N_DRAFTS=1, so the English draft pages exist here.
 
@@ -21,16 +17,11 @@ const englishPages = [
 ];
 
 for (const path of englishPages) {
-  test(`${path} is English, accessible and kept out of search engines`, async ({
-    page,
-  }) => {
+  test(`${path} is English, accessible and kept out of search engines`, async ({ page }) => {
     await page.goto(path);
 
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
-      "content",
-      "noindex",
-    );
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     // Markers for German terms are rendered, never shown as text.
     await expect(page.locator("body")).not.toContainText("{de:");
@@ -39,34 +30,22 @@ for (const path of englishPages) {
   });
 }
 
-test("German care terms in English text are marked as German", async ({
-  page,
-}) => {
+test("German care terms in English text are marked as German", async ({ page }) => {
   await page.goto("/en/leistungen/grundpflege");
 
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Basic care (Grundpflege)",
-  );
-  await expect(
-    page.getByRole("heading", { level: 1 }).locator('span[lang="de"]'),
-  ).toHaveText("Grundpflege");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Basic care (Grundpflege)");
+  await expect(page.getByRole("heading", { level: 1 }).locator('span[lang="de"]')).toHaveText("Grundpflege");
 });
 
-test("legal pages, not yet translated, mark their German text", async ({
-  page,
-}) => {
+test("legal pages, not yet translated, mark their German text", async ({ page }) => {
   await page.goto("/en/impressum");
 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Impressum");
-  await expect(page.locator('main [lang="de"]').first()).toContainText(
-    "Impressum",
-  );
+  await expect(page.locator('main [lang="de"]').first()).toContainText("Impressum");
 });
 
 test.describe("Language switcher", () => {
-  test("switches to the same page in another language with the keyboard only", async ({
-    page,
-  }) => {
+  test("switches to the same page in another language with the keyboard only", async ({ page }) => {
     await page.goto("/leistungen/grundpflege");
     const summary = page.locator("summary:visible");
     // The visible text is part of the name: "DE" on phones, the globe only from 360 to 383 px
@@ -75,17 +54,12 @@ test.describe("Language switcher", () => {
     const showsCode = width < 640 && (width < 360 || width >= 384);
     await expect(summary).toHaveAccessibleName(showsCode ? "Sprache: DE" : "Sprache: Deutsch");
 
-    await tabTo(page, () =>
-      summary.evaluate((element) => element === document.activeElement),
-    );
+    await tabTo(page, () => summary.evaluate((element) => element === document.activeElement));
     await page.keyboard.press("Enter");
     const english = page.getByRole("link", { name: "English" });
     await expect(english).toBeVisible();
     await expect(english).toHaveAttribute("hreflang", "en");
-    await expect(page.getByRole("link", { name: "Deutsch" })).toHaveAttribute(
-      "aria-current",
-      "true",
-    );
+    await expect(page.getByRole("link", { name: "Deutsch" })).toHaveAttribute("aria-current", "true");
 
     await page.keyboard.press("Escape");
     await expect(english).toBeHidden();
@@ -99,15 +73,11 @@ test.describe("Language switcher", () => {
 
     await expect(page).toHaveURL(/\/en\/leistungen\/grundpflege$/);
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      "Basic care (Grundpflege)",
-    );
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Basic care (Grundpflege)");
     await expect(page.getByRole("link", { name: "English" })).toBeHidden();
   });
 
-  test("closes when clicking elsewhere and has no axe violations when open", async ({
-    page,
-  }) => {
+  test("closes when clicking elsewhere and has no axe violations when open", async ({ page }) => {
     await page.goto("/");
     const summary = page.locator("summary:visible");
 
@@ -135,5 +105,88 @@ test.describe("Language switcher", () => {
     await expect(page).toHaveURL(/\/en\/kontakt\/?$/);
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await context.close();
+  });
+});
+
+test.describe("Language hint for an English browser", () => {
+  test.use({ locale: "en-GB" });
+
+  test("offers the English page without redirecting, and closes by keyboard", async ({ page }, testInfo) => {
+    await page.goto("/leistungen");
+    await expect(page).toHaveURL(/\/leistungen$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "de");
+
+    const hint = page.getByRole("complementary", { name: "Language" });
+    await expect(hint).toBeVisible();
+    await expect(hint).toHaveAttribute("lang", "en");
+    await expect(hint.getByRole("link", { name: "Switch to English" })).toHaveAttribute("href", "/en/leistungen");
+    await expectNoAxeViolations(page);
+    await expectNoHorizontalScroll(page);
+    if (testInfo.project.name === "desktop") {
+      await page.setViewportSize({ width: 640, height: 400 });
+      await expectNoHorizontalScroll(page);
+    }
+
+    // Right after the skip link in the keyboard order
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Tab");
+    await expect(hint.getByRole("link", { name: "Switch to English" })).toBeFocused();
+    await page.keyboard.press("Tab");
+    const close = hint.getByRole("button", { name: "Close this note" });
+    await expect(close).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(hint).toBeHidden();
+    await expect(page.locator(":focus")).toBeVisible();
+
+    // Stays closed while moving around the site, stores nothing
+    await page.getByRole("contentinfo").getByRole("link", { name: "Kontakt" }).click();
+    await expect(page).toHaveURL(/\/kontakt$/);
+    await expect(page.getByRole("complementary", { name: "Language" })).toBeHidden();
+    expect(await page.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie])).toEqual([
+      0,
+      0,
+      "",
+    ]);
+  });
+
+  test("leads to the same page in English", async ({ page }) => {
+    await page.goto("/karriere");
+    await page.getByRole("link", { name: "Switch to English" }).click();
+
+    await expect(page).toHaveURL(/\/en\/karriere$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.getByRole("complementary", { name: "Language" })).toBeHidden();
+  });
+
+  test("is not part of the prerendered page", async ({ request }) => {
+    const html = await (await request.get("/leistungen")).text();
+    expect(html).not.toContain("Switch to English");
+  });
+});
+
+test.describe("Language hint for a German browser", () => {
+  test.use({ locale: "de-DE" });
+
+  test("does not appear on German pages", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.getByRole("complementary", { name: "Sprache" })).toHaveCount(0);
+  });
+
+  test("points English pages to German", async ({ page }) => {
+    await page.goto("/en/kontakt");
+    const hint = page.getByRole("complementary", { name: "Sprache" });
+    await expect(hint).toHaveAttribute("lang", "de");
+    await expect(hint.getByRole("link", { name: "Zur deutschen Fassung" })).toHaveAttribute("href", "/kontakt");
+  });
+});
+
+test.describe("Language hint for a browser language without pages", () => {
+  test.use({ locale: "fr-FR" });
+
+  test("does not appear", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.getByRole("complementary", { name: /Sprache|Language/ })).toHaveCount(0);
   });
 });

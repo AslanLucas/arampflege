@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
-import { localeInfo, localizePath, splitLocale } from "../../i18n/locales";
+import { localeInfo, switchLocale } from "../../i18n/locales";
 import { useDictionary, useLocaleData } from "../../i18n/useDictionary";
 import { CheckIcon, GlobeIcon } from "../Icon/icons";
 import styles from "./LanguageSwitcher.module.css";
@@ -66,8 +66,6 @@ export function LanguageSwitcher() {
     return null;
   }
 
-  const { path } = splitLocale(location.pathname);
-
   return (
     <details
       ref={details}
@@ -89,7 +87,7 @@ export function LanguageSwitcher() {
           return (
             <li key={target}>
               <Link
-                to={localizePath(path, target) + location.search}
+                to={switchLocale(location.pathname, target) + location.search}
                 className={styles.link}
                 lang={target}
                 hrefLang={target}
