@@ -218,11 +218,12 @@ test("the English contact form sends its language and shows server errors in Eng
   expect(body).toMatchObject({ language: "en" });
 });
 
-// Dutch, Turkish and Russian drafts (phase 5): a sample of every page type, including the forms.
+// Dutch, Turkish, Russian (phase 5) and Arabic (phase 6) drafts: a sample of every page type, including the forms.
 const draftLanguages = [
   { code: "nl", service: "Basiszorg (Grundpflege)" },
   { code: "tr", service: "Temel bakım (Grundpflege)" },
   { code: "ru", service: "Базовый уход (Grundpflege)" },
+  { code: "ar", service: "الرعاية الأساسية (Grundpflege)" },
 ];
 const samplePaths = ["/", "/leistungen/grundpflege", "/einsatzgebiet", "/karriere/pflegefachkraft", "/karriere/bewerben", "/kontakt"];
 
@@ -233,6 +234,7 @@ for (const { code, service } of draftLanguages) {
       await page.goto(url);
 
       await expect(page.locator("html")).toHaveAttribute("lang", code);
+      await expect(page.locator("html")).toHaveAttribute("dir", code === "ar" ? "rtl" : "ltr");
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
       await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
       await expect(page.locator("body")).not.toContainText("{de:");
@@ -305,4 +307,73 @@ test("Russian pages load the self-hosted Cyrillic font, German pages do not", as
     .getByRole("heading", { level: 1 })
     .evaluate((heading) => document.fonts.check(`700 32px "Plus Jakarta Sans"`, heading.textContent));
   expect(rendered).toBe(true);
+});
+
+test.describe("Arabic, right to left", () => {
+  test("mirrors the layout and the arrows, but keeps numbers and German terms left to right", async ({ page }) => {
+    await page.goto("/ar/leistungen/grundpflege");
+    const width = page.viewportSize()?.width ?? 0;
+
+    // The logo starts on the right.
+    const logo = await page.getByRole("banner").getByRole("link").first().boundingBox();
+    expect((logo?.x ?? 0) + (logo?.width ?? 0)).toBeGreaterThan(width / 2);
+
+    const arrow = page.locator("svg[data-directional]").first();
+    await expect(arrow).toHaveCSS("scale", "-1 1");
+
+    const term = page.getByRole("heading", { level: 1 }).locator('span[lang="de"]');
+    await expect(term).toHaveAttribute("dir", "ltr");
+
+    await page.goto("/ar/kontakt");
+    const postalLine = page.locator("address span[dir=ltr]").filter({ hasText: "48599" }).first();
+    await expect(postalLine).toHaveText("48599 Gronau (Westfalen)");
+    // The postcode is drawn left of the town name.
+    const box = await postalLine.boundingBox();
+    const postcode = await postalLine.evaluate((element) => {
+      const range = document.createRange();
+      const text = element.firstChild;
+      if (!text) return 0;
+      range.setStart(text, 0);
+      range.setEnd(text, 5);
+      return range.getBoundingClientRect().left;
+    });
+    expect(postcode).toBeLessThanOrEqual((box?.x ?? 0) + 1);
+  });
+
+  test("German pages stay left to right with unmirrored arrows", async ({ page }) => {
+    await page.goto("/leistungen/grundpflege");
+    await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
+    await expect(page.locator("svg[data-directional]").first()).toHaveCSS("scale", "none");
+  });
+
+  test("Arabic pages load the self-hosted Arabic font, German pages do not", async ({ page }) => {
+    const fontRequests: string[] = [];
+    page.on("request", (request) => {
+      if (request.resourceType() === "font") fontRequests.push(new URL(request.url()).pathname);
+    });
+
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+    expect(fontRequests.filter((path) => path.includes("arabic"))).toEqual([]);
+
+    await page.goto("/ar/");
+    await page.evaluate(() => document.fonts.ready);
+    expect(fontRequests).toContain("/fonts/noto-sans-arabic-400-normal.woff2");
+    expect(fontRequests.every((path) => path.startsWith("/fonts/"))).toBe(true);
+  });
+});
+
+test.describe("Language hint for an Arabic browser", () => {
+  test.use({ locale: "ar-SY" });
+
+  test("offers the Arabic page, right to left", async ({ page }) => {
+    await page.goto("/kontakt");
+    const hint = page.getByRole("complementary", { name: "اللغة" });
+
+    await expect(hint).toHaveAttribute("lang", "ar");
+    await expect(hint).toHaveAttribute("dir", "rtl");
+    await expectNoAxeViolations(page);
+    await hint.getByRole("link", { name: "الانتقال إلى النسخة العربية" }).click();
+    await expect(page).toHaveURL(/\/ar\/kontakt\/?$/);
+  });
 });
