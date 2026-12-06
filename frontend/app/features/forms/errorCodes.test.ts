@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { de } from "../../i18n/de";
 import { en } from "../../i18n/en";
 import { nl } from "../../i18n/nl";
+import { tr } from "../../i18n/tr";
 
 // The API sends error codes (backend FormErrors.cs); every language needs a text for each code
 // a form can receive. "languageInvalid" only answers tampered requests and gets the general message.
@@ -52,6 +53,7 @@ describe("error codes from the API", () => {
     ["de", de],
     ["en", en],
     ["nl", nl],
+    ["tr", tr],
   ])("have a text in every form of the %s dictionary", (_, dictionary) => {
     const contact: Record<string, string> = dictionary.forms.contact.messages;
     const application: Record<string, string> = dictionary.forms.application.messages;

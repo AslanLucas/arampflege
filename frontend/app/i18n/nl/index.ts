@@ -24,7 +24,7 @@ export const nl = {
     errorTitle: "Fout",
     notFoundHeading: "Deze pagina bestaat niet.",
     errorHeading: "De pagina kon niet worden geladen.",
-    help: "{home} or {call}.",
+    help: "{home} of {call}.",
     home: "Naar de startpagina",
   },
   meta: {
