@@ -1,13 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { de } from "./de";
 import { en } from "./en";
+import { nl } from "./nl";
 import type { Dictionary } from "./dictionary";
 import { plain } from "./terms";
 
 // Every translation must keep what the code relies on: the same list lengths, the same slugs,
 // links and icons, and the same placeholders. The type checks the keys; this checks the values.
 
-const translations: Record<string, Dictionary> = { en };
+const translations: Record<string, Dictionary> = { en, nl };
 
 /** Values that are identifiers, not text: they must be the same in every language. */
 const identityKeys = new Set(["to", "icon", "slug", "src"]);

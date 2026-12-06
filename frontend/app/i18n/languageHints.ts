@@ -27,4 +27,22 @@ export const languageHints: Partial<Record<Locale, LanguageHint>> = {
     link: "Switch to English",
     close: "Close this note",
   },
+  nl: {
+    label: "Taal",
+    text: "Deze pagina is ook beschikbaar in het Nederlands.",
+    link: "Naar de Nederlandse versie",
+    close: "Melding sluiten",
+  },
+  tr: {
+    label: "Dil",
+    text: "Bu sayfa Türkçe olarak da mevcut.",
+    link: "Türkçe sürüme geç",
+    close: "Bildirimi kapat",
+  },
+  ru: {
+    label: "Язык",
+    text: "Эта страница есть также на русском языке.",
+    link: "Перейти к русской версии",
+    close: "Закрыть уведомление",
+  },
 };
