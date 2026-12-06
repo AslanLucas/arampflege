@@ -45,4 +45,10 @@ export const languageHints: Partial<Record<Locale, LanguageHint>> = {
     link: "Перейти к русской версии",
     close: "Закрыть уведомление",
   },
+  ar: {
+    label: "اللغة",
+    text: "هذه الصفحة متوفرة أيضًا باللغة العربية.",
+    link: "الانتقال إلى النسخة العربية",
+    close: "إغلاق التنبيه",
+  },
 };

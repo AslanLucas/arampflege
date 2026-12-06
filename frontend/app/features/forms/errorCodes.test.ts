@@ -2,6 +2,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { ar } from "../../i18n/ar";
 import { de } from "../../i18n/de";
 import { en } from "../../i18n/en";
 import { nl } from "../../i18n/nl";
@@ -56,6 +57,7 @@ describe("error codes from the API", () => {
     ["nl", nl],
     ["tr", tr],
     ["ru", ru],
+    ["ar", ar],
   ])("have a text in every form of the %s dictionary", (_, dictionary) => {
     const contact: Record<string, string> = dictionary.forms.contact.messages;
     const application: Record<string, string> = dictionary.forms.application.messages;
