@@ -9,7 +9,7 @@ export const services: Service[] = [
     slug: "grundpflege",
     name: "Basiszorg ({de:Grundpflege})",
     summary: "Hulp bij de dagelijkse persoonlijke verzorging, bij eten en bij bewegen, rustig en in uw eigen tempo.",
-    photoAlt: "Opgevouwen witte handdoeken, net klaargelegd",
+    photoAlt: "Een verzorgster en een verzorger helpen een oudere man op te staan van het bed",
     facts: [
       { label: "Wie betaalt", value: "Verzekering voor langdurige zorg ({de:Pflegekasse})" },
       { label: "Voorwaarde", value: "Zorggraad ({de:Pflegegrad})" },
@@ -47,7 +47,7 @@ export const services: Service[] = [
     slug: "behandlungspflege",
     name: "Medische zorg ({de:Behandlungspflege})",
     summary: "Zorg die uw arts voorschrijft, bijvoorbeeld verband verwisselen, injecties of medicijnen.",
-    photoAlt: "Stethoscoop en bloeddrukmeter op een bed",
+    photoAlt: "Een verzorger meet de bloeddruk van een oudere vrouw op de bank in de woonkamer",
     facts: [
       { label: "Wie betaalt", value: "Ziektekostenverzekering ({de:Krankenkasse})" },
       { label: "Voorwaarde", value: "Voorschrift van de arts" },
@@ -84,7 +84,7 @@ export const services: Service[] = [
     slug: "hauswirtschaft",
     name: "Huishoudelijke hulp ({de:Hauswirtschaftliche Versorgung})",
     summary: "Hulp in het huishouden als boodschappen, schoonmaken of de was te veel zijn geworden.",
-    photoAlt: "Twee boodschappentassen met appels, bananen, brood en kool",
+    photoAlt: "Een oudere en een jongere vrouw met schorten maken samen een pompoen klaar in de keuken",
     facts: [
       { label: "Wie betaalt", value: "Verzekering voor langdurige zorg ({de:Pflegekasse})" },
       { label: "Voorwaarde", value: "Zorggraad ({de:Pflegegrad})" },
@@ -120,7 +120,7 @@ export const services: Service[] = [
     slug: "betreuung-und-entlastung",
     name: "Begeleiding en ontlasting ({de:Betreuung und Entlastung})",
     summary: "Tijd voor gesprekken, wandelingen en gezelschap, zodat de dag structuur heeft en familieleden even op adem kunnen komen.",
-    photoAlt: "Theepot en twee kopjes op een tafel",
+    photoAlt: "Een oudere man en een jonge vrouw spelen kaart op de bank",
     facts: [
       { label: "Wie betaalt", value: "Verzekering voor langdurige zorg ({de:Pflegekasse})" },
       { label: "Voorwaarde", value: "Zorggraad ({de:Pflegegrad})" },
@@ -156,7 +156,7 @@ export const services: Service[] = [
     slug: "verhinderungspflege",
     name: "Vervangende zorg ({de:Verhinderungspflege})",
     summary: "Wij nemen de zorg over als familieleden op vakantie zijn, ziek zijn of even rust nodig hebben.",
-    photoAlt: "Leunstoel bij een licht raam",
+    photoAlt: "Een oudere man zwaait; achter hem staat een verzorgster met een hand op zijn schouder",
     facts: [
       { label: "Wie betaalt", value: "Verzekering voor langdurige zorg ({de:Pflegekasse})" },
       { label: "Voorwaarde", value: "Zorggraad 2 tot 5 ({de:Pflegegrad})" },
@@ -189,7 +189,7 @@ export const services: Service[] = [
     slug: "pflegeberatung",
     name: "Zorgadvies ({de:Pflegeberatung})",
     summary: "We adviseren zorgvragers en hun familie thuis, helpen bij de zorggraad en aanvragen en doen het verplichte adviesbezoek bij het zorggeld.",
-    photoAlt: "Open notitieboek met potlood, naast een bril en koffie",
+    photoAlt: "Een adviseur bespreekt papieren met een ouder echtpaar aan de eettafel",
     heroAnimation: { src: "/animations/beratung.json", width: 500, height: 500 },
     facts: [
       { label: "Wie betaalt", value: "Verzekering voor langdurige zorg ({de:Pflegekasse}), voor het adviesbezoek" },

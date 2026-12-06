@@ -10,7 +10,7 @@ export const services: Service[] = [
     slug: "grundpflege",
     name: "الرعاية الأساسية ({de:Grundpflege})",
     summary: "مساعدة في النظافة الشخصية اليومية وفي الأكل والحركة، بهدوء وبالوتيرة التي تناسبكم.",
-    photoAlt: "مناشف بيضاء مطوية ومجهزة للتو",
+    photoAlt: "ممرضة وممرض يساعدان رجلاً مسناً على النهوض من السرير",
     facts: [
       { label: "من يدفع", value: "صندوق تأمين الرعاية ({de:Pflegekasse})" },
       { label: "الشرط", value: "درجة رعاية ({de:Pflegegrad})" },
@@ -48,7 +48,7 @@ export const services: Service[] = [
     slug: "behandlungspflege",
     name: "الرعاية الطبية ({de:Behandlungspflege})",
     summary: "رعاية يصفها طبيبكم، مثل تغيير الضمادات أو الحقن أو الأدوية.",
-    photoAlt: "سماعة طبية وجهاز لقياس ضغط الدم على سرير",
+    photoAlt: "ممرض يقيس ضغط الدم لامرأة مسنة على الأريكة في غرفة المعيشة",
     facts: [
       { label: "من يدفع", value: "صندوق التأمين الصحي ({de:Krankenkasse})" },
       { label: "الشرط", value: "وصفة من الطبيب" },
@@ -85,7 +85,7 @@ export const services: Service[] = [
     slug: "hauswirtschaft",
     name: "المساعدة المنزلية ({de:Hauswirtschaftliche Versorgung})",
     summary: "مساعدة في شؤون البيت عندما يصبح التسوق أو التنظيف أو الغسيل أكثر من اللازم.",
-    photoAlt: "كيسا تسوق فيهما تفاح وموز وخبز وملفوف",
+    photoAlt: "امرأة مسنة وامرأة شابة بمريلتين تحضّران قرعة معاً في المطبخ",
     facts: [
       { label: "من يدفع", value: "صندوق تأمين الرعاية ({de:Pflegekasse})" },
       { label: "الشرط", value: "درجة رعاية ({de:Pflegegrad})" },
@@ -121,7 +121,7 @@ export const services: Service[] = [
     slug: "betreuung-und-entlastung",
     name: "المرافقة وتخفيف العبء ({de:Betreuung und Entlastung})",
     summary: "وقت للحديث والنزهات والصحبة، ليكون لليوم نظام ويتمكن الأقارب من التقاط أنفاسهم.",
-    photoAlt: "إبريق شاي وفنجانان على طاولة",
+    photoAlt: "رجل مسن وامرأة شابة يلعبان الورق على الأريكة",
     facts: [
       { label: "من يدفع", value: "صندوق تأمين الرعاية ({de:Pflegekasse})" },
       { label: "الشرط", value: "درجة رعاية ({de:Pflegegrad})" },
@@ -157,7 +157,7 @@ export const services: Service[] = [
     slug: "verhinderungspflege",
     name: "الرعاية البديلة ({de:Verhinderungspflege})",
     summary: "نتولى الرعاية عندما يكون الأقارب في إجازة أو مرضى أو بحاجة إلى الراحة.",
-    photoAlt: "كرسي بذراعين بجانب نافذة مضيئة",
+    photoAlt: "رجل مسن يلوّح بيده، وخلفه ممرضة تضع يدها على كتفه",
     facts: [
       { label: "من يدفع", value: "صندوق تأمين الرعاية ({de:Pflegekasse})" },
       { label: "الشرط", value: "درجة رعاية من 2 إلى 5 ({de:Pflegegrad})" },
@@ -190,7 +190,7 @@ export const services: Service[] = [
     slug: "pflegeberatung",
     name: "استشارات الرعاية ({de:Pflegeberatung})",
     summary: "نقدم المشورة لمن يحتاجون إلى الرعاية ولأقاربهم في البيت، ونساعد في درجة الرعاية والطلبات، ونجري الزيارة الاستشارية الإلزامية لمن يتلقون إعانة الرعاية.",
-    photoAlt: "دفتر مفتوح وقلم رصاص بجانب نظارة وقهوة",
+    photoAlt: "مستشار يراجع أوراقاً مع زوجين مسنين على طاولة الطعام",
     heroAnimation: { src: "/animations/beratung.json", width: 500, height: 500 },
     facts: [
       { label: "من يدفع", value: "صندوق تأمين الرعاية ({de:Pflegekasse})، للزيارة الاستشارية" },

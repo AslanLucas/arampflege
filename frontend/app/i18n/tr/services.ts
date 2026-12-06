@@ -9,7 +9,7 @@ export const services: Service[] = [
     slug: "grundpflege",
     name: "Temel bakım ({de:Grundpflege})",
     summary: "Günlük kişisel bakımda, yemekte ve hareket etmede yardım; sakin ve sizin temponuzda.",
-    photoAlt: "Katlanmış, yeni hazırlanmış beyaz havlular",
+    photoAlt: "Bir kadın ve bir erkek bakım personeli, yaşlı bir adamın yataktan kalkmasına yardım ediyor",
     facts: [
       { label: "Kim öder", value: "Bakım sigortası ({de:Pflegekasse})" },
       { label: "Şart", value: "Bakım derecesi ({de:Pflegegrad})" },
@@ -47,7 +47,7 @@ export const services: Service[] = [
     slug: "behandlungspflege",
     name: "Tıbbi bakım ({de:Behandlungspflege})",
     summary: "Doktorunuzun yazdığı bakım, örneğin pansuman değiştirme, enjeksiyon veya ilaçlar.",
-    photoAlt: "Yatak üzerinde stetoskop ve tansiyon aleti",
+    photoAlt: "Bir bakım personeli, oturma odasındaki kanepede yaşlı bir kadının tansiyonunu ölçüyor",
     facts: [
       { label: "Kim öder", value: "Sağlık sigortası ({de:Krankenkasse})" },
       { label: "Şart", value: "Doktor reçetesi" },
@@ -84,7 +84,7 @@ export const services: Service[] = [
     slug: "hauswirtschaft",
     name: "Ev işlerinde yardım ({de:Hauswirtschaftliche Versorgung})",
     summary: "Alışveriş, temizlik veya çamaşır fazla geldiğinde ev işlerinde destek.",
-    photoAlt: "Elma, muz, ekmek ve lahana dolu iki alışveriş çantası",
+    photoAlt: "Önlüklü yaşlı ve genç bir kadın mutfakta birlikte balkabağı hazırlıyor",
     facts: [
       { label: "Kim öder", value: "Bakım sigortası ({de:Pflegekasse})" },
       { label: "Şart", value: "Bakım derecesi ({de:Pflegegrad})" },
@@ -120,7 +120,7 @@ export const services: Service[] = [
     slug: "betreuung-und-entlastung",
     name: "Refakat ve destek ({de:Betreuung und Entlastung})",
     summary: "Sohbet, yürüyüş ve arkadaşlık için zaman; böylece günün bir düzeni olur ve yakınlar biraz nefes alır.",
-    photoAlt: "Masada bir çaydanlık ve iki fincan",
+    photoAlt: "Yaşlı bir adam ve genç bir kadın kanepede kâğıt oynuyor",
     facts: [
       { label: "Kim öder", value: "Bakım sigortası ({de:Pflegekasse})" },
       { label: "Şart", value: "Bakım derecesi ({de:Pflegegrad})" },
@@ -156,7 +156,7 @@ export const services: Service[] = [
     slug: "verhinderungspflege",
     name: "Vekâleten bakım ({de:Verhinderungspflege})",
     summary: "Yakınlar tatildeyken, hastayken veya dinlenmeye ihtiyaç duyduğunda bakımı biz üstleniriz.",
-    photoAlt: "Aydınlık bir pencerenin yanında koltuk",
+    photoAlt: "Yaşlı bir adam el sallıyor; arkasında duran bakım personeli elini omzuna koymuş",
     facts: [
       { label: "Kim öder", value: "Bakım sigortası ({de:Pflegekasse})" },
       { label: "Şart", value: "Bakım derecesi 2 ile 5 arası ({de:Pflegegrad})" },
@@ -189,7 +189,7 @@ export const services: Service[] = [
     slug: "pflegeberatung",
     name: "Bakım danışmanlığı ({de:Pflegeberatung})",
     summary: "Bakıma ihtiyacı olan kişilere ve yakınlarına evde danışmanlık veririz, bakım derecesi ve başvurularda yardım ederiz ve bakım parası için zorunlu danışmanlık ziyaretini yaparız.",
-    photoAlt: "Kalem, gözlük ve kahvenin yanında açık bir defter",
+    photoAlt: "Bir danışman, yemek masasında yaşlı bir çiftle belgeleri gözden geçiriyor",
     heroAnimation: { src: "/animations/beratung.json", width: 500, height: 500 },
     facts: [
       { label: "Kim öder", value: "Bakım sigortası ({de:Pflegekasse}), danışmanlık ziyareti için" },

@@ -7,7 +7,7 @@ export const services: Service[] = [
     slug: "grundpflege",
     name: "Grundpflege",
     summary: "Hilfe bei der täglichen Körperpflege, beim Essen und beim Bewegen, in Ruhe und in Ihrem Tempo.",
-    photoAlt: "Gefaltete weiße Handtücher, frisch bereitgelegt",
+    photoAlt: "Eine Pflegerin und ein Pfleger helfen einem älteren Mann, vom Bett aufzustehen",
     facts: [
       { label: "Wer zahlt", value: "Pflegekasse" },
       { label: "Voraussetzung", value: "Pflegegrad" },
@@ -46,7 +46,7 @@ export const services: Service[] = [
     name: "Behandlungspflege",
     summary:
       "Pflege, die Ihre Ärztin oder Ihr Arzt verordnet, zum Beispiel Verbandwechsel, Injektionen oder Medikamente.",
-    photoAlt: "Stethoskop und Blutdruckmessgerät auf einem Bett",
+    photoAlt: "Ein Pfleger misst einer älteren Frau auf dem Sofa im Wohnzimmer den Blutdruck",
     facts: [
       { label: "Wer zahlt", value: "Krankenkasse" },
       { label: "Voraussetzung", value: "Ärztliche Verordnung" },
@@ -83,7 +83,7 @@ export const services: Service[] = [
     slug: "hauswirtschaft",
     name: "Hauswirtschaftliche Versorgung",
     summary: "Hilfe im Haushalt, wenn Einkaufen, Putzen oder Wäsche zu viel geworden sind.",
-    photoAlt: "Zwei Einkaufstüten mit Äpfeln, Bananen, Brot und Kohl",
+    photoAlt: "Eine ältere und eine jüngere Frau in Schürzen bereiten in der Küche zusammen einen Kürbis zu",
     facts: [
       { label: "Wer zahlt", value: "Pflegekasse" },
       { label: "Voraussetzung", value: "Pflegegrad" },
@@ -119,7 +119,7 @@ export const services: Service[] = [
     slug: "betreuung-und-entlastung",
     name: "Betreuung und Entlastung",
     summary: "Zeit für Gespräche, Spaziergänge und Begleitung, damit der Alltag Struktur hat und Angehörige durchatmen können.",
-    photoAlt: "Teekanne und zwei Tassen auf einem Tisch",
+    photoAlt: "Ein älterer Mann und eine junge Frau spielen auf dem Sofa Karten",
     facts: [
       { label: "Wer zahlt", value: "Pflegekasse" },
       { label: "Voraussetzung", value: "Pflegegrad" },
@@ -155,7 +155,7 @@ export const services: Service[] = [
     slug: "verhinderungspflege",
     name: "Verhinderungspflege",
     summary: "Wir pflegen, wenn Angehörige Urlaub machen, krank sind oder eine Pause brauchen.",
-    photoAlt: "Sessel an einem hellen Fenster",
+    photoAlt: "Ein älterer Mann winkt, hinter ihm steht eine Pflegerin und legt ihm die Hand auf die Schulter",
     facts: [
       { label: "Wer zahlt", value: "Pflegekasse" },
       { label: "Voraussetzung", value: "Pflegegrad 2 bis 5" },
@@ -188,7 +188,7 @@ export const services: Service[] = [
     slug: "pflegeberatung",
     name: "Pflegeberatung",
     summary: "Wir beraten Pflegebedürftige und Angehörige zu Hause, helfen rund um Pflegegrad und Anträge und übernehmen die Pflichtberatung für Pflegegeld.",
-    photoAlt: "Aufgeschlagenes Notizbuch mit Bleistift, daneben Brille und Kaffee",
+    photoAlt: "Ein Berater bespricht mit einem älteren Ehepaar am Esstisch Unterlagen",
     heroAnimation: { src: "/animations/beratung.json", width: 500, height: 500 },
     facts: [
       { label: "Wer zahlt", value: "Pflegekasse (Beratungsbesuch)" },

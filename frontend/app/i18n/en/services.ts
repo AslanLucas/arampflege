@@ -8,7 +8,7 @@ export const services: Service[] = [
     slug: "grundpflege",
     name: "Basic care ({de:Grundpflege})",
     summary: "Help with daily personal hygiene, eating and moving, calmly and at your own pace.",
-    photoAlt: "Folded white towels, freshly laid out",
+    photoAlt: "A female and a male carer help an older man get up from the bed",
     facts: [
       { label: "Who pays", value: "Long-term care insurance ({de:Pflegekasse})" },
       { label: "Requirement", value: "Care level ({de:Pflegegrad})" },
@@ -46,7 +46,7 @@ export const services: Service[] = [
     slug: "behandlungspflege",
     name: "Medical care ({de:Behandlungspflege})",
     summary: "Care prescribed by your doctor, for example changing dressings, injections or medication.",
-    photoAlt: "Stethoscope and blood pressure monitor on a bed",
+    photoAlt: "A carer takes an older woman's blood pressure on the living room sofa",
     facts: [
       { label: "Who pays", value: "Health insurance ({de:Krankenkasse})" },
       { label: "Requirement", value: "Doctor’s prescription" },
@@ -83,7 +83,7 @@ export const services: Service[] = [
     slug: "hauswirtschaft",
     name: "Household help ({de:Hauswirtschaftliche Versorgung})",
     summary: "Help in the household when shopping, cleaning or laundry have become too much.",
-    photoAlt: "Two shopping bags with apples, bananas, bread and cabbage",
+    photoAlt: "An older and a younger woman in aprons prepare a pumpkin together in the kitchen",
     facts: [
       { label: "Who pays", value: "Long-term care insurance ({de:Pflegekasse})" },
       { label: "Requirement", value: "Care level ({de:Pflegegrad})" },
@@ -119,7 +119,7 @@ export const services: Service[] = [
     slug: "betreuung-und-entlastung",
     name: "Companionship and relief ({de:Betreuung und Entlastung})",
     summary: "Time for conversations, walks and company, so that everyday life has structure and relatives can take a breath.",
-    photoAlt: "Teapot and two cups on a table",
+    photoAlt: "An older man and a young woman play cards on the sofa",
     facts: [
       { label: "Who pays", value: "Long-term care insurance ({de:Pflegekasse})" },
       { label: "Requirement", value: "Care level ({de:Pflegegrad})" },
@@ -155,7 +155,7 @@ export const services: Service[] = [
     slug: "verhinderungspflege",
     name: "Respite care ({de:Verhinderungspflege})",
     summary: "We provide care when relatives are on holiday, ill or need a break.",
-    photoAlt: "Armchair by a bright window",
+    photoAlt: "An older man waves; a carer stands behind him with a hand on his shoulder",
     facts: [
       { label: "Who pays", value: "Long-term care insurance ({de:Pflegekasse})" },
       { label: "Requirement", value: "Care level 2 to 5 ({de:Pflegegrad})" },
@@ -188,7 +188,7 @@ export const services: Service[] = [
     slug: "pflegeberatung",
     name: "Care advice ({de:Pflegeberatung})",
     summary: "We advise people in need of care and their relatives at home, help with the care level and applications, and carry out the mandatory advisory visit for the care allowance.",
-    photoAlt: "Open notebook with a pencil, next to glasses and coffee",
+    photoAlt: "An adviser goes through papers with an older couple at the dining table",
     heroAnimation: { src: "/animations/beratung.json", width: 500, height: 500 },
     facts: [
       { label: "Who pays", value: "Long-term care insurance ({de:Pflegekasse}), for the advisory visit" },

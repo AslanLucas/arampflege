@@ -9,7 +9,7 @@ export const services: Service[] = [
     slug: "grundpflege",
     name: "Базовый уход ({de:Grundpflege})",
     summary: "Помощь в повседневной личной гигиене, при еде и при движении — спокойно и в Вашем темпе.",
-    photoAlt: "Сложенные белые полотенца, только что приготовленные",
+    photoAlt: "Женщина и мужчина из службы ухода помогают пожилому мужчине встать с кровати",
     facts: [
       { label: "Кто платит", value: "Касса по уходу ({de:Pflegekasse})" },
       { label: "Условие", value: "Степень ухода ({de:Pflegegrad})" },
@@ -47,7 +47,7 @@ export const services: Service[] = [
     slug: "behandlungspflege",
     name: "Медицинский уход ({de:Behandlungspflege})",
     summary: "Уход по назначению врача, например перевязки, уколы или лекарства.",
-    photoAlt: "Стетоскоп и тонометр на кровати",
+    photoAlt: "Специалист по уходу измеряет давление пожилой женщине на диване в гостиной",
     facts: [
       { label: "Кто платит", value: "Больничная касса ({de:Krankenkasse})" },
       { label: "Условие", value: "Назначение врача" },
@@ -84,7 +84,7 @@ export const services: Service[] = [
     slug: "hauswirtschaft",
     name: "Помощь по хозяйству ({de:Hauswirtschaftliche Versorgung})",
     summary: "Помощь по дому, когда покупки, уборка или стирка стали слишком тяжелы.",
-    photoAlt: "Две сумки с яблоками, бананами, хлебом и капустой",
+    photoAlt: "Пожилая и молодая женщины в фартуках вместе готовят тыкву на кухне",
     facts: [
       { label: "Кто платит", value: "Касса по уходу ({de:Pflegekasse})" },
       { label: "Условие", value: "Степень ухода ({de:Pflegegrad})" },
@@ -120,7 +120,7 @@ export const services: Service[] = [
     slug: "betreuung-und-entlastung",
     name: "Сопровождение и разгрузка близких ({de:Betreuung und Entlastung})",
     summary: "Время для бесед, прогулок и общения, чтобы у дня была структура, а родственники могли передохнуть.",
-    photoAlt: "Заварочный чайник и две чашки на столе",
+    photoAlt: "Пожилой мужчина и молодая женщина играют в карты на диване",
     facts: [
       { label: "Кто платит", value: "Касса по уходу ({de:Pflegekasse})" },
       { label: "Условие", value: "Степень ухода ({de:Pflegegrad})" },
@@ -156,7 +156,7 @@ export const services: Service[] = [
     slug: "verhinderungspflege",
     name: "Замещающий уход ({de:Verhinderungspflege})",
     summary: "Мы берём уход на себя, когда родственники в отпуске, болеют или им нужен отдых.",
-    photoAlt: "Кресло у светлого окна",
+    photoAlt: "Пожилой мужчина машет рукой, за ним стоит сотрудница службы ухода и держит руку у него на плече",
     facts: [
       { label: "Кто платит", value: "Касса по уходу ({de:Pflegekasse})" },
       { label: "Условие", value: "Степень ухода от 2 до 5 ({de:Pflegegrad})" },
@@ -189,7 +189,7 @@ export const services: Service[] = [
     slug: "pflegeberatung",
     name: "Консультации по уходу ({de:Pflegeberatung})",
     summary: "Мы консультируем людей, нуждающихся в уходе, и их родственников дома, помогаем со степенью ухода и заявлениями и проводим обязательный консультационный визит при пособии по уходу.",
-    photoAlt: "Открытый блокнот с карандашом рядом с очками и кофе",
+    photoAlt: "Консультант обсуждает документы с пожилой парой за обеденным столом",
     heroAnimation: { src: "/animations/beratung.json", width: 500, height: 500 },
     facts: [
       { label: "Кто платит", value: "Касса по уходу ({de:Pflegekasse}), за консультационный визит" },
