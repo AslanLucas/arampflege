@@ -84,11 +84,11 @@ Technisch existiert heute:
 
 Aufgaben:
 
-- [ ] Die Werte 90/180 als Standard in `backend/src/Pflege.Api/appsettings.json` eintragen und den Platzhalter-Kommentar entfernen. Das Frontend liest dieselben Werte aus `site.ts` Z. 54. Beide müssen übereinstimmen.
-- [ ] `frontend/app/routes/datenschutz.tsx` Z. 175 („in unserer Datenbank“) ergänzen:
+- [x] Die Werte 90/180 als Standard in `backend/src/Pflege.Api/appsettings.json` eintragen und den Platzhalter-Kommentar entfernen. Das Frontend liest dieselben Werte aus `site.ts` Z. 54. Beide müssen übereinstimmen.
+- [x] `frontend/app/routes/datenschutz.tsx` Z. 175 („in unserer Datenbank“) ergänzen:
   - Was technisch feststeht: verschlüsselte Übertragung, verschlüsselte Ablage der Lebensläufe, automatische Löschung, Prüfintervall.
   - Was fehlt, als `[[INHALT FEHLT: Hoster und Serverstandort der Datenbank]]`, `[[INHALT FEHLT: Wer hat Zugriff auf Anfragen und Bewerbungen?]]` und `[[INHALT FEHLT: Auftragsverarbeiter (Eulah IT, Hoster) mit AVV]]`.
-- [ ] In `docs/OFFENE-PUNKTE.md` unter „Rechtliches“ eintragen: AVV Eulah IT, Hoster und Speicherort der Datenbank, Zugriffsberechtigte. Formulierungen rechtlich prüfen lassen.
+- [x] In `docs/OFFENE-PUNKTE.md` unter „Rechtliches“ eintragen: AVV Eulah IT, Hoster und Speicherort der Datenbank, Zugriffsberechtigte. Formulierungen rechtlich prüfen lassen.
 
 #### A3. Favicon: das Aram-Herz statt orangefarbenem Pfeil
 

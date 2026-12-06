@@ -177,9 +177,14 @@ export default function Datenschutz() {
             <a href={site.email.href}>{site.email.display}</a>. Die bis dahin erfolgte Verarbeitung bleibt rechtmäßig.
           </p>
           <p>
-            Die Angaben werden in unserer Datenbank gespeichert und nach {requestDays} Tagen automatisch gelöscht. Kommt
-            ein Pflegevertrag zustande, übernehmen wir die nötigen Angaben in Ihre Kundenakte; dafür gelten die
-            gesetzlichen Aufbewahrungsfristen.
+            Ihr Browser überträgt die Angaben verschlüsselt (HTTPS) an unseren Server. Dort werden sie in einer
+            Datenbank gespeichert: [[INHALT FEHLT: Hoster und Serverstandort der Datenbank]]. Zugriff auf die Anfragen
+            haben [[INHALT FEHLT: Wer hat Zugriff auf Anfragen und Bewerbungen?]].
+          </p>
+          <p>
+            Die Angaben werden nach {requestDays} Tagen automatisch gelöscht. Der Server prüft dafür alle sechs Stunden,
+            welche Anfragen älter sind, und löscht sie. Kommt ein Pflegevertrag zustande, übernehmen wir die nötigen
+            Angaben in Ihre Kundenakte; dafür gelten die gesetzlichen Aufbewahrungsfristen.
           </p>
           <p>
             Über eine neue Anfrage informiert uns eine E-Mail. Sie enthält nur eine Vorgangsnummer und keine Angaben aus
@@ -219,12 +224,13 @@ export default function Datenschutz() {
             sie auf Grundlage Ihrer Einwilligung nach Art. 9 Abs. 2 lit. a DSGVO.
           </p>
           <p>
-            Ihren Lebenslauf speichern wir verschlüsselt. Einsehen können ihn nur die Personen, die über Ihre Bewerbung
-            entscheiden.
+            Ihr Browser überträgt die Angaben verschlüsselt (HTTPS). Wir speichern sie in derselben Datenbank wie die
+            Anfragen aus dem Kontaktformular, den Lebenslauf zusätzlich als verschlüsselte Datei. Einsehen können ihn nur
+            die Personen, die über Ihre Bewerbung entscheiden.
           </p>
           <p>
             Kommt kein Arbeitsverhältnis zustande, löschen wir Ihre Bewerbung samt Lebenslauf automatisch nach{" "}
-            {applicationDays} Tagen. So können wir auf mögliche Ansprüche nach dem Allgemeinen Gleichbehandlungsgesetz
+            {applicationDays} Tagen; auch das prüft der Server alle sechs Stunden. So können wir auf mögliche Ansprüche nach dem Allgemeinen Gleichbehandlungsgesetz
             (AGG) reagieren. Stellen wir Sie ein, übernehmen wir die nötigen Angaben in Ihre Personalakte.
           </p>
           <p>
@@ -255,7 +261,8 @@ export default function Datenschutz() {
         <Section id="empfaenger">
           <p>
             Ihre Angaben sehen bei uns nur die Mitarbeitenden, die sie für die Bearbeitung brauchen. Unser Hosting-Anbieter
-            und unser E-Mail-Anbieter verarbeiten Daten als Auftragsverarbeiter nach unserer Weisung. Darüber hinaus geben
+            und unser E-Mail-Anbieter verarbeiten Daten als Auftragsverarbeiter nach unserer Weisung. Weitere
+            Auftragsverarbeiter: [[INHALT FEHLT: Auftragsverarbeiter (Eulah IT, Hoster) mit AVV]]. Darüber hinaus geben
             wir Ihre Daten nur weiter, wenn Sie eingewilligt haben oder wir gesetzlich dazu verpflichtet sind.
           </p>
           <p>Wir übermitteln keine Daten in Länder außerhalb der Europäischen Union oder des Europäischen Wirtschaftsraums.</p>
