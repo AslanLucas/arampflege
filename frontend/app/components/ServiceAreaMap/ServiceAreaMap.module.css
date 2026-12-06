@@ -153,7 +153,7 @@
 /* Office badge in the empty corner of the map; shows the route to the active place */
 .badge {
   position: absolute;
-  right: var(--space-4);
+  right: var(--space-4); /* physical: the map does not mirror, the badge sits in its empty corner */
   bottom: var(--space-4);
   display: grid;
   width: min(17rem, 45%);
@@ -256,7 +256,7 @@
   background-color: var(--color-surface);
   color: var(--color-text);
   font: inherit;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   transition:
     border-color var(--duration-feedback) ease-out,

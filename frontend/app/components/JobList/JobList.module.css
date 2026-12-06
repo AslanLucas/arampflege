@@ -20,13 +20,13 @@
 
 .link svg {
   display: inline-block;
-  margin-left: var(--space-2);
+  margin-inline-start: var(--space-2);
   vertical-align: -0.1em;
   transition: transform var(--duration-feedback) ease-out;
 }
 
 .link:hover svg {
-  transform: translateX(2px);
+  transform: translateX(calc(2px * var(--dir)));
 }
 
 .meta {

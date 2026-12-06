@@ -12,5 +12,5 @@
 }
 
 .link:hover svg {
-  transform: translateX(5px);
+  transform: translateX(calc(5px * var(--dir)));
 }

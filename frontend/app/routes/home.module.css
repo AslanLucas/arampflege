@@ -105,7 +105,7 @@
 }
 
 .consult:hover svg {
-  transform: translateX(4px);
+  transform: translateX(calc(4px * var(--dir)));
 }
 
 @keyframes consult-pulse {
@@ -142,8 +142,8 @@
 }
 
 .availabilityList > div {
-  padding-left: var(--space-4);
-  border-left: 2px solid var(--color-on-brand-muted);
+  padding-inline-start: var(--space-4);
+  border-inline-start: 2px solid var(--color-on-brand-muted);
 }
 
 .availabilityList dt {

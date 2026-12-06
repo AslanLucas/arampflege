@@ -20,11 +20,10 @@
   content: "";
   position: absolute;
   top: 0;
-  right: 0;
-  left: 0;
+  inset-inline: 0;
   height: 2px;
   background-color: var(--color-brand-deep);
-  transform-origin: left;
+  transform-origin: var(--inline-start);
   transition: transform 900ms var(--ease-out) calc(var(--reveal-delay, 0ms) + 150ms);
 }
 

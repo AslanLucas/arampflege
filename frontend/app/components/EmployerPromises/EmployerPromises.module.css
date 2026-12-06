@@ -93,7 +93,7 @@
 
 .list[data-reveal="hidden"] .item {
   opacity: 0;
-  transform: translateX(1rem);
+  transform: translateX(calc(1rem * var(--dir)));
 }
 
 .icon {

@@ -174,10 +174,11 @@
 .consultShine::before {
   content: "";
   position: absolute;
-  inset: -50% auto -50% -40%;
+  inset-block: -50%;
+  inset-inline: -40% auto;
   width: 35%;
   background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.45), transparent);
-  transform: translateX(-100%) skewX(-20deg);
+  transform: translateX(calc(-100% * var(--dir))) skewX(calc(-20deg * var(--dir)));
   animation: consult-shine 1.6s var(--ease-out) 1s 2;
 }
 
@@ -188,7 +189,7 @@
 }
 
 .consult:hover svg:last-child {
-  transform: translateX(4px);
+  transform: translateX(calc(4px * var(--dir)));
 }
 
 @keyframes consult-pulse {
@@ -203,7 +204,7 @@
 
 @keyframes consult-shine {
   to {
-    transform: translateX(520%) skewX(-20deg);
+    transform: translateX(calc(520% * var(--dir))) skewX(calc(-20deg * var(--dir)));
   }
 }
 

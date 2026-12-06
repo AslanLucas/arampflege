@@ -27,7 +27,7 @@
 
 .toggle {
   position: absolute;
-  right: var(--gutter);
+  inset-inline-end: var(--gutter);
   bottom: var(--space-5);
   z-index: 2;
   display: inline-flex;

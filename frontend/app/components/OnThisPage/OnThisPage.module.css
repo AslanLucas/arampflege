@@ -23,8 +23,8 @@
   display: flex;
   align-items: center;
   min-height: var(--tap-target-min);
-  padding-left: var(--space-4);
-  border-left: 3px solid var(--color-border);
+  padding-inline-start: var(--space-4);
+  border-inline-start: 3px solid var(--color-border);
   color: var(--color-text-muted);
   text-decoration: none;
   transition:
@@ -38,7 +38,7 @@
 }
 
 .list a[aria-current="location"] {
-  border-left-color: var(--color-primary);
+  border-inline-start-color: var(--color-primary);
   color: var(--color-text);
   font-weight: var(--font-weight-semibold);
 }

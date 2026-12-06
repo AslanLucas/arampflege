@@ -43,7 +43,7 @@
 .collageItem {
   position: absolute;
   top: calc(var(--i) * 2.5rem);
-  left: calc(var(--i) * 28%);
+  inset-inline-start: calc(var(--i) * 28%);
   width: 46%;
   overflow: hidden;
   border: 6px solid var(--color-surface);

@@ -33,11 +33,11 @@
 
 .item[data-reveal="hidden"] .media {
   opacity: 0;
-  transform: translateX(-2.5rem);
+  transform: translateX(calc(-2.5rem * var(--dir)));
 }
 
 .item:nth-child(even)[data-reveal="hidden"] .media {
-  transform: translateX(2.5rem);
+  transform: translateX(calc(2.5rem * var(--dir)));
 }
 
 .body {
@@ -152,7 +152,7 @@
 }
 
 .item:hover .more svg {
-  transform: translateX(5px);
+  transform: translateX(calc(5px * var(--dir)));
 }
 
 /* Photo and text side by side, alternating */

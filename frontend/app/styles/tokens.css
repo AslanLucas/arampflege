@@ -124,3 +124,22 @@
 [data-surface="brand"] {
   --color-focus: var(--color-focus-on-brand);
 }
+
+/*
+ * Writing direction (docs/PLAN-MEHRSPRACHIGKEIT.md, 2.5). Layout uses logical properties
+ * (margin-inline-start, inset-inline-end, text-align: start), which follow dir="rtl" by
+ * themselves. Where CSS has no logical form, these values do the mirroring:
+ * --dir multiplies horizontal movements, --inline-start/--inline-end name the physical side
+ * for transform-origin and background-position.
+ */
+:root {
+  --dir: 1;
+  --inline-start: left;
+  --inline-end: right;
+}
+
+[dir="rtl"] {
+  --dir: -1;
+  --inline-start: right;
+  --inline-end: left;
+}
