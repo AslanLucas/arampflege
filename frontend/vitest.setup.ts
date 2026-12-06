@@ -13,6 +13,7 @@ vi.mock("./app/i18n/useDictionary", async (importOriginal) => {
     useLocaleData: () => data,
     useDictionary: () => de,
     useLocale: () => "de",
+    useGermanOnlyLang: () => undefined,
   };
 });
 

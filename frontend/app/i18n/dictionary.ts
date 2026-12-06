@@ -1,4 +1,5 @@
 import { de } from "./de";
+import { en } from "./en";
 import { defaultLocale, localeInfo, locales, type Locale } from "./locales";
 
 export type Dictionary = typeof de;
@@ -14,7 +15,7 @@ export type LocaleData = {
 
 // Only the root loader and routes.ts import this module. Loaders do not reach the browser
 // bundle, so a page carries the texts of its own language only, inlined into its HTML.
-const dictionaries: Partial<Record<Locale, Dictionary>> = { de };
+const dictionaries: Partial<Record<Locale, Dictionary>> = { de, en };
 
 /**
  * Unreviewed translations ("drafts") get pages only when the build runs with I18N_DRAFTS=1:

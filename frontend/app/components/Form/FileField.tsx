@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { formatFileSize } from "../../utils/formatDate";
 import { FieldShell, type Requirement } from "./FieldShell";
+import { localeInfo } from "../../i18n/locales";
 import { useLocaleData } from "../../i18n/useDictionary";
 import { fillNodes } from "../../i18n/format";
 import styles from "./Form.module.css";
@@ -43,7 +44,7 @@ export function FileField({ id, name, label, requirement, accept, hint, file, on
                 <span>
                   {fillNodes(text.selectedFile, {
                     name: <strong>{file.name}</strong>,
-                    size: formatFileSize(file.size, locale),
+                    size: formatFileSize(file.size, localeInfo[locale].intl),
                   })}
                 </span>
                 <button

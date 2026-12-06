@@ -13,6 +13,7 @@ import { fill } from "../i18n/format";
 import { useDictionary } from "../i18n/useDictionary";
 import { metaDictionary, pageMeta } from "../meta";
 import type { Route } from "./+types/leistungen";
+import { rich } from "../i18n/terms";
 import styles from "./leistungen.module.css";
 
 const collageSlugs = ["grundpflege", "betreuung-und-entlastung", "hauswirtschaft"];
@@ -26,9 +27,9 @@ function PayerCard({ payer, index }: { payer: Payer; index: number }) {
   const ref = useReveal<HTMLLIElement>(index * 100);
   return (
     <li ref={ref} className={styles.payer}>
-      <h3 className={styles.payerName}>{payer.name}</h3>
+      <h3 className={styles.payerName}>{rich(payer.name)}</h3>
       <p className={styles.payerBasis}>{payer.basis}</p>
-      <p className={styles.payerText}>{payer.text}</p>
+      <p className={styles.payerText}>{rich(payer.text)}</p>
     </li>
   );
 }
@@ -48,7 +49,7 @@ export default function Leistungen() {
             <Breadcrumbs current={text.title} />
             <Eyebrow>{fill(text.eyebrow, { count: services.length })}</Eyebrow>
             <h1 className={styles.title}>{text.title}</h1>
-            <p className={styles.lead}>{text.lead}</p>
+            <p className={styles.lead}>{rich(text.lead)}</p>
             <p className={styles.heroLinks}>
               <ArrowLink to="#kostentraeger">{text.payersHeading}</ArrowLink>
               <ArrowLink to="#pflegegrad">{text.careGradeHeading}</ArrowLink>
@@ -71,7 +72,7 @@ export default function Leistungen() {
 
         <section id="kostentraeger" aria-labelledby="kostentraeger-titel" className={styles.block}>
           <h2 id="kostentraeger-titel">{text.payersHeading}</h2>
-          <p className={styles.intro}>{text.payersIntro}</p>
+          <p className={styles.intro}>{rich(text.payersIntro)}</p>
           <ul className={styles.payers}>
             {payers.map((payer, index) => (
               <PayerCard key={payer.name} payer={payer} index={index} />
@@ -81,7 +82,7 @@ export default function Leistungen() {
 
         <section id="pflegegrad" aria-labelledby="pflegegrad-titel" className={styles.block}>
           <h2 id="pflegegrad-titel">{text.careGradeHeading}</h2>
-          <p className={styles.intro}>{text.careGradeIntro}</p>
+          <p className={styles.intro}>{rich(text.careGradeIntro)}</p>
           <StepList steps={careGradeSteps} />
           <p className={styles.action}>
             <ArrowLink to={navigation.contactForm.to}>{navigation.contactForm.label}</ArrowLink>

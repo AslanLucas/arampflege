@@ -5,6 +5,7 @@ import { Eyebrow } from "../Eyebrow/Eyebrow";
 import { CarIcon, ClockIcon, EuroIcon, GraduationCapIcon, HeartIcon, UsersIcon } from "../Icon/icons";
 import { Reveal } from "../Reveal/Reveal";
 import { useDictionary } from "../../i18n/useDictionary";
+import { rich } from "../../i18n/terms";
 import styles from "./EmployerPromises.module.css";
 
 const icons: Record<EmployerPromise["icon"], ComponentType<{ size?: number }>> = {
@@ -31,7 +32,7 @@ export function EmployerPromises() {
       <div className={styles.header}>
         <Eyebrow>{employerPromises.eyebrow}</Eyebrow>
         <h2 id="was-dich-erwartet">{employerPromises.title}</h2>
-        <p className={styles.intro}>{employerPromises.intro}</p>
+        <p className={styles.intro}>{rich(employerPromises.intro)}</p>
       </div>
 
       <div className={styles.grid}>
@@ -41,7 +42,7 @@ export function EmployerPromises() {
               <FeaturedIcon size={32} />
             </span>
             <h3 className={styles.featuredTitle}>{featured.title}</h3>
-            <p className={styles.featuredText}>{featured.text}</p>
+            <p className={styles.featuredText}>{rich(featured.text)}</p>
           </div>
         </Reveal>
 
@@ -55,7 +56,7 @@ export function EmployerPromises() {
                 </span>
                 <div>
                   <h3 className={styles.title}>{item.title}</h3>
-                  <p className={styles.text}>{item.text}</p>
+                  <p className={styles.text}>{rich(item.text)}</p>
                 </div>
               </li>
             );

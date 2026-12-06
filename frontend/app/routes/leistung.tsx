@@ -19,6 +19,7 @@ import { fill } from "../i18n/format";
 import { useDictionary } from "../i18n/useDictionary";
 import { metaDictionary, pageMeta } from "../meta";
 import type { Route } from "./+types/leistung";
+import { rich } from "../i18n/terms";
 import styles from "./leistung.module.css";
 
 // routes.ts registers this module once per service, so every path has a matching service.
@@ -60,7 +61,7 @@ function ScopeList({ items }: { items: string[] }) {
           <span className={styles.check} aria-hidden="true">
             <CheckIcon size={16} />
           </span>
-          {item}
+          {rich(item)}
         </li>
       ))}
     </ul>
@@ -74,7 +75,7 @@ function Timeline({ steps }: { steps: string[] }) {
     <ol ref={ref} className={styles.timeline}>
       {steps.map((step, index) => (
         <li key={step} style={{ "--n": index } as CSSProperties}>
-          {step}
+          {rich(step)}
         </li>
       ))}
     </ol>
@@ -101,8 +102,8 @@ export default function Leistung() {
           <div className={styles.heroText}>
             <Breadcrumbs trail={[{ label: pages.services.title, to: "/leistungen" }]} current={service.name} />
             <Eyebrow>{fill(text.position, { position, count: services.length })}</Eyebrow>
-            <h1 className={styles.title}>{service.name}</h1>
-            <p className={styles.lead}>{service.summary}</p>
+            <h1 className={styles.title}>{rich(service.name)}</h1>
+            <p className={styles.lead}>{rich(service.summary)}</p>
             <div className={styles.actions}>
               <ButtonLink to={site.phone.href}>
                 <PhoneIcon />
@@ -126,7 +127,7 @@ export default function Leistung() {
           {service.facts.map((fact) => (
             <div key={fact.label}>
               <dt>{fact.label}</dt>
-              <dd>{fact.value}</dd>
+              <dd>{rich(fact.value)}</dd>
             </div>
           ))}
         </dl>
@@ -138,7 +139,7 @@ export default function Leistung() {
 
           <div className={styles.content}>
             <ContentSection section={sections.audience}>
-              <p className={styles.audience}>{service.audience}</p>
+              <p className={styles.audience}>{rich(service.audience)}</p>
             </ContentSection>
 
             <ContentSection section={sections.scope}>

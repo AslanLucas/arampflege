@@ -3,7 +3,7 @@ import { Breadcrumbs } from "../components/Breadcrumbs/Breadcrumbs";
 import { Container } from "../components/Container/Container";
 import { PostalAddress } from "../components/PostalAddress/PostalAddress";
 import { site } from "../content/site";
-import { useDictionary } from "../i18n/useDictionary";
+import { useDictionary, useGermanOnlyLang } from "../i18n/useDictionary";
 import { pageMeta } from "../meta";
 import type { Route } from "./+types/barrierefreiheit";
 import styles from "./legalPage.module.css";
@@ -46,10 +46,11 @@ function Section({ id, children }: { id: SectionId; children: ReactNode }) {
 }
 
 export default function Barrierefreiheit() {
+  const lang = useGermanOnlyLang();
   const { siteTexts } = useDictionary();
 
   return (
-    <Container className={styles.page}>
+    <Container className={styles.page} lang={lang}>
       <Breadcrumbs current="Erklärung zur Barrierefreiheit" />
       <h1>Erklärung zur Barrierefreiheit</h1>
       <p className={styles.lead}>

@@ -12,6 +12,8 @@ export type LocaleInfo = {
   dir: "ltr" | "rtl";
   /** Open Graph locale, e.g. "de_DE". */
   ogLocale: string;
+  /** Locale for Intl date and number formats. Arabic keeps Western digits, like phone numbers. */
+  intl: string;
   /**
    * Only published languages get routes, appear in the switcher, hreflang and the sitemap.
    * A language is published once a native speaker has reviewed it (docs/OFFENE-PUNKTE.md).
@@ -20,12 +22,12 @@ export type LocaleInfo = {
 };
 
 export const localeInfo: Record<Locale, LocaleInfo> = {
-  de: { name: "Deutsch", dir: "ltr", ogLocale: "de_DE", published: true },
-  en: { name: "English", dir: "ltr", ogLocale: "en_GB", published: false },
-  nl: { name: "Nederlands", dir: "ltr", ogLocale: "nl_NL", published: false },
-  tr: { name: "Türkçe", dir: "ltr", ogLocale: "tr_TR", published: false },
-  ru: { name: "Русский", dir: "ltr", ogLocale: "ru_RU", published: false },
-  ar: { name: "العربية", dir: "rtl", ogLocale: "ar_AR", published: false },
+  de: { name: "Deutsch", dir: "ltr", ogLocale: "de_DE", intl: "de-DE", published: true },
+  en: { name: "English", dir: "ltr", ogLocale: "en_GB", intl: "en-GB", published: false },
+  nl: { name: "Nederlands", dir: "ltr", ogLocale: "nl_NL", intl: "nl-NL", published: false },
+  tr: { name: "Türkçe", dir: "ltr", ogLocale: "tr_TR", intl: "tr-TR", published: false },
+  ru: { name: "Русский", dir: "ltr", ogLocale: "ru_RU", intl: "ru-RU", published: false },
+  ar: { name: "العربية", dir: "rtl", ogLocale: "ar_AR", intl: "ar-u-nu-latn", published: false },
 };
 
 export const publishedLocales: Locale[] = locales.filter((locale) => localeInfo[locale].published);

@@ -76,3 +76,8 @@ Format: `- [ ] Bereich – Beschreibung – Datei/Seite`
 - [ ] Betrieb – `vercel.json`: `backend/Dockerfile.vercel` ist leer, der Backend-Dienst kann so nicht gebaut werden; außerdem leitet `/(.*)` → `/index.html` unbekannte Adressen auf die Startseite statt auf die 404-Seite (`/__spa-fallback.html` wäre passender). Klären und testen – `vercel.json`
 - [ ] Betrieb – Die 404-Seite meldet im Browser einen Hydration-Fehler (React #418). Er bestand schon vor der Mehrsprachigkeit; die Seite wird trotzdem richtig angezeigt. Ursache suchen – `frontend/app/root.tsx`
 - [ ] Betrieb – Prüfung hochgeladener Dateien auf Schadsoftware (z. B. ClamAV) gewünscht? Derzeit werden nur Typ (Magic Bytes) und Größe geprüft – Backend
+
+## Mehrsprachigkeit
+- [ ] Englisch – Übersetzung muttersprachlich und pflegefachlich prüfen lassen, danach in `localeInfo` auf `published: true` setzen. Bis dahin nur mit `I18N_DRAFTS=1` gebaut und `noindex` – `frontend/app/i18n/en/`, Glossar `docs/glossar/en.md`
+- [ ] Alle Sprachen – Welche Sprachen spricht das Team am Telefon und beim Hausbesuch? (Plan Mehrsprachigkeit, Frage 7) – `ui.contactPanel.spokenLanguages` in jeder Übersetzung, derzeit `[[INHALT FEHLT: Sprachen, die das Team am Telefon spricht]]`
+- [ ] Betrieb – Soll die Vercel-Vorschau die Entwürfe zeigen? Dann dort die Umgebungsvariable `I18N_DRAFTS=1` setzen; für den Livegang nicht setzen – Vercel

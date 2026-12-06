@@ -17,6 +17,7 @@ import { useDictionary } from "../i18n/useDictionary";
 import { metaDictionary, pageMeta } from "../meta";
 import type { Route } from "./+types/home";
 import { LocaleLink } from "../components/LocaleLink/LocaleLink";
+import { rich } from "../i18n/terms";
 import styles from "./home.module.css";
 
 export const meta: Route.MetaFunction = (args) => {
@@ -41,7 +42,7 @@ export default function Home() {
           <div className={styles.heroText}>
             <Eyebrow>{hero.eyebrow}</Eyebrow>
             <h1 className={styles.heroTitle}>{hero.title}</h1>
-            <p className={styles.lead}>{hero.lead}</p>
+            <p className={styles.lead}>{rich(hero.lead)}</p>
             <div className={styles.actions}>
               <ButtonLink to={site.phone.href} variant="inverse" size="large">
                 <PhoneIcon />
@@ -66,7 +67,7 @@ export default function Home() {
         </Container>
       </div>
 
-      <Section id="leistungen" title={servicesTeaser.title} intro={<p>{servicesTeaser.intro}</p>}>
+      <Section id="leistungen" title={servicesTeaser.title} intro={<p>{rich(servicesTeaser.intro)}</p>}>
         <ServiceCards services={services} />
         <p className={styles.sectionAction}>
           <ArrowLink to="/leistungen">{text.allServices}</ArrowLink>
@@ -115,7 +116,7 @@ export default function Home() {
             <Reveal className={styles.teamText} delayMs={120}>
               <Eyebrow>{teamTeaser.eyebrow}</Eyebrow>
               {heading}
-              <p className={styles.teamQuote}>{teamTeaser.text}</p>
+              <p className={styles.teamQuote}>{rich(teamTeaser.text)}</p>
               <p className={styles.teamDetail}>{teamTeaser.detail}</p>
               <ArrowLink to="/ueber-uns">{text.teamLink}</ArrowLink>
             </Reveal>
@@ -130,7 +131,7 @@ export default function Home() {
             <div className={styles.careerText}>
               <Eyebrow>{text.careerEyebrow}</Eyebrow>
               {heading}
-              <p>{careerTeaser.text}</p>
+              <p>{rich(careerTeaser.text)}</p>
             </div>
             <ButtonLink to="/karriere" variant="inverse">
               {text.careerLink}
@@ -146,7 +147,7 @@ export default function Home() {
             <div className={styles.contactText}>
               <Eyebrow>{contactTeaser.eyebrow}</Eyebrow>
               {heading}
-              <p className={styles.contactLead}>{contactTeaser.text}</p>
+              <p className={styles.contactLead}>{rich(contactTeaser.text)}</p>
               <div className={styles.contactActions}>
                 <ButtonLink to={contactForm.to}>{contactForm.label}</ButtonLink>
               </div>

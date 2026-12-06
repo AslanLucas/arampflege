@@ -4,14 +4,16 @@ import { DetailList } from "../components/DetailList/DetailList";
 import { PostalAddress } from "../components/PostalAddress/PostalAddress";
 import { site } from "../content/site";
 import { pageMeta } from "../meta";
+import { useGermanOnlyLang } from "../i18n/useDictionary";
 import type { Route } from "./+types/impressum";
 
 export const meta: Route.MetaFunction = (args) =>
   pageMeta(args, "Impressum", `Impressum der ${site.legalName}, ${site.address.postalCodeAndCity}.`);
 
 export default function Impressum() {
+  const lang = useGermanOnlyLang();
   return (
-    <Container>
+    <Container lang={lang}>
       <Breadcrumbs current="Impressum" />
       <h1>Impressum</h1>
       <p>[[ENTWURF: Impressum vom Kunden bzw. rechtlich prüfen lassen]]</p>

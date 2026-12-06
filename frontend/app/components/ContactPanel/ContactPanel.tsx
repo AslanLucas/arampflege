@@ -33,6 +33,7 @@ export function ContactPanel() {
           ))}
         </a>
         <p className={styles.cardText}>{fill(text.reachable, { hours: siteTexts.officeHours })}</p>
+        {text.spokenLanguages && <p className={styles.cardText}>{text.spokenLanguages}</p>}
       </div>
 
       <div className={styles.card}>

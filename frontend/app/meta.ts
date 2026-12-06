@@ -3,6 +3,7 @@ import { site } from "./content/site";
 import type { Dictionary } from "./i18n/dictionary";
 import { localeInfo } from "./i18n/locales";
 import { localeDataOf } from "./i18n/useDictionary";
+import { plain } from "./i18n/terms";
 
 /** Link preview for Facebook, WhatsApp and others; source in scripts/og-image.html. */
 export const ogImage = {
@@ -32,8 +33,10 @@ export function metaDictionary({ matches }: MetaContext): Dictionary {
  * Title, description, canonical URL and Open Graph tags of a page. The pathname comes from the
  * meta function's `location`, so every prerendered page names its own address.
  */
-export function pageMeta(context: MetaContext, title: string, description: string): MetaDescriptor[] {
+export function pageMeta(context: MetaContext, pageTitle: string, pageDescription: string): MetaDescriptor[] {
   const { locale, dictionary } = localeDataOf(context.matches);
+  const title = plain(pageTitle);
+  const description = plain(pageDescription);
   const fullTitle = `${title} – ${site.legalName}`;
   const url = absoluteUrl(context.location.pathname);
   return [

@@ -11,6 +11,7 @@ import { fillNodes } from "../i18n/format";
 import { useDictionary } from "../i18n/useDictionary";
 import { metaDictionary, pageMeta } from "../meta";
 import type { Route } from "./+types/karriere";
+import { rich } from "../i18n/terms";
 import styles from "./karriere.module.css";
 
 export const meta: Route.MetaFunction = (args) => {
@@ -28,7 +29,7 @@ export default function Karriere() {
       <div className={styles.intro}>
         <div>
           <h1>{text.title}</h1>
-          <p className={styles.lead}>{careers.intro}</p>
+          <p className={styles.lead}>{rich(careers.intro)}</p>
         </div>
         {/* Stock photo, exception from AGENTS.md (decision 2026-10-22); licence in public/images/karriere/ */}
         <picture className={styles.photo}>

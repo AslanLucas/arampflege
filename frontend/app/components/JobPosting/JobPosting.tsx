@@ -2,6 +2,7 @@ import { applyPath, type Job } from "../../content/jobs";
 import { Breadcrumbs } from "../Breadcrumbs/Breadcrumbs";
 import { ButtonLink } from "../ButtonLink/ButtonLink";
 import { useDictionary } from "../../i18n/useDictionary";
+import { rich } from "../../i18n/terms";
 import styles from "./JobPosting.module.css";
 
 type JobPostingProps = {
@@ -15,7 +16,7 @@ function Section({ id, title, items, fallback }: { id: string; title: string; it
       {items.length > 0 ? (
         <ul>
           {items.map((item) => (
-            <li key={item}>{item}</li>
+            <li key={item}>{rich(item)}</li>
           ))}
         </ul>
       ) : (
@@ -32,7 +33,7 @@ export function JobPosting({ job }: JobPostingProps) {
     <div className={styles.posting}>
       <Breadcrumbs trail={[{ label: text.careers, to: "/karriere" }]} current={job.title} />
       <h1>
-        {job.title}
+        {rich(job.title)}
         {job.subtitle && (
           <>
             {/* The dash keeps the heading a sentence for screen readers; visually the line break separates. */}
@@ -41,7 +42,7 @@ export function JobPosting({ job }: JobPostingProps) {
           </>
         )}
       </h1>
-      <p className={styles.intro}>{job.intro}</p>
+      <p className={styles.intro}>{rich(job.intro)}</p>
       <dl className={styles.facts}>
         <div>
           <dt>{text.scope}</dt>

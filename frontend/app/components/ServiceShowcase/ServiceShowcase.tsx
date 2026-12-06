@@ -4,6 +4,7 @@ import { ArrowRightIcon, CheckIcon } from "../Icon/icons";
 import { ServicePhoto } from "../ServicePhoto/ServicePhoto";
 import { LocaleLink } from "../LocaleLink/LocaleLink";
 import { useDictionary } from "../../i18n/useDictionary";
+import { rich } from "../../i18n/terms";
 import styles from "./ServiceShowcase.module.css";
 
 type ShowcaseItemProps = {
@@ -23,21 +24,21 @@ function ShowcaseItem({ service }: ShowcaseItemProps) {
       <div className={styles.body}>
         <p className={styles.payer}>
           <span className="visually-hidden">{payer.label}: </span>
-          {payer.value}
+          {rich(payer.value)}
         </p>
         <h2 className={styles.name}>
           <LocaleLink to={servicePath(service)} className={styles.link}>
-            {service.name}
+            {rich(service.name)}
           </LocaleLink>
         </h2>
-        <p className={styles.summary}>{service.summary}</p>
+        <p className={styles.summary}>{rich(service.summary)}</p>
         <ul className={styles.highlights}>
           {serviceHighlights(service).map((item) => (
             <li key={item}>
               <span className={styles.check} aria-hidden="true">
                 <CheckIcon size={16} />
               </span>
-              {item}
+              {rich(item)}
             </li>
           ))}
         </ul>

@@ -42,6 +42,11 @@ export const ui = {
     officeHours: "Bürozeiten",
     area: "Wir sind für Sie da in {area}.",
     areaLink: "Einsatzgebiet ansehen",
+    /**
+     * Which languages the team speaks on the phone (plan, decision 7). Empty: the German pages
+     * need no note. Translations name the languages once the client has answered.
+     */
+    spokenLanguages: "",
   },
   serviceCards: {
     more: "Mehr erfahren",

@@ -21,6 +21,14 @@ export function useLocale(): Locale {
   return useLocaleData().locale;
 }
 
+/**
+ * `lang` for a page whose content exists in German only (the legal pages until phase 7):
+ * "de" on the pages of other languages, so screen readers pronounce it as German.
+ */
+export function useGermanOnlyLang(): "de" | undefined {
+  return useLocale() === "de" ? undefined : "de";
+}
+
 type MetaMatch = { id: string; loaderData?: unknown } | undefined;
 
 /** The root loader data for meta() functions, which cannot use hooks. */

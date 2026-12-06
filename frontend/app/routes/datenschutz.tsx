@@ -4,6 +4,7 @@ import { Container } from "../components/Container/Container";
 import { PostalAddress } from "../components/PostalAddress/PostalAddress";
 import { site } from "../content/site";
 import { pageMeta } from "../meta";
+import { useGermanOnlyLang } from "../i18n/useDictionary";
 import type { Route } from "./+types/datenschutz";
 import styles from "./legalPage.module.css";
 
@@ -46,10 +47,11 @@ function Section({ id, children }: { id: SectionId; children: ReactNode }) {
 }
 
 export default function Datenschutz() {
+  const lang = useGermanOnlyLang();
   const { requestDays, applicationDays } = site.retention;
 
   return (
-    <Container className={styles.page}>
+    <Container className={styles.page} lang={lang}>
       <Breadcrumbs current="Datenschutzerklärung" />
       <h1>Datenschutzerklärung</h1>
       <p className={styles.lead}>

@@ -12,6 +12,7 @@ import { cx } from "../utils/cx";
 import { useDictionary } from "../i18n/useDictionary";
 import { metaDictionary, pageMeta } from "../meta";
 import type { Route } from "./+types/ueber-uns";
+import { rich } from "../i18n/terms";
 import styles from "./ueber-uns.module.css";
 
 export const meta: Route.MetaFunction = (args) => {
@@ -30,7 +31,7 @@ function Promises() {
             <CheckIcon size={18} />
           </span>
           <h3 className={styles.promiseTitle}>{promise.title}</h3>
-          <p className={styles.promiseText}>{promise.text}</p>
+          <p className={styles.promiseText}>{rich(promise.text)}</p>
         </li>
       ))}
     </ul>
@@ -64,8 +65,8 @@ export default function UeberUns() {
         <section aria-labelledby="wer-wir-sind" className={styles.intro}>
           <div>
             <h2 id="wer-wir-sind">{text.whoHeading}</h2>
-            <p className={styles.lead}>{about.lead}</p>
-            <p>{about.text}</p>
+            <p className={styles.lead}>{rich(about.lead)}</p>
+            <p>{rich(about.text)}</p>
           </div>
           <div className={styles.logo} aria-hidden="true">
             <img src="/images/logo-aram-320.png" width={320} height={320} loading="lazy" alt="" />
@@ -83,7 +84,7 @@ export default function UeberUns() {
           </Reveal>
           <div>
             <h2 id="unser-team">{text.teamHeading}</h2>
-            <p className={styles.lead}>{about.team}</p>
+            <p className={styles.lead}>{rich(about.team)}</p>
           </div>
         </section>
 

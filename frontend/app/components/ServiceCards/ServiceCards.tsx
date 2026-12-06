@@ -17,6 +17,7 @@ import { ServicePhoto } from "../ServicePhoto/ServicePhoto";
 import { LocaleLink } from "../LocaleLink/LocaleLink";
 import { useDictionary } from "../../i18n/useDictionary";
 import { fillNodes } from "../../i18n/format";
+import { rich } from "../../i18n/terms";
 import styles from "./ServiceCards.module.css";
 
 const icons: Partial<Record<string, ComponentType<{ size?: number }>>> = {
@@ -58,25 +59,25 @@ function ServiceCard({ service, index }: ServiceCardProps) {
             <Icon size={26} />
           </span>
           <div className={styles.frontText}>
-            <h3 className={styles.name}>{service.name}</h3>
+            <h3 className={styles.name}>{rich(service.name)}</h3>
             <p className={styles.payer}>
               <span className="visually-hidden">{payer.label}: </span>
-              {payer.value}
+              {rich(payer.value)}
             </p>
           </div>
         </div>
         <div className={styles.back} data-surface="brand">
-          <p className={styles.summary}>{service.summary}</p>
+          <p className={styles.summary}>{rich(service.summary)}</p>
           <ul className={styles.highlights}>
             {serviceHighlights(service).map((item) => (
               <li key={item}>
                 <CheckIcon size={16} />
-                {item}
+                {rich(item)}
               </li>
             ))}
           </ul>
           <LocaleLink to={servicePath(service)} className={styles.link}>
-            {fillNodes(text.toService, { name: <span className="visually-hidden">{service.name}</span> })}
+            {fillNodes(text.toService, { name: <span className="visually-hidden">{rich(service.name)}</span> })}
             <ArrowRightIcon size={18} />
           </LocaleLink>
         </div>

@@ -2,6 +2,7 @@ import { servicePath, type Service } from "../../content/services";
 import { ArrowRightIcon } from "../Icon/icons";
 import { ServicePhoto } from "../ServicePhoto/ServicePhoto";
 import { LocaleLink } from "../LocaleLink/LocaleLink";
+import { rich } from "../../i18n/terms";
 import styles from "./ServiceList.module.css";
 
 type ServiceListProps = {
@@ -25,10 +26,10 @@ export function ServiceList({ services, headingLevel: Heading, showPhotos = fals
           )}
           <Heading className={styles.name}>
             <LocaleLink to={servicePath(service)} className={styles.link}>
-              {service.name}
+              {rich(service.name)}
             </LocaleLink>
           </Heading>
-          <p className={styles.summary}>{service.summary}</p>
+          <p className={styles.summary}>{rich(service.summary)}</p>
           <span className={styles.arrow} aria-hidden="true">
             <ArrowRightIcon size={18} />
           </span>

@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { Checkbox } from "../../components/Form/Checkbox";
 import { ErrorSummary, type SummaryEntry } from "../../components/Form/ErrorSummary";
+import { plain } from "../../i18n/terms";
 import styles from "../../components/Form/Form.module.css";
 import { Honeypot } from "../../components/Form/Honeypot";
 import { Select } from "../../components/Form/Select";
@@ -35,7 +36,7 @@ const REACH_HINT_ID = "kontakt-erreichbarkeit-hinweis";
 /** Values match the allowed topics in the backend's CreateContactRequest. */
 export function topicOptions(services: Service[], otherLabel: string) {
   return [
-    ...services.map((service) => ({ value: service.slug, label: service.name })),
+    ...services.map((service) => ({ value: service.slug, label: plain(service.name) })),
     { value: "sonstiges", label: otherLabel },
   ];
 }

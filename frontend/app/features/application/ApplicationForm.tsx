@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router";
 import { Checkbox } from "../../components/Form/Checkbox";
 import { ErrorSummary, type SummaryEntry } from "../../components/Form/ErrorSummary";
 import { FileField } from "../../components/Form/FileField";
+import { plain } from "../../i18n/terms";
 import styles from "../../components/Form/Form.module.css";
 import { Honeypot } from "../../components/Form/Honeypot";
 import { RadioGroup } from "../../components/Form/RadioGroup";
@@ -80,7 +81,8 @@ export function ApplicationForm() {
   const text = forms.application;
   const { messages } = text;
   const positionOptions = [
-    ...jobs.map((job) => ({ value: job.slug, label: fill(text.positionOption, { title: job.title, scope: job.scope }) })),
+    ...jobs.map((job) => ({ value: job.slug, label: plain(fill(text.positionOption, { title: job.title, scope: job.scope })),
+    })),
     { value: INITIATIVE, label: text.initiative },
   ];
   const [searchParams] = useSearchParams();
