@@ -1,0 +1,9 @@
+.notice {
+  max-inline-size: 65ch;
+  margin-block: var(--space-4) var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  border-inline-start: 4px solid var(--color-primary);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-alt);
+  font-weight: var(--font-weight-semibold);
+}

@@ -28,6 +28,8 @@ export const ui = {
     label: "Sie sind hier",
     start: "Start",
   },
+  /** Above the German legal texts on other language versions (components/GermanOnly). */
+  germanOnly: "Diese Seite gibt es nur auf Deutsch. Rechtlich verbindlich ist die deutsche Fassung.",
   onThisPage: "Auf dieser Seite",
   heroVideo: {
     play: "Video abspielen",

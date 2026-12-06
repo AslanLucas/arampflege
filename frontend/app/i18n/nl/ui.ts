@@ -27,6 +27,8 @@ export const ui = {
     label: "U bent hier",
     start: "Home",
   },
+  /** Above the German legal texts on other language versions (components/GermanOnly). */
+  germanOnly: "Deze pagina is alleen in het Duits beschikbaar. De Duitse versie is juridisch bindend.",
   onThisPage: "Op deze pagina",
   heroVideo: {
     play: "Video afspelen",

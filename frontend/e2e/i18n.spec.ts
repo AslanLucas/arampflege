@@ -37,11 +37,43 @@ test("German care terms in English text are marked as German", async ({ page }) 
   await expect(page.getByRole("heading", { level: 1 }).locator('span[lang="de"]')).toHaveText("Grundpflege");
 });
 
-test("legal pages, not yet translated, mark their German text", async ({ page }) => {
-  await page.goto("/en/impressum");
+// Until the legal pages are translated after the German legal review (plan, section 3), the
+// other language versions show the German text with a note in the page language.
+const germanOnlyNotes = {
+  en: "This page is only available in German.",
+  nl: "Deze pagina is alleen in het Duits beschikbaar.",
+  tr: "Bu sayfa yalnızca Almanca olarak mevcuttur.",
+  ru: "Эта страница доступна только на немецком языке.",
+  ar: "هذه الصفحة متوفرة باللغة الألمانية فقط.",
+};
 
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Impressum");
-  await expect(page.locator('main [lang="de"]').first()).toContainText("Impressum");
+for (const [code, note] of Object.entries(germanOnlyNotes)) {
+  test(`/${code} legal pages show the German text with a note in ${code}`, async ({ page }) => {
+    for (const path of ["/impressum", "/datenschutz", "/barrierefreiheit"]) {
+      await page.goto(`/${code}${path}`);
+      const main = page.getByRole("main");
+
+      await expect(main.getByText(note)).toBeVisible();
+      // The note is in the page language, the legal text German and left to right.
+      await expect(main.getByText(note)).not.toHaveAttribute("lang", "de");
+      const german = main.locator('div[lang="de"]').first();
+      await expect(german).toHaveAttribute("dir", "ltr");
+      await expect(german.getByRole("heading", { level: 1 })).toBeVisible();
+      await expect(page.getByRole("navigation", { name: /./ }).locator('[aria-current="page"] [lang="de"]')).toHaveCount(1);
+      await expectNoAxeViolations(page);
+    }
+  });
+}
+
+test("the accessibility statement stays German throughout on other language versions", async ({ page }) => {
+  await page.goto("/en/barrierefreiheit");
+  await expect(page.getByRole("main")).toContainText("Wir antworten spätestens am nächsten Werktag.");
+});
+
+test("German legal pages have no language note", async ({ page }) => {
+  await page.goto("/impressum");
+  await expect(page.getByText("Diese Seite gibt es nur auf Deutsch.")).toHaveCount(0);
+  await expect(page.locator('main div[lang="de"]')).toHaveCount(0);
 });
 
 test.describe("Language switcher", () => {

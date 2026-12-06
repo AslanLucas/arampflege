@@ -27,6 +27,8 @@ export const ui = {
     label: "Buradasınız",
     start: "Ana sayfa",
   },
+  /** Above the German legal texts on other language versions (components/GermanOnly). */
+  germanOnly: "Bu sayfa yalnızca Almanca olarak mevcuttur. Hukuken bağlayıcı olan Almanca metindir.",
   onThisPage: "Bu sayfada",
   heroVideo: {
     play: "Videoyu oynat",
