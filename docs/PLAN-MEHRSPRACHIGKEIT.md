@@ -12,7 +12,7 @@ Die Anforderungen des Kunden stehen wortgleich in `docs/AENDERUNGEN-KUNDENFEEDBA
 |---|---|
 | Sprache | Nur Deutsch, `<html lang="de">` steht fest in `app/root.tsx`. Es gibt keine i18n-Bibliothek. |
 | Texte | Etwa **4 800 Wörter**, davon 1 200 in `content/services.ts`, 1 000 in `routes/datenschutz.tsx` und 650 in `routes/barrierefreiheit.tsx`. Der Rest verteilt sich auf `content/*.ts`, Routen, 9 Komponenten und die Formularmeldungen in `features/forms/messages.ts`. |
-| Routen | `app/routes.ts`, alle Seiten werden prerendert (`ssr: false`, `prerender: true`). Bisher nutzt keine Route einen `loader`. |
+| Routen | `app/routes.ts`, alle Seiten werden prerendert (`ssr: false`, `prerender: true`). Bis Phase 2 nutzte keine Route einen `loader`. |
 | Formulare | Das Backend liefert deutsche Fehlermeldungen pro Feld (`FormMessages.cs`, `ApplicationMessages.cs`). Das Frontend zeigt sie direkt an. |
 | CSS | Etwa 40 physische Angaben (`padding-left`, `left:`, `text-align: right` …) und 14 Verschiebungen mit `translate`. Nur 10 Stellen sind schon logisch (`inline-start`). |
 | Schriften | Atkinson Hyperlegible Next und Plus Jakarta Sans liegen nur als `latin` und `latin-ext` vor. Damit sind Englisch, Niederländisch und Türkisch abgedeckt, Kyrillisch und Arabisch nicht. |
@@ -44,7 +44,10 @@ Eine Bibliothek wie i18next ist nicht nötig. Die Seite hat keine Pluralregeln o
   - Stammdaten ohne Sprache bleiben in `content/site.ts`: Telefon, Adresse, Register, IK, Bürozeiten als Daten, Orte.
   - Feste Texte aus Komponenten und Routen werden in ein Wörterbuch `ui` herausgezogen, zum Beispiel „Menü“, „Sie sind hier“ und „Video anhalten“.
 - **Rechtsseiten:** Datenschutz, Impressum und Barrierefreiheit bestehen heute aus langem JSX. Sie bekommen je Sprache eine eigene Inhaltskomponente, zum Beispiel `i18n/en/legal/Datenschutz.tsx`, statt Hunderter Einzelschlüssel. Oben steht in jeder Übersetzung ein Hinweis mit Link: „Rechtlich verbindlich ist die deutsche Fassung.“
-- **Nur die eigene Sprache wird ausgeliefert.** Jede Route bekommt einen `loader`, der beim Build läuft und nur die Texte ihrer Sprache an die Seite gibt. Der Root-Loader liefert das `ui`-Wörterbuch für Kopf, Fuß und Formulare. So wächst das JavaScript pro Seite nicht mit der Zahl der Sprachen, und das 120-KB-Budget hält. **Das wird als Erstes in einem kleinen Spike geprüft** (Abschnitt 4, Phase 1), weil die Seite bisher keine Loader nutzt.
+- **Nur die eigene Sprache wird ausgeliefert.** Umgesetzt in Phase 2 mit **einem** Root-Loader statt Loadern pro Route (Ergebnis des Spikes, 2026-12-06):
+  - Der Root-Loader in `root.tsx` liest die Sprache aus dem Pfad und gibt `{ locale, dir, dictionary }` zurück. Er läuft nur beim Build; React Router entfernt ihn samt Wörterbüchern aus dem JavaScript. Die Texte stehen als Loader-Daten in der vorgerenderten Seite und in `<pfad>.data` für Klicks innerhalb der Seite.
+  - Komponenten lesen die Texte mit `useDictionary()`, `meta()` mit `metaDictionary(args)`. Links laufen über `LocaleLink`/`LocaleNavLink`, die das Sprachpräfix ergänzen. Sätze mit Links haben Platzhalter (`fillNodes("{home} oder {call}.")`), damit eine Übersetzung die Reihenfolge ändern kann.
+  - Preis: Jede Seite trägt das ganze Wörterbuch ihrer Sprache, Deutsch rund 12 kB gzip mehr HTML pro Seite. Das JavaScript wächst nicht mit der Zahl der Sprachen. Falls Lighthouse in Phase 8 darunter leidet: Wörterbuch aufteilen, gemeinsame Texte im Root-Loader, Seitentexte in Loadern der Routen.
 - **Datum und Zahlen** über `Intl` mit dem Sprachcode, zum Beispiel `formatDate` in `utils/formatDate.ts`.
 
 ### 2.3 Fachbegriffe
@@ -161,12 +164,12 @@ Jede Phase endet mit grünem Lint, Typecheck, Unit- und E2E-Tests und wird einze
 
 | Phase | Inhalt | Ergebnis |
 |---|---|---|
-| **1. Spike** | Loader mit Prerendering für zwei Routen ausprobieren, Bundle-Größe messen | Entscheidung, ob 2.2 so trägt |
-| **2. Grundgerüst** | `i18n/`, Routen pro Sprache, Root-Loader mit `lang`/`dir`, alle deutschen Texte in Wörterbücher verschoben | Die Seite sieht **exakt aus wie vorher**, alle Tests grün |
-| **3. CSS logisch** | Physische CSS-Angaben umstellen, Lint-Check | Sichtbar unverändert |
+| **1. Spike** ✅ | Loader mit Prerendering für zwei Routen ausprobieren, Bundle-Größe messen | Erledigt 2026-12-06: Loader laufen beim Build und landen nicht im JavaScript, die 404-Seite funktioniert weiter. Entscheidung: ein Root-Loader (2.2) |
+| **2. Grundgerüst** ✅ | `i18n/`, Routen pro Sprache, Root-Loader mit `lang`/`dir`, alle deutschen Texte in Wörterbücher verschoben | Erledigt 2026-12-06: Text und Markup aller Seiten unverändert (Seite für Seite verglichen), nur `<html>` hat `dir="ltr"`. Rechtsseiten bleiben bis Phase 7 deutsches JSX |
+| **3. CSS logisch** ✅ | Physische CSS-Angaben umstellen, Lint-Check | Erledigt 2026-12-06: Screenshots bei 360 und 1280 px pixelgleich. `npm run lint` prüft mit `scripts/check-logical-css.mjs`; Bewegungen nutzen `--dir` aus `tokens.css` |
 | **4. Englisch** | Glossar, Übersetzung, Sprachwahl, Hinweis auf die passende Sprache (2.4a), hreflang, Sitemap, Backend-Fehlercodes | Erste Zweitsprache, intern prüfbar |
 | **5. nl, tr, ru** | Übersetzungen, kyrillische Schrift | Drei weitere Sprachen |
-| **6. Arabisch** | Übersetzung, arabische Schrift, RTL-Feinschliff, Screenshots | Gespiegelte Seite |
+| **6. Arabisch** | Übersetzung, arabische Schrift, RTL-Feinschliff (u. a. Pfeil-Icons spiegeln, sie zeigen mit `dir="rtl"` noch nach rechts), Screenshots | Gespiegelte Seite |
 | **7. Rechtsseiten** | Nach der deutschen Rechtsprüfung übersetzen, Hinweis auf die deutsche Fassung | Alle Seiten vollständig |
 | **8. Prüfung** | axe und Tastatur-Tests je Sprache, Navigation 768–1366 px je Sprache (A12), Lighthouse | Definition of Done |
 

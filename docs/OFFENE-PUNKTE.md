@@ -74,4 +74,5 @@ Format: `- [ ] Bereich – Beschreibung – Datei/Seite`
 - [ ] Betrieb – Nach dem nächsten Deploy prüfen: `curl -I https://arampflege-467q.vercel.app/` zeigt `X-Robots-Tag: noindex, nofollow`; `/robots.txt` und `/sitemap.xml` liefern 200 (werden beim Build erzeugt, `frontend/scripts/seo-files.mjs`) – `vercel.json`
 - [ ] Betrieb – Nach dem Umzug auf arampflege.de die Vorschau-Adresse `arampflege-467q.vercel.app` auf arampflege.de umleiten (Domain bei Vercel verbinden, Weiterleitung einrichten) – Vercel
 - [ ] Betrieb – `vercel.json`: `backend/Dockerfile.vercel` ist leer, der Backend-Dienst kann so nicht gebaut werden; außerdem leitet `/(.*)` → `/index.html` unbekannte Adressen auf die Startseite statt auf die 404-Seite (`/__spa-fallback.html` wäre passender). Klären und testen – `vercel.json`
+- [ ] Betrieb – Die 404-Seite meldet im Browser einen Hydration-Fehler (React #418). Er bestand schon vor der Mehrsprachigkeit; die Seite wird trotzdem richtig angezeigt. Ursache suchen – `frontend/app/root.tsx`
 - [ ] Betrieb – Prüfung hochgeladener Dateien auf Schadsoftware (z. B. ClamAV) gewünscht? Derzeit werden nur Typ (Magic Bytes) und Größe geprüft – Backend
