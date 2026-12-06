@@ -27,7 +27,7 @@ export function ContactPanel() {
           {" "}
           <span className="visually-hidden">anrufen</span>
         </a>
-        <p className={styles.cardText}>Rufbereitschaft: {site.onCallService}</p>
+        <p className={styles.cardText}>Erreichbar {site.officeHours}</p>
       </div>
 
       <div className={styles.card}>
@@ -79,10 +79,6 @@ export function ContactPanel() {
                 <td>{hours}</td>
               </tr>
             ))}
-            <tr>
-              <th scope="row">Rufbereitschaft</th>
-              <td>{site.onCallService}</td>
-            </tr>
           </tbody>
         </table>
       </div>

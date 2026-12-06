@@ -68,7 +68,7 @@ Vertrauen entsteht durch **Überprüfbarkeit**, nicht durch Behauptungen. Jedes 
 
 ### Was Vertrauen schafft
 - **Echte Menschen mit Namen**: Pflegedienstleitung und feste Ansprechpartnerin mit Foto, Funktion und Qualifikation, nur mit Einwilligung.
-- **Erreichbarkeit transparent**: Bürozeiten, Rufbereitschaft und die Antwortzeit auf Nachrichten werden genau genannt.
+- **Erreichbarkeit transparent**: Bürozeiten und die Antwortzeit auf Nachrichten werden genau genannt. Eine Rufbereitschaft rund um die Uhr gibt es nicht und wird nirgends genannt (Entscheidung 2026-11-30).
 - **Wer steckt dahinter**: Inhaber oder Träger, Standort mit Adresse und Foto des Büros, Gründungsjahr, sofern vorhanden.
 - **Nachweise nur, wenn echt**: Versorgungsvertrag mit den Pflegekassen, Mitgliedschaften (z. B. Verbände) und Qualitätsprüfungen, jeweils nur nach Bestätigung durch den Kunden.
 - **Ablauf erklären**: „Was passiert nach Ihrem Anruf?“ in wenigen, nummerierten Schritten. Das nimmt Unsicherheit.
@@ -140,7 +140,7 @@ Diese Muster lassen eine Seite sofort generisch oder KI-generiert wirken. Sie we
 - **Inhaltsgetriebene, teils asymmetrische Layouts**: Text links, Bild rechts mit unterschiedlicher Breite; einfache Listen; Tabellen für Zeiten und Kosten; Karte für das Einsatzgebiet.
 - **Linksbündiger Text**, Zeilenlänge maximal 68 Zeichen (`max-width: 68ch`).
 - **Echte Fotos**: das echte Team, die Dienstfahrzeuge, das Büro, Orte im Einsatzgebiet. Personen mit Namen und Funktion, nur mit schriftlicher Einwilligung.
-- **Konkretheit sichtbar machen**: Telefonnummer, Bürozeiten, Rufbereitschaft, Einsatzorte mit Namen, feste Ansprechpartnerin mit Foto.
+- **Konkretheit sichtbar machen**: Telefonnummer, Bürozeiten, Einsatzorte mit Namen, feste Ansprechpartnerin mit Foto.
 - **Farbe zur Orientierung, nicht zur Dekoration**: eine Hauptfarbe, ein sparsamer Akzent, viel ruhige Fläche.
 - **Icons nur mit Bedeutung**: Telefon, E-Mail, Pfeil, Download, externer Link. Eine Icon-Familie mit einheitlicher Strichstärke.
 - **Bewegung mit Zurückhaltung**: Rückmeldungen (Hover, Fokus) 150–250 ms, Einblendungen höchstens 700 ms. `prefers-reduced-motion` wird immer respektiert.
@@ -151,7 +151,7 @@ Diese Muster lassen eine Seite sofort generisch oder KI-generiert wirken. Sie we
 
 Die Seite soll wie ein neuer, digital aufgestellter Pflegedienst wirken. Dafür:
 
-- **Erreichbarkeit im oberen Bereich**: Bürozeiten und Rufbereitschaft stehen über dem Video direkt unter „Anrufen“ und „Kostenloses Beratungsgespräch“.
+- **Erreichbarkeit im oberen Bereich**: Die Bürozeiten stehen über dem Video direkt unter „Anrufen“ und „Kostenloses Beratungsgespräch“.
 - **Karte des Einsatzgebiets** (`ServiceAreaMap`, Entscheidung 2026-10-22, ersetzt die Lupen-Grafik): echte Umrisse von Gronau, Gronau-Epe, Ochtrup, Heek und Ahaus aus OpenStreetMap, einmalig mit `frontend/scripts/service-area-map.py` erzeugt (dazu Fahrstrecke und Fahrzeit vom Büro über OSRM, als feste Werte gespeichert). Beim Zeigen hebt sich der Ort an, die Route vom Standort zeichnet sich, das Standort-Schild zeigt Entfernung und Fahrzeit. Die Liste unter der Karte ist die zugängliche Fassung für Tastatur, Touch und Screenreader; die Karte selbst ist dekorativ. Keine Anfragen an Kartendienste beim Seitenaufruf.
 - **Kontakt-Karten** (`ContactPanel`, Entscheidung 2026-10-21): Telefon (hervorgehoben in Markenfarbe), E-Mail, Adresse mit Karte, Bürozeiten als Tabelle, Hinweis aufs Einsatzgebiet. Die Karten stehen untereinander. Auf `/kontakt` neben dem Formular, auf der Startseite neben kurzem Text mit Button zum Formular, dort ohne Formular (JS-Budget). Einen Rückrufwunsch gibt es nicht mehr (Entscheidung 2026-10-23).
 - **Statisches Kartenbild**: einmalig mit `frontend/scripts/static-map.py` aus OpenStreetMap-Kacheln erzeugt und selbst ausgeliefert (AVIF/WebP), Pin als SVG darüber, Quellenangabe „© OpenStreetMap-Mitwirkende“ und Link „In Google Maps öffnen“ (Entscheidung 2026-10-23; Google wird erst beim Klick aufgerufen). Keine eingebettete Karte, keine Anfragen an Kartendienste beim Seitenaufruf.
@@ -284,7 +284,7 @@ Regeln:
 | Einsatzgebiet | Liste der Orte und Postleitzahlen, statisches Kartenbild ohne Google-Maps-Einbettung |
 | Über uns | Geschichte, Team mit Namen und Funktion, Pflegedienstleitung |
 | Karriere | Stellenanzeigen und Kurzbewerbung ohne Anschreiben, mobil in unter zwei Minuten ausfüllbar |
-| Kontakt | Telefon, E-Mail, Adresse, Bürozeiten, Rufbereitschaft, Formular |
+| Kontakt | Telefon, E-Mail, Adresse, Bürozeiten, Formular |
 | Ratgeber (optional) | z. B. „Pflegegrad beantragen“ und „Was zahlt die Pflegekasse?“, nur mit vom Kunden geprüften Inhalten |
 | Pflichtseiten | Impressum, Datenschutzerklärung, Erklärung zur Barrierefreiheit |
 

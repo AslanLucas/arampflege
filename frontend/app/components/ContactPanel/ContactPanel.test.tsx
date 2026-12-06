@@ -32,6 +32,6 @@ describe("ContactPanel", () => {
     renderPanel();
 
     const rows = within(screen.getByRole("table")).getAllByRole("rowheader").map((cell) => cell.textContent);
-    expect(rows).toEqual([...site.officeHoursByDay.map(({ days }) => days), "Rufbereitschaft"]);
+    expect(rows).toEqual(site.officeHoursByDay.map(({ days }) => days));
   });
 });

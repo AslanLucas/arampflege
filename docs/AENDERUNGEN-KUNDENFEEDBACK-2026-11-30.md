@@ -43,7 +43,7 @@ Der Kunde wünscht einige Dinge ausdrücklich, die gegen bestehende Regeln verst
   In `CONTENT.md` unter „Verboten“ eine Ausnahme eintragen: Sie gilt **nur für die Karriereseiten** und nur für die Texte aus A7. Den Rest der Seite betrifft sie nicht.
 - [ ] **Digitale Pflegedokumentation.** `docs/CONTENT.md` Z. 45 nennt die digitale Pflegedokumentation „nicht vorhanden“. Der Kunde schreibt jetzt „Diensthandy und Tablet für die digitale Pflegedokumentation“. Ändere Z. 45 so: Die digitale Pflegedokumentation wurde am 2026-11-30 bestätigt, für die Karriereseiten.
 - [ ] **Benefits in Stellenanzeigen.** `docs/CONTENT.md` Z. 51 verbietet erfundene Gehälter, Zuschläge und Benefits. Die Benefits aus A7 hat der Kunde selbst geliefert. Vermerke, dass sie am 2026-11-30 bestätigt wurden. Konkrete Beträge bleiben verboten.
-- [ ] **Rufbereitschaft (A1).** In `docs/DESIGN.md` Z. 143 und Z. 154 „Rufbereitschaft“ streichen. Es gibt keine Rufbereitschaft rund um die Uhr. Genannt werden nur noch die Bürozeiten.
+- [x] **Rufbereitschaft (A1).** In `docs/DESIGN.md` Z. 143 und Z. 154 „Rufbereitschaft“ streichen. Es gibt keine Rufbereitschaft rund um die Uhr. Genannt werden nur noch die Bürozeiten.
 - [ ] **Startseite (A8).** In `docs/DESIGN.md` Z. 282 „kostenloses Beratungsgespräch“ durch „kostenloses Erstgespräch“ ersetzen.
 
 ---
@@ -56,18 +56,18 @@ Der Kunde wünscht einige Dinge ausdrücklich, die gegen bestehende Regeln verst
 
 > **Kunde:** „24/7 erreichbar“ bitte überall entfernen. Eine Rufbereitschaft rund um die Uhr können wir nicht gewährleisten. Betroffen sind die Startseite (Kopfbereich und Kontaktbereich), „Über uns“ („Persönlich erreichbar“) und die Kontaktseite (Telefon und Bürozeiten). Es sollen nur noch die Bürozeiten Mo–Fr 8–16 Uhr genannt werden. Bitte auch die Öffnungszeiten in den Firmendaten für Google (schema.org) entsprechend prüfen.
 
-- [ ] `frontend/app/content/site.ts` Z. 50: `onCallService` löschen.
-- [ ] `frontend/app/components/ContactPanel/ContactPanel.tsx`:
+- [x] `frontend/app/content/site.ts` Z. 50: `onCallService` löschen.
+- [x] `frontend/app/components/ContactPanel/ContactPanel.tsx`:
   - Z. 30: die Zeile „Rufbereitschaft: …“ auf der Telefonkarte entfernen.
   - Z. 76–85: die Tabellenzeile „Rufbereitschaft“ entfernen.
   - Test `ContactPanel.test.tsx` Z. 35 anpassen.
-- [ ] `frontend/app/components/SiteFooter/SiteFooter.tsx` Z. 33–34: Rufbereitschaft entfernen.
-- [ ] `frontend/app/routes/home.tsx` Z. 60–69: in der Liste „Erreichbarkeit“ im Startbild nur noch Telefon und Bürozeiten nennen.
-- [ ] `frontend/app/content/about.ts`:
+- [x] `frontend/app/components/SiteFooter/SiteFooter.tsx` Z. 33–34: Rufbereitschaft entfernen.
+- [x] `frontend/app/routes/home.tsx` Z. 60–69: in der Liste „Erreichbarkeit“ im Startbild nur noch Telefon und Bürozeiten nennen.
+- [x] `frontend/app/content/about.ts`:
   - Z. 8, Fließtext „wir sind persönlich erreichbar“: prüfen, ob der Satz ohne Rufbereitschaft stimmt.
   - Z. 14–15, Karte „Persönlich erreichbar“: der Text nennt nur noch die Bürozeiten, z. B. „Im Büro Mo–Fr 8–16 Uhr.“ Verwende dafür `site.officeHours`.
-- [ ] schema.org prüfen: `frontend/app/content/structuredData.ts` Z. 18–23 und `site.ts` Z. 48–49. Der Sollwert ist Mo–Fr 08:00–16:00. Er ist heute schon so gesetzt, also nur bestätigen. Es darf kein 24/7-Eintrag existieren.
-- [ ] Zum Schluss nach Resten suchen: `grep -rniE "24/7|rufbereitschaft|rund um die uhr|onCallService" frontend/app docs`. Treffer, die nichts mit den Öffnungszeiten zu tun haben, bleiben, z. B. „24 Stunden“ in `barrierefreiheit.tsx` Z. 157.
+- [x] schema.org prüfen: `frontend/app/content/structuredData.ts` Z. 18–23 und `site.ts` Z. 48–49. Der Sollwert ist Mo–Fr 08:00–16:00. Er ist heute schon so gesetzt, also nur bestätigen. Es darf kein 24/7-Eintrag existieren.
+- [x] Zum Schluss nach Resten suchen: `grep -rniE "24/7|rufbereitschaft|rund um die uhr|onCallService" frontend/app docs`. Treffer, die nichts mit den Öffnungszeiten zu tun haben, bleiben, z. B. „24 Stunden“ in `barrierefreiheit.tsx` Z. 157.
 
 #### A2. Datenschutz: Wo liegen die Formulardaten?
 

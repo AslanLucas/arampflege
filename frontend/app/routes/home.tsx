@@ -62,10 +62,6 @@ export default function Home() {
                 <dt>Bürozeiten</dt>
                 <dd>{site.officeHours}</dd>
               </div>
-              <div>
-                <dt>Rufbereitschaft</dt>
-                <dd>{site.onCallService}</dd>
-              </div>
             </dl>
           </div>
           {/* Decorative: the header already names Aram. Only on wide screens, where the space is free. */}

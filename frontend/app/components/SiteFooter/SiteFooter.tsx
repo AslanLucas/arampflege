@@ -31,7 +31,6 @@ export function SiteFooter() {
               },
               { term: "E-Mail", description: <a href={site.email.href}>{site.email.display}</a> },
               { term: "Bürozeiten", description: site.officeHours },
-              { term: "Rufbereitschaft", description: site.onCallService },
             ]}
           />
           <p>

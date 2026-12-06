@@ -9,7 +9,7 @@ Format: `- [ ] Bereich – Beschreibung – Datei/Seite`
 - [x] Allgemein – Firmenname und Rechtsform: Aram Pflege GmbH – global
 - [ ] Allgemein – Logo als Vektordatei (SVG), dazu eine Variante nur mit Bildzeichen; Slogan im Logo mit kleinem „a“ („Ihr ambulanter Pflegedienst“) – global, Favicon
 - [x] Allgemein – Geschäftsanschrift (Ochtruper Straße 83, 48599 Gronau (Westfalen)) und E-Mail (info@arampflege.de) – `frontend/app/content/site.ts`
-- [x] Allgemein – Bürozeiten (Mo–Fr 8–16 Uhr, bestätigt 2026-10-22) und Rufbereitschaft (24/7, auch am Wochenende) – `frontend/app/content/site.ts`
+- [x] Allgemein – Bürozeiten (Mo–Fr 8–16 Uhr, bestätigt 2026-10-22); keine Rufbereitschaft rund um die Uhr, nur die Bürozeiten nennen (Kunde, 2026-11-30) – `frontend/app/content/site.ts`
 - [x] Allgemein – Telefonnummer 02562 8162218 – `frontend/app/content/site.ts`
 - [ ] Allgemein – Bürozeiten an Feiertagen (derzeit nicht genannt) – `site.officeHoursByDay`
 - [x] Allgemein – Einsatzgebiet grob: Gronau (Westfalen) und Umgebung – global
@@ -57,7 +57,7 @@ Format: `- [ ] Bereich – Beschreibung – Datei/Seite`
 - [ ] Karriere – Weitere Zusagen nur nach Bestätigung, z. B. Zuschläge, Einarbeitung mit fester Ansprechperson, bezahlte Fortbildung – `frontend/app/content/careers.ts`
 - [x] Kontakt – Zusage, in welcher Frist Rückrufe erfolgen – entfallen: Rückruf wurde am 2026-10-23 auf Wunsch des Kunden entfernt
 - [x] Kontakt – Zusage, in welcher Frist auf Nachrichten geantwortet wird: 48 Stunden (bestätigt 2026-10-23) – `site.replyTime`: Kontakt-Karten (E-Mail), `/kontakt`, Bestätigung im Kontaktformular
-- [x] Kontakt – Rufbereitschaft rund um die Uhr erreichbar, auch am Wochenende (bestätigt 2026-10-21) – Kontakt-Karten
+- [x] Kontakt – Rufbereitschaft rund um die Uhr – entfallen: am 2026-11-30 auf Wunsch des Kunden überall entfernt, nur noch Bürozeiten
 - [x] Kontakt – Das erste Beratungsgespräch ist kostenlos (bestätigt 2026-10-22) – Startseite oben
 - [ ] Kontakt – Optional: Hinweise zu Parkplätzen und barrierefreiem Zugang zum Büro – Kontakt-Karten (Adresse)
 - [ ] Kontakt – Welcher Messenger für Angehörige? Vorher mit dem Datenschutzbeauftragten klären, ob er für Gesundheitsdaten zulässig ist – derzeit nirgends auf der Seite genannt; bei Bedarf in den Kontakt-Karten ergänzen

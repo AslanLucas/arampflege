@@ -12,7 +12,7 @@ export const about = {
     { title: "Ein Team, das sich Zeit nimmt", text: "Für die Pflege und für Ihre Fragen." },
     {
       title: "Persönlich erreichbar",
-      text: `Im Büro ${site.officeHours}, in der Rufbereitschaft ${site.onCallService}.`,
+      text: `Im Büro und am Telefon ${site.officeHours}.`,
     },
   ],
   team: "Unser Team besteht aus erfahrenen, examinierten Pflegefachkräften. Eine qualifizierte Pflegedienstleitung sorgt für Qualität und Sicherheit in der Versorgung.",
