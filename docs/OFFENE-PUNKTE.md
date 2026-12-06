@@ -65,7 +65,9 @@ Format: `- [ ] Bereich – Beschreibung – Datei/Seite`
 - [x] Einsatzgebiet – Startseiten-Abschnitt „Kommen wir auch zu Ihnen?“ nennt Gronau (Westfalen) und Umgebung – `frontend/app/content/home.ts`
 - [ ] Alle Seiten – Kurzbeschreibung für Suchergebnisse (Meta-Description, max. 160 Zeichen) je Seite – `frontend/app/routes/*.tsx`
 - [ ] Fotos – Team, Fahrzeuge, Büro, Einsatzgebiet; zuerst: Pflegedienstleitung im Büro, Querformat 5 : 4 (Startseite) – global
-- [ ] Fotos – Eigene Fotos je Leistung (Querformat 3 : 2, z. B. Pflegematerial im Dienstwagen, Büro, Einsatz ohne erkennbare Patienten); ersetzen die lizenzfreien Übergangsfotos – `frontend/public/images/leistungen/`
+- [ ] Fotos – Eigene Fotos je Leistung und vom Team (Büro, Team, Fahrzeug; Querformat 3 : 2, Personen nur mit schriftlicher Einwilligung); ersetzen die lizenzfreien Pexels-Fotos mit Personen (seit 2026-12-06, Kundenfeedback A13) – `frontend/public/images/leistungen/`
+- [ ] Fotos – Pflegeberatung: Soll das neue Foto (Beratung am Esstisch) auch oben auf der Seite die Lottie-Szene „Beratungsgespräch“ ersetzen? Bis zur Entscheidung von Eulah IT bleibt die Szene, das Foto erscheint nur in Karten und Übersicht – `frontend/app/routes/leistung.tsx`
+- [ ] Fotos – Die Pflegekräfte auf den Leistungsfotos tragen Alltagskleidung, keine Dienstkleidung in Aram-Farben (frei lizenzierte Fotos mit Dienstkleidung ohne Kittel oder fremde Logos waren nicht zu finden). Mit eigenen Fotos lösen – `frontend/public/images/leistungen/`
 - [ ] Videos – Eigene kurze Clips für den oberen Bereich (3–4 Clips à 6–10 Sekunden, Querformat, ruhige Alltagsszenen; Personen nur mit schriftlicher Einwilligung); ersetzen die lizenzfreien Übergangsvideos – `frontend/public/videos/`
 
 ## Betrieb

@@ -33,7 +33,7 @@ Zeilennummern beziehen sich auf den Stand von Commit `4a2fac7`. Prüfe sie vor j
 
 Der Kunde wünscht einige Dinge ausdrücklich, die gegen bestehende Regeln verstoßen. Setze sie um und trage die Ausnahme jeweils mit **„Entscheidung 2026-11-30, auf ausdrücklichen Wunsch des Kunden“** ein. Das Muster steht in den bestehenden Ausnahmen vom 2026-10-22.
 
-- [ ] **Leistungsfotos mit Menschen (A13).** Diese Stellen anpassen:
+- [x] **Leistungsfotos mit Menschen (A13).** Diese Stellen anpassen:
   - `AGENTS.md` Regel 2: Die Leistungsseiten zeigen jetzt lizenzfreie Fotos **mit Personen** statt Gegenständen. Lizenzen stehen in `frontend/public/images/leistungen/LICENSES.txt`. Die Fotos werden ersetzt, sobald eigene vorliegen.
   - `docs/DESIGN.md` Z. 120 („Stockfotos … verboten“) und Z. 178 (Absatz zu den Übergangsfotos): Ausnahme für die Leistungsbilder ergänzen.
 - [x] **Ton der Karriereseiten (A7).** Diese Kundentexte verletzen `docs/CONTENT.md`:
@@ -439,25 +439,27 @@ Titel und Aufgaben bleiben.
 >
 > Wichtig: warm, natürlich, nicht gestellt; Menschen, die in die Region passen (verschiedene Altersgruppen und Herkünfte); Pflegekräfte in schlichter Dienstkleidung, möglichst in Aram-Farben. Bis eigene Fotos da sind, gern passende Stockbilder mit Menschen. Später ersetzen wir sie durch echte Fotos von unserem Team (Büro, Team, Fahrzeug).
 
-- [ ] Die Ausnahme ist in Abschnitt 1 dokumentiert.
-- [ ] **Quelle:**
+**Stand 2026-12-06:** Sechs Pexels-Fotos eingebaut (Auswahl des Agenten, Lizenzen in `frontend/public/images/leistungen/LICENSES.txt`). Alternativen zum Tauschen: Grundpflege 7551667, 7551661; Behandlungspflege 7345459, 7345465; Hauswirtschaft 7551589 (Kochen), 7551597 (Einkauf); Betreuung 7551618 (Vorlesen); Verhinderungspflege 7551684; Pflegeberatung 8439648, 7551652 (alle `https://www.pexels.com/photo/<Nummer>/`). Endgültige Auswahl durch Eulah IT steht aus.
+
+- [x] Die Ausnahme ist in Abschnitt 1 dokumentiert.
+- [x] **Quelle:**
   - Nur lizenzfreie Fotos mit kommerzieller Nutzung ohne Namensnennungspflicht, z. B. Pexels (wie beim Video) oder Unsplash (wie bei den bisherigen Leistungsbildern).
   - **Keine KI-generierten Bilder** (`AGENTS.md` Regel 2).
   - Keine Fotos mit sichtbaren fremden Marken- oder Klinik-Logos.
   - Keine weißen Kittel, Behandlungspflege im Wohnzimmer.
   - Kein Händehalten in Nahaufnahme. Das ist ein Klischee aus `DESIGN.md` Z. 120 und bleibt verboten.
-- [ ] **Sechs Motive**, Slugs aus `frontend/app/content/services.ts` Z. 38, 76, 114, 150, 186 und 219. Jeder Slug bekommt das Motiv aus dem Kundenzitat oben. Pro Motiv 2–3 Kandidaten heraussuchen und Eulah IT zur Auswahl vorlegen, mit Link, Fotograf und Lizenz. Erst nach Freigabe einbauen, wenn das in der Sitzung so abgesprochen ist.
-- [ ] **Format wie bisher:** `frontend/public/images/leistungen/<slug>-{640,1280}.{avif,webp}`, erzeugt von `frontend/app/components/ServicePhoto/ServicePhoto.tsx`. Zuschnitt und Bildausschnitt so wählen, dass die Gesichter auch in den Karten erkennbar bleiben. Die Karten laufen nach unten aus, die Drehkarten zeigen nur einen Ausschnitt. Prüfen in:
+- [x] **Sechs Motive**, Slugs aus `frontend/app/content/services.ts` Z. 38, 76, 114, 150, 186 und 219. Jeder Slug bekommt das Motiv aus dem Kundenzitat oben. Pro Motiv 2–3 Kandidaten heraussuchen und Eulah IT zur Auswahl vorlegen, mit Link, Fotograf und Lizenz. Erst nach Freigabe einbauen, wenn das in der Sitzung so abgesprochen ist.
+- [x] **Format wie bisher:** `frontend/public/images/leistungen/<slug>-{640,1280}.{avif,webp}`, erzeugt von `frontend/app/components/ServicePhoto/ServicePhoto.tsx`. Zuschnitt und Bildausschnitt so wählen, dass die Gesichter auch in den Karten erkennbar bleiben. Die Karten laufen nach unten aus, die Drehkarten zeigen nur einen Ausschnitt. Prüfen in:
   - `ServiceCards.tsx` Z. 49
   - `ServiceList.tsx` Z. 23
   - `ServiceShowcase.tsx` Z. 19, mit der Collage oben
   - `routes/leistungen.tsx` Z. 60
   - `routes/leistung.tsx` Z. 115
-- [ ] `photoAlt` in `services.ts` pro Leistung neu schreiben. Das Motiv sachlich beschreiben, ohne Werbesprache.
-- [ ] `frontend/public/images/leistungen/LICENSES.txt` vollständig neu schreiben: Datei, Quelle (URL), Fotograf, Lizenz, Abrufdatum. Alte Einträge entfernen und alte Bilddateien löschen.
-- [ ] **Pflegeberatung:** Oben auf der Seite steht statt eines Fotos die Lottie-Szene „Beratungsgespräch“ (`DESIGN.md` Z. 175). Das neue Foto erscheint in Karten und Übersicht. Ob es auch die Lottie-Szene oben ersetzt, entscheidet Eulah IT. Bis dahin bleibt die Szene und die Frage kommt in `OFFENE-PUNKTE.md`.
-- [ ] In `OFFENE-PUNKTE.md` eintragen: Stockfotos durch eigene Teamfotos ersetzen (Büro, Team, Fahrzeug), sobald vorhanden.
-- [ ] Performance: die Bildgrößen etwa gleich halten wie bisher. Lighthouse Performance mobil ≥ 90.
+- [x] `photoAlt` in `services.ts` pro Leistung neu schreiben. Das Motiv sachlich beschreiben, ohne Werbesprache.
+- [x] `frontend/public/images/leistungen/LICENSES.txt` vollständig neu schreiben: Datei, Quelle (URL), Fotograf, Lizenz, Abrufdatum. Alte Einträge entfernen und alte Bilddateien löschen.
+- [x] **Pflegeberatung:** Oben auf der Seite steht statt eines Fotos die Lottie-Szene „Beratungsgespräch“ (`DESIGN.md` Z. 175). Das neue Foto erscheint in Karten und Übersicht. Ob es auch die Lottie-Szene oben ersetzt, entscheidet Eulah IT. Bis dahin bleibt die Szene und die Frage kommt in `OFFENE-PUNKTE.md`.
+- [x] In `OFFENE-PUNKTE.md` eintragen: Stockfotos durch eigene Teamfotos ersetzen (Büro, Team, Fahrzeug), sobald vorhanden.
+- [x] Performance: die Bildgrößen etwa gleich halten wie bisher. Lighthouse Performance mobil ≥ 90.
 
 ### Teil C: Ideen für später
 
