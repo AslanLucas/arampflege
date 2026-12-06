@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { render, screen, within } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
 import { describe, expect, it } from "vitest";
@@ -29,6 +31,17 @@ describe("Datenschutz", () => {
     expect(screen.getByRole("region", { name: "Beschwerderecht bei der Aufsichtsbehörde" })).toHaveTextContent(
       "Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen",
     );
+  });
+
+  it("uses the same retention periods as the backend", () => {
+    const settings = JSON.parse(
+      // Vitest runs in frontend/
+      readFileSync(resolve("../backend/src/Pflege.Api/appsettings.json"), "utf8"),
+    ) as { Retention: { RequestRetentionDays: number; ApplicationRetentionDays: number } };
+    expect(settings.Retention).toEqual({
+      RequestRetentionDays: site.retention.requestDays,
+      ApplicationRetentionDays: site.retention.applicationDays,
+    });
   });
 
   it("lets every entry of the contents jump to its heading", () => {
