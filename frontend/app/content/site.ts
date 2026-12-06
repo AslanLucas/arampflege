@@ -1,6 +1,7 @@
 // Single source for the care service's master data. Placeholders are tracked in docs/OFFENE-PUNKTE.md.
 export const site = {
-  name: "Aram",
+  /** Wordmark next to the logo; titles and running text use legalName (client, 2026-11-30). */
+  name: "Aram Pflege",
   legalName: "Aram Pflege GmbH",
   tagline: "Ambulanter Pflegedienst",
   /** Short form for running text: "in Gronau und den umliegenden Gemeinden". */

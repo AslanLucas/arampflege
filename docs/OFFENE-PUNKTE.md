@@ -5,7 +5,7 @@ Agenten tragen hier jeden `[[INHALT FEHLT: …]]`-Platzhalter ein. Erledigte Pun
 Format: `- [ ] Bereich – Beschreibung – Datei/Seite`
 
 ## Stammdaten
-- [x] Allgemein – Name des Pflegedienstes (Aram) und Logo als Bilddatei – global
+- [x] Allgemein – Name des Pflegedienstes und Logo als Bilddatei; im Logo „Aram Pflege“, in Seitentiteln „Aram Pflege GmbH“ (Kunde, 2026-11-30) – global
 - [x] Allgemein – Firmenname und Rechtsform: Aram Pflege GmbH – global
 - [ ] Allgemein – Logo als Vektordatei (SVG), dazu eine Variante nur mit Bildzeichen; Slogan im Logo mit kleinem „a“ („Ihr ambulanter Pflegedienst“) – global, Favicon
 - [x] Allgemein – Geschäftsanschrift (Ochtruper Straße 83, 48599 Gronau (Westfalen)) und E-Mail (info@arampflege.de) – `frontend/app/content/site.ts`

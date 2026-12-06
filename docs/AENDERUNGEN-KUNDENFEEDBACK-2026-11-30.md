@@ -196,16 +196,16 @@ Anforderungen an die Umsetzung:
 
 > **Kunde:** Im Seitentitel und im Logo-Text steht nur „Aram“. Bitte überall **„Aram Pflege GmbH“** bzw. im Logo „Aram Pflege“ (Seitentitel z. B. „Ambulante Pflege in Gronau – Aram Pflege GmbH“).
 
-- [ ] `frontend/app/content/site.ts` Z. 3: `name: "Aram"` wird `"Aram Pflege"`. Vorher mit `grep -rn "site.name" frontend/app` alle Verwendungen prüfen. An manchen Stellen passt `site.legalName` („Aram Pflege GmbH“) besser.
-- [ ] Logo-Text in `frontend/app/components/SiteHeader/SiteHeader.tsx` Z. 61–74 und `SiteFooter.tsx` Z. 13–14: „Aram Pflege“, Tagline darunter wie bisher.
-- [ ] `frontend/app/meta.ts`, `pageMeta`: Das Titel-Suffix „– Aram“ wird „– Aram Pflege GmbH“.
-- [ ] `frontend/app/routes/home.tsx` Z. 30–36: Der Titel wird „Ambulante Pflege in Gronau – Aram Pflege GmbH“.
-- [ ] Die Meta-Beschreibung der Startseite ist noch der Platzhalter `[[INHALT FEHLT…]]`, ebenso `routes/stelle.tsx` Z. 18. Mit vorhandenen, bestätigten Inhalten füllen (Leistungen, Einsatzgebiet). Sonst als offenen Punkt belassen. Wird für A10 gebraucht.
-- [ ] Fehlerseiten-Titel in `root.tsx` Z. 68 anpassen.
-- [ ] Schema.org (`structuredData.ts`): `name` = „Aram Pflege GmbH“, falls dort `site.name` verwendet wird.
+- [x] `frontend/app/content/site.ts` Z. 3: `name: "Aram"` wird `"Aram Pflege"`. Vorher mit `grep -rn "site.name" frontend/app` alle Verwendungen prüfen. An manchen Stellen passt `site.legalName` („Aram Pflege GmbH“) besser.
+- [x] Logo-Text in `frontend/app/components/SiteHeader/SiteHeader.tsx` Z. 61–74 und `SiteFooter.tsx` Z. 13–14: „Aram Pflege“, Tagline darunter wie bisher.
+- [x] `frontend/app/meta.ts`, `pageMeta`: Das Titel-Suffix „– Aram“ wird „– Aram Pflege GmbH“.
+- [x] `frontend/app/routes/home.tsx` Z. 30–36: Der Titel wird „Ambulante Pflege in Gronau – Aram Pflege GmbH“.
+- [x] *(Start und Kontakt erledigt, Bewerbung und Stellen mit A7)* Die Meta-Beschreibung der Startseite ist noch der Platzhalter `[[INHALT FEHLT…]]`, ebenso `routes/stelle.tsx` Z. 18. Mit vorhandenen, bestätigten Inhalten füllen (Leistungen, Einsatzgebiet). Sonst als offenen Punkt belassen. Wird für A10 gebraucht.
+- [x] Fehlerseiten-Titel in `root.tsx` Z. 68 anpassen.
+- [x] Schema.org (`structuredData.ts`): `name` = „Aram Pflege GmbH“, falls dort `site.name` verwendet wird.
 - [ ] Karriere-Überschrift „Arbeiten bei Aram“, siehe A7.
-- [ ] Mit grep nach weiteren Stellen suchen, an denen nur „Aram“ steht: `grep -rnw "Aram" frontend/app`.
-- [ ] Prüfen, ob der Header mit dem längeren Logo-Text bei 360 px, 200 % Zoom und mittlerer Breite noch passt. Siehe A12.
+- [x] Mit grep nach weiteren Stellen suchen, an denen nur „Aram“ steht: `grep -rnw "Aram" frontend/app`.
+- [x] Prüfen, ob der Header mit dem längeren Logo-Text bei 360 px, 200 % Zoom und mittlerer Breite noch passt. Siehe A12.
 
 #### A7. Karriere-Texte anpassen
 

@@ -10,7 +10,10 @@ import type { Route } from "./+types/kontakt";
 import styles from "./formPage.module.css";
 
 export const meta: Route.MetaFunction = () =>
-  pageMeta("Kontakt", "[[INHALT FEHLT: Kurzbeschreibung für Suchergebnisse]]");
+  pageMeta(
+    "Kontakt",
+    `Telefon, E-Mail und Anschrift der ${site.legalName} in ${site.region}, Bürozeiten ${site.officeHours}. Schreiben Sie uns oder vereinbaren Sie ein kostenloses Erstgespräch.`,
+  );
 
 export default function Kontakt() {
   return (

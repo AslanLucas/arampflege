@@ -54,7 +54,7 @@ describe("Home", () => {
       "Wobei wir Sie unterstützen",
       "Was passiert nach Ihrem Anruf?",
       "Wer Sie betreut",
-      "Arbeiten bei Aram",
+      "Arbeiten bei der Aram Pflege GmbH",
       "Sprechen Sie mit uns",
     ]) {
       expect(screen.getByRole("region", { name })).toBeInTheDocument();

@@ -56,7 +56,7 @@ export const servicesTeaser = {
 };
 
 export const careerTeaser = {
-  title: `Arbeiten bei ${site.name}`,
+  title: `Arbeiten bei der ${site.legalName}`,
   text: "Wir suchen Pflegefachkräfte in Vollzeit oder Teilzeit sowie Pflegehilfskräfte, Hauswirtschafts- und Betreuungskräfte in Teilzeit oder als Minijob.",
 };
 

@@ -28,10 +28,10 @@ import type { Route } from "./+types/home";
 import styles from "./home.module.css";
 
 export const meta: Route.MetaFunction = () => [
-  { title: `${site.name} – Ambulante Pflege in ${site.region}` },
+  { title: `Ambulante Pflege in ${site.region} – ${site.legalName}` },
   {
     name: "description",
-    content: "[[INHALT FEHLT: Kurzbeschreibung der Startseite für Suchergebnisse]]",
+    content: `${site.tagline} in ${site.serviceArea}: Grundpflege, Behandlungspflege, Hauswirtschaft und Betreuung zu Hause. Kostenloses Erstgespräch.`,
   },
 ];
 
@@ -64,7 +64,7 @@ export default function Home() {
               </div>
             </dl>
           </div>
-          {/* Decorative: the header already names Aram. Only on wide screens, where the space is free. */}
+          {/* Decorative: the header already shows the logo. Only on wide screens, where the space is free. */}
           <div className={styles.heroLogo} aria-hidden="true">
             <img src="/images/logo-aram-320.png" width={320} height={320} alt="" className={styles.heroLogoImage} />
           </div>

@@ -75,12 +75,20 @@
   line-height: 1.1;
 }
 
+/* On phones a smaller size leaves room for the number and menu. "Aram Pflege" stays on one line
+   from 22.5rem; below that (320 px, high zoom) it may wrap instead of running into the number. */
 .name {
   color: var(--color-brand-deep);
   font-family: var(--font-heading);
-  font-size: 1.625rem;
+  font-size: 1.3125rem;
   font-weight: var(--font-weight-heading);
   letter-spacing: var(--tracking-display);
+}
+
+@media (min-width: 22.5rem) {
+  .name {
+    white-space: nowrap;
+  }
 }
 
 .tagline {

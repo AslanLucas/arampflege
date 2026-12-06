@@ -67,7 +67,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
 
   return (
     <Container>
-      <title>{notFound ? `Seite nicht gefunden – ${site.name}` : `Fehler – ${site.name}`}</title>
+      <title>{notFound ? `Seite nicht gefunden – ${site.legalName}` : `Fehler – ${site.legalName}`}</title>
       <h1>{notFound ? "Diese Seite gibt es nicht." : "Die Seite konnte nicht geladen werden."}</h1>
       <p>
         <Link to="/">Zur Startseite</Link> oder <a href={site.phone.href}>{site.phone.display} anrufen</a>.
