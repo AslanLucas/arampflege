@@ -472,8 +472,8 @@ Der Kunde markiert diese Punkte als „kein Muss“. Zwei davon liefern den Inha
 
 > **Kunde:** „Hilfe bei einem Widerspruch gegen den Bescheid“ bitte als „Unterstützung beim Widerspruch“ formulieren (keine Rechtsberatung).
 
-- [ ] `frontend/app/content/services.ts` Z. 237, Leistungsumfang `pflegeberatung`: „Hilfe bei einem Widerspruch gegen den Bescheid“ wird **„Unterstützung beim Widerspruch“**.
-- [ ] Mit grep nach weiteren Formulierungen suchen: `grep -rni "widerspruch" frontend/app`.
+- [x] `frontend/app/content/services.ts` Z. 237, Leistungsumfang `pflegeberatung`: „Hilfe bei einem Widerspruch gegen den Bescheid“ wird **„Unterstützung beim Widerspruch“**.
+- [x] Mit grep nach weiteren Formulierungen suchen: `grep -rni "widerspruch" frontend/app`.
 
 #### A16. Großes Logo im Startbild (optional)
 

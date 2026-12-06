@@ -234,7 +234,7 @@ export const services: Service[] = [
       "Beratung von Pflegebedürftigen und Angehörigen",
       "Hilfe beim Antrag auf einen Pflegegrad",
       "Vorbereitung auf die Begutachtung durch den Medizinischen Dienst",
-      "Hilfe bei einem Widerspruch gegen den Bescheid",
+      "Unterstützung beim Widerspruch",
       "Überblick, welche Leistungen Ihnen zustehen",
       "Hilfe bei Anträgen auf Hilfsmittel",
       "Kontakt zu Sozialdiensten und Beratungsstellen",
