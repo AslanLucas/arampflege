@@ -3,6 +3,8 @@ export const site = {
   /** Wordmark next to the logo; titles and running text use legalName (client, 2026-11-30). */
   name: "Aram Pflege",
   legalName: "Aram Pflege GmbH",
+  /** Production address, for canonical URLs, link previews and the sitemap. */
+  url: "https://arampflege.de",
   tagline: "Ambulanter Pflegedienst",
   /** Short form for running text: "in Gronau und den umliegenden Gemeinden". */
   region: "Gronau",

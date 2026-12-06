@@ -19,6 +19,7 @@ export const meta: MetaFunction = ({ location }) => {
   return pageMeta(
     job.title,
     `${jobListTitle(job)}: ${job.scope} in ${job.location}. Kurzbewerbung ohne Anschreiben.`,
+    location.pathname,
   );
 };
 

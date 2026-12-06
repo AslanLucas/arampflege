@@ -7,10 +7,11 @@ import { pageMeta } from "../meta";
 import type { Route } from "./+types/barrierefreiheit";
 import styles from "./legalPage.module.css";
 
-export const meta: Route.MetaFunction = () =>
+export const meta: Route.MetaFunction = ({ location }) =>
   pageMeta(
     "Erklärung zur Barrierefreiheit",
     `Wie barrierefrei die Webseite der ${site.legalName} ist, welche Barrieren es noch gibt und wie Sie uns erreichen.`,
+    location.pathname,
   );
 
 // Self-assessment of 2026-10-23 against WCAG 2.2 AA. Keep the known barriers in sync with the

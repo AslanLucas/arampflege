@@ -15,8 +15,12 @@ import { pageMeta } from "../meta";
 import type { Route } from "./+types/ueber-uns";
 import styles from "./ueber-uns.module.css";
 
-export const meta: Route.MetaFunction = () =>
-  pageMeta("Über uns", `${site.legalName}: ambulanter Pflegedienst aus Gronau für Gronau, Epe und Umgebung.`);
+export const meta: Route.MetaFunction = ({ location }) =>
+  pageMeta(
+    "Über uns",
+    `${site.legalName}: ambulanter Pflegedienst aus Gronau für Gronau, Epe und Umgebung.`,
+    location.pathname,
+  );
 
 function Promises() {
   const ref = useReveal<HTMLUListElement>();

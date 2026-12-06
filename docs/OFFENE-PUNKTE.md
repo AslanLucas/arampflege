@@ -70,4 +70,5 @@ Format: `- [ ] Bereich – Beschreibung – Datei/Seite`
 ## Betrieb
 - [ ] Betrieb – **Blockiert den Livegang:** Wie liest der Pflegedienst eingegangene Anfragen, Bewerbungen und Lebensläufe? Lebensläufe liegen verschlüsselt auf dem Server und dürfen nicht unverschlüsselt per Mail verschickt werden. Die Benachrichtigungs-Mail enthält bewusst nur die Vorgangsnummer. Optionen: verschlüsselter Mailversand (S/MIME oder PGP) mit Inhalt oder ein geschützter Lesezugang – mit Kunde abstimmen – Backend
 - [ ] Betrieb – Empfangspostfach für Benachrichtigungen und SMTP-Zugang eines EU-Anbieters – `Smtp:*` als Umgebungsvariablen
+- [ ] Betrieb – Link-Vorschau (Open Graph) und canonical-Links zeigen auf `https://arampflege.de` (`site.url`). Dort läuft noch die Squarespace-Seite „Demnächst verfügbar“, deshalb erscheint das Vorschaubild erst nach dem Umzug der Domain. Facebook- und Instagram-Anzeigen erst danach auf arampflege.de verlinken und die Vorschau mit dem Facebook Sharing Debugger prüfen – `frontend/app/meta.ts`
 - [ ] Betrieb – Prüfung hochgeladener Dateien auf Schadsoftware (z. B. ClamAV) gewünscht? Derzeit werden nur Typ (Magic Bytes) und Größe geprüft – Backend

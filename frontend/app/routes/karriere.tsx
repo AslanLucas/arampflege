@@ -12,10 +12,11 @@ import { pageMeta } from "../meta";
 import type { Route } from "./+types/karriere";
 import styles from "./karriere.module.css";
 
-export const meta: Route.MetaFunction = () =>
+export const meta: Route.MetaFunction = ({ location }) =>
   pageMeta(
     "Karriere",
     "Stellen bei der Aram Pflege GmbH in Gronau: Pflegefachkraft, Pflegehilfskraft, Hauswirtschafts- und Betreuungskraft.",
+    location.pathname,
   );
 
 export default function Karriere() {

@@ -24,16 +24,16 @@ import {
 import { contactFormLink, firstConsultationLink } from "../content/navigation";
 import { services } from "../content/services";
 import { site } from "../content/site";
+import { pageMeta } from "../meta";
 import type { Route } from "./+types/home";
 import styles from "./home.module.css";
 
-export const meta: Route.MetaFunction = () => [
-  { title: `Ambulante Pflege in ${site.region} – ${site.legalName}` },
-  {
-    name: "description",
-    content: `${site.tagline} in ${site.serviceArea}: Grundpflege, Behandlungspflege, Hauswirtschaft und Betreuung zu Hause. Kostenloses Erstgespräch.`,
-  },
-];
+export const meta: Route.MetaFunction = ({ location }) =>
+  pageMeta(
+    `Ambulante Pflege in ${site.region}`,
+    `${site.tagline} in ${site.serviceArea}: Grundpflege, Behandlungspflege, Hauswirtschaft und Betreuung zu Hause. Kostenloses Erstgespräch.`,
+    location.pathname,
+  );
 
 const heroClips = ["/videos/pflege-1.mp4", "/videos/pflege-2.mp4", "/videos/pflege-3.mp4"];
 

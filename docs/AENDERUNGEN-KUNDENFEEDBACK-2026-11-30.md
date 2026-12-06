@@ -362,7 +362,7 @@ Titel und Aufgaben bleiben.
 
 > **Kunde:** Es fehlen die Vorschau-Angaben (Open Graph: Bild, Titel, Text). Wichtig, weil wir die Seite in Facebook- und Instagram-Anzeigen verlinken.
 
-- [ ] In `frontend/app/meta.ts` (`pageMeta`) für jede Seite ausgeben:
+- [x] In `frontend/app/meta.ts` (`pageMeta`) für jede Seite ausgeben:
   - `og:type` (`website`)
   - `og:site_name` = „Aram Pflege GmbH“
   - `og:title`, `og:description`
@@ -374,13 +374,13 @@ Titel und Aufgaben bleiben.
   - `<link rel="canonical">`
 
   Home und Fehlerseite setzen ihre Meta-Tags bisher selbst. Diese an `pageMeta` anschließen.
-- [ ] Die Produktionsdomain als Konstante in `site.ts`, z. B. `siteUrl: "https://arampflege.de"`. Alle absoluten URLs (OG, canonical, Sitemap, hreflang) bauen darauf auf.
-- [ ] **Vorschaubild:**
+- [x] Die Produktionsdomain als Konstante in `site.ts`, z. B. `siteUrl: "https://arampflege.de"`. Alle absoluten URLs (OG, canonical, Sitemap, hreflang) bauen darauf auf.
+- [x] **Vorschaubild:**
   - 1200×630 px als JPG oder PNG, unter 300 KB, in `frontend/public/images/og/`.
   - Inhalt: Logo und Firmenname auf Markenfarbe, eventuell mit Telefonnummer und „Ambulante Pflege in Gronau“.
   - Keine KI-Bilder von Menschen.
   - Optional eigene Bilder für Karriere und für die Leistungsseiten, z. B. das jeweilige Leistungsfoto aus A13 zugeschnitten.
-- [ ] `docs/DESIGN.md` Z. 43 nennt `og:image` schon als Anforderung. Abgleichen.
+- [x] `docs/DESIGN.md` Z. 43 nennt `og:image` schon als Anforderung. Abgleichen.
 - [ ] Prüfen: Facebook Sharing Debugger oder ein lokaler OG-Validator nach dem Deploy. Das macht Eulah IT, weil dabei eine externe Anfrage an Facebook geht.
 
 #### A11. robots.txt, sitemap.xml, noindex für die Vorschau-Domain

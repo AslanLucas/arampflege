@@ -40,7 +40,7 @@ Hochwertig heißt hier: **wenige Elemente, perfekt ausgeführt.** Den Unterschie
 - Einheitliche Bildformate: Hochformat 4 : 5 (oberer Bereich, Porträts), Querformat 5 : 4 und 3 : 2. Einheitliche Bildbearbeitung (gleiche Farbstimmung, natürliches Licht, keine Filter).
 - Saubere Zustände für alles Interaktive: Hover, Fokus, Aktiv, Deaktiviert, Laden und Fehler sind gestaltet, nicht dem Browser überlassen.
 - Pixelgenaue Ausrichtung: Text, Bilder und Linien beginnen auf denselben Kanten.
-- Favicon, Social-Preview-Bild (`og:image`), 404-Seite und Druckansicht (`@media print`) sind gestaltet.
+- Favicon, Social-Preview-Bild (`og:image`), 404-Seite und Druckansicht (`@media print`) sind gestaltet. Das Vorschaubild (`public/images/og/aram-pflege.jpg`, 1200 × 630) zeigt Logo, Firmenname, Einsatzgebiet und Telefonnummer, keine Personen; Quelle in `frontend/scripts/og-image.html`. Alle Seiten setzen Open Graph und canonical über `pageMeta` (`frontend/app/meta.ts`).
 
 ### Fotografie
 - Hochwertigkeit steht und fällt mit den Fotos. Empfehlung an den Kunden: **ein professionelles Shooting** mit dem echten Team im echten Alltag (Hausbesuch, Dienstfahrzeug, Büro, Teambesprechung).

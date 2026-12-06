@@ -7,10 +7,11 @@ import { StoreProvider } from "../store/StoreProvider";
 import type { Route } from "./+types/bewerben";
 import styles from "./formPage.module.css";
 
-export const meta: Route.MetaFunction = () =>
+export const meta: Route.MetaFunction = ({ location }) =>
   pageMeta(
     "Kurzbewerbung",
     `Kurzbewerbung bei der ${site.legalName} in ${site.region}: in wenigen Minuten am Smartphone, ohne Anschreiben. Ein Lebenslauf hilft, ist aber keine Pflicht.`,
+    location.pathname,
   );
 
 export default function Bewerben() {

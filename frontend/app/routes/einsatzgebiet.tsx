@@ -10,8 +10,8 @@ import styles from "./einsatzgebiet.module.css";
 
 const placeNames = site.places.map((place) => place.name).join(", ");
 
-export const meta: Route.MetaFunction = () =>
-  pageMeta("Einsatzgebiet", `Ambulante Pflege von ${site.legalName} in ${placeNames} und Umgebung.`);
+export const meta: Route.MetaFunction = ({ location }) =>
+  pageMeta("Einsatzgebiet", `Ambulante Pflege von ${site.legalName} in ${placeNames} und Umgebung.`, location.pathname);
 
 export default function Einsatzgebiet() {
   return (

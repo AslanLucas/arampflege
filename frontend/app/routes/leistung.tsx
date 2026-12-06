@@ -38,7 +38,11 @@ function serviceAt(pathname: string): Service {
 
 export const meta: Route.MetaFunction = ({ location }) => {
   const service = serviceAt(location.pathname);
-  return pageMeta(service.name, `${service.summary} Ambulante Pflege in ${site.serviceArea}.`);
+  return pageMeta(
+    service.name,
+    `${service.summary} Ambulante Pflege in ${site.serviceArea}.`,
+    location.pathname,
+  );
 };
 
 type ContentSectionProps = {

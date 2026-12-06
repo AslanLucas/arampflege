@@ -19,10 +19,11 @@ const collage = ["grundpflege", "betreuung-und-entlastung", "hauswirtschaft"]
   .map((slug) => serviceBySlug(slug))
   .filter((service): service is Service => service !== undefined);
 
-export const meta: Route.MetaFunction = () =>
+export const meta: Route.MetaFunction = ({ location }) =>
   pageMeta(
     "Leistungen",
     `Grundpflege, Behandlungspflege, Hilfe im Haushalt, Betreuung, Verhinderungspflege und Pflegeberatung in ${site.serviceArea}.`,
+    location.pathname,
   );
 
 function PayerCard({ payer, index }: { payer: Payer; index: number }) {

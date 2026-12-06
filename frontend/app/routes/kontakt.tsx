@@ -9,10 +9,11 @@ import { StoreProvider } from "../store/StoreProvider";
 import type { Route } from "./+types/kontakt";
 import styles from "./formPage.module.css";
 
-export const meta: Route.MetaFunction = () =>
+export const meta: Route.MetaFunction = ({ location }) =>
   pageMeta(
     "Kontakt",
     `Telefon, E-Mail und Anschrift der ${site.legalName} in ${site.region}, Bürozeiten ${site.officeHours}. Schreiben Sie uns oder vereinbaren Sie ein kostenloses Erstgespräch.`,
+    location.pathname,
   );
 
 export default function Kontakt() {

@@ -7,10 +7,11 @@ import { pageMeta } from "../meta";
 import type { Route } from "./+types/datenschutz";
 import styles from "./legalPage.module.css";
 
-export const meta: Route.MetaFunction = () =>
+export const meta: Route.MetaFunction = ({ location }) =>
   pageMeta(
     "Datenschutzerklärung",
     `Welche Daten die ${site.legalName} auf dieser Webseite verarbeitet, wofür und welche Rechte Sie haben.`,
+    location.pathname,
   );
 
 // Describes what the site really does (no cookies, no tracking, self-hosted assets, forms with
