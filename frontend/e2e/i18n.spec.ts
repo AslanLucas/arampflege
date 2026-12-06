@@ -87,7 +87,8 @@ test.describe("Language switcher", () => {
     await expectNoAxeViolations(page, "details[open]");
     await expectNoHorizontalScroll(page);
 
-    await page.getByRole("heading", { level: 1 }).click();
+    // On phones the list of five languages covers the heading; the footer is out of its way.
+    await page.getByRole("contentinfo").getByRole("heading").first().click();
     await expect(page.getByRole("link", { name: "English" })).toBeHidden();
   });
 
@@ -215,4 +216,93 @@ test("the English contact form sends its language and shows server errors in Eng
 
   await expect(page.getByLabel(/Phone number/)).toHaveAccessibleDescription(/using digits only/);
   expect(body).toMatchObject({ language: "en" });
+});
+
+// Dutch, Turkish and Russian drafts (phase 5): a sample of every page type, including the forms.
+const draftLanguages = [
+  { code: "nl", service: "Basiszorg (Grundpflege)" },
+  { code: "tr", service: "Temel bakım (Grundpflege)" },
+  { code: "ru", service: "Базовый уход (Grundpflege)" },
+];
+const samplePaths = ["/", "/leistungen/grundpflege", "/einsatzgebiet", "/karriere/pflegefachkraft", "/karriere/bewerben", "/kontakt"];
+
+for (const { code, service } of draftLanguages) {
+  for (const path of samplePaths) {
+    const url = `/${code}${path}`;
+    test(`${url} is in its language, accessible and kept out of search engines`, async ({ page }, testInfo) => {
+      await page.goto(url);
+
+      await expect(page.locator("html")).toHaveAttribute("lang", code);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+      await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+      await expect(page.locator("body")).not.toContainText("{de:");
+      await expectNoAxeViolations(page);
+      await expectNoHorizontalScroll(page);
+
+      if (testInfo.project.name === "desktop") {
+        // 200 % zoom on a 1280 px wide window leaves a 640 CSS px wide viewport.
+        await page.setViewportSize({ width: 640, height: 400 });
+        await expectNoHorizontalScroll(page);
+      }
+    });
+  }
+
+  test(`German care terms in ${code} text are marked as German`, async ({ page }) => {
+    await page.goto(`/${code}/leistungen/grundpflege`);
+
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(service);
+    await expect(page.getByRole("heading", { level: 1 }).locator('span[lang="de"]')).toHaveText("Grundpflege");
+  });
+
+  // The longest labels must neither wrap the desktop navigation nor push the header off small phones.
+  for (const width of [320, 360, 1152, 1280]) {
+    test(`the ${code} header fits at ${String(width)} px`, async ({ page }, testInfo) => {
+      test.skip(testInfo.project.name !== "desktop", "Sets its own width");
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(`/${code}/`);
+
+      await expectNoHorizontalScroll(page);
+      if (width >= 1152) {
+        const links = page.locator("#hauptnavigation").getByRole("link");
+        const tops = await links.evaluateAll((elements) => elements.map((element) => element.getBoundingClientRect().top));
+        expect(new Set(tops).size, "main navigation on one line").toBe(1);
+      }
+      const banner = await page.getByRole("banner").boundingBox();
+      expect(banner?.width ?? 0).toBeLessThanOrEqual(width);
+    });
+  }
+}
+
+test.describe("Language hint for a Turkish browser", () => {
+  test.use({ locale: "tr-TR" });
+
+  test("offers the Turkish page, written in Turkish", async ({ page }) => {
+    await page.goto("/leistungen");
+    const hint = page.getByRole("complementary", { name: "Dil" });
+
+    await expect(hint).toHaveAttribute("lang", "tr");
+    await expect(hint).toContainText("Bu sayfa Türkçe olarak da mevcut.");
+    await hint.getByRole("link", { name: "Türkçe sürüme geç" }).click();
+    await expect(page).toHaveURL(/\/tr\/leistungen\/?$/);
+  });
+});
+
+test("Russian pages load the self-hosted Cyrillic font, German pages do not", async ({ page }) => {
+  const fontRequests: string[] = [];
+  page.on("request", (request) => {
+    if (request.resourceType() === "font") fontRequests.push(new URL(request.url()).pathname);
+  });
+
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  expect(fontRequests.filter((path) => path.includes("cyrillic"))).toEqual([]);
+
+  await page.goto("/ru/");
+  await page.evaluate(() => document.fonts.ready);
+  expect(fontRequests).toContain("/fonts/noto-sans-cyrillic-400-normal.woff2");
+  expect(fontRequests.every((path) => path.startsWith("/fonts/"))).toBe(true);
+  const rendered = await page
+    .getByRole("heading", { level: 1 })
+    .evaluate((heading) => document.fonts.check(`700 32px "Plus Jakarta Sans"`, heading.textContent));
+  expect(rendered).toBe(true);
 });
