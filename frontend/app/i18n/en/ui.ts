@@ -7,6 +7,8 @@ export const ui = {
   header: {
     navigation: "Main navigation",
     menu: "Menu",
+    /** Label of the language switcher, followed by the current language. */
+    language: "Language",
   },
   footer: {
     contactHeading: "How to reach us",

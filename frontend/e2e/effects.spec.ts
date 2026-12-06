@@ -74,9 +74,12 @@ test.describe("Effects with motion allowed", () => {
     await page.mouse.wheel(0, 600);
 
     await expect(header).toHaveAttribute("data-scrolled", "true");
-    // Small screens show the number, wider ones the free first consultation in its place
-    const action = (page.viewportSize()?.width ?? 0) < 640 ? /anrufen$/ : firstConsultationLink.label;
-    await expect(header.getByRole("link", { name: action })).toBeInViewport();
+    // The header stays in view: small screens keep the menu button, wider ones the free first consultation
+    const action =
+      (page.viewportSize()?.width ?? 0) < 640
+        ? header.getByRole("button", { name: "Menü" })
+        : header.getByRole("link", { name: firstConsultationLink.label });
+    await expect(action).toBeInViewport();
   });
 });
 

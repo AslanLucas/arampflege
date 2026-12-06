@@ -5,9 +5,18 @@ import { localeInfo } from "./locales";
 
 describe("builtLocales", () => {
   it("builds published languages only, unless drafts are enabled", () => {
-    expect(builtLocales(false).every((locale) => localeInfo[locale].published)).toBe(true);
+    expect(
+      builtLocales(false).every((locale) => localeInfo[locale].published),
+    ).toBe(true);
     expect(builtLocales(false)[0]).toBe("de");
-    expect(builtLocales(true)).toEqual(expect.arrayContaining(builtLocales(false)));
+    expect(builtLocales(true)).toEqual(
+      expect.arrayContaining(builtLocales(false)),
+    );
+  });
+
+  it("keeps the unreviewed English draft out of a production build", () => {
+    expect(builtLocales(false)).not.toContain("en");
+    expect(builtLocales(true)).toContain("en");
   });
 });
 

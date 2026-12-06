@@ -49,6 +49,65 @@
   padding-block: var(--space-3);
 }
 
+/*
+ * With more than one language the switcher sits in the top bar (plan 2.4), next to the menu
+ * button, globe only up to 24rem. Below 22.5rem (320 px phones, high zoom) it takes the place
+ * of the number, which the mobile contact bar at the bottom shows anyway.
+ */
+.multilingual {
+  grid-template-areas:
+    "logo language"
+    "logo menu"
+    "nav nav";
+}
+
+.multilingual .phone {
+  display: none;
+}
+
+@media (min-width: 22.5rem) {
+  .multilingual {
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas:
+      "logo phone phone"
+      "logo language menu"
+      "nav nav nav";
+    column-gap: var(--space-2);
+  }
+
+  .multilingual .logo {
+    margin-inline-end: var(--space-2);
+  }
+
+  .multilingual .phone {
+    display: flex;
+  }
+}
+
+.language {
+  grid-area: language;
+  justify-self: end;
+}
+
+/* Desktop only (see the 72rem block). Above the sticky header, so its list overlays it. */
+.utility {
+  position: relative;
+  z-index: 51;
+  display: none;
+  border-bottom: var(--border-width) solid var(--color-border);
+  background-color: var(--color-bg);
+}
+
+.utilityBar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Lighter than in the header row: the bar itself frames the button */
+.utility summary {
+  border-color: transparent;
+}
+
 .logo {
   grid-area: logo;
   justify-self: start;
@@ -282,7 +341,8 @@
     font-size: 1.875rem;
   }
 
-  .phone {
+  .phone,
+  .multilingual .phone {
     display: none;
   }
 
@@ -307,6 +367,24 @@
 
   .menuButton {
     display: none;
+  }
+
+  .multilingual {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "logo nav phone";
+    column-gap: var(--space-5);
+  }
+
+  .multilingual .logo {
+    margin-inline-end: 0;
+  }
+
+  .language {
+    display: none;
+  }
+
+  .utility {
+    display: block;
   }
 
   .nav,
