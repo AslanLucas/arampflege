@@ -3,8 +3,7 @@
   "regions": ["fra1"],
   "services": {
     "frontend": {
-      "root": "frontend/",
-      "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+      "root": "frontend/"
     },
     "backend": {
       "root": "backend/",
