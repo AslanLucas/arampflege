@@ -39,4 +39,9 @@ function localeRoutes(locale: Locale): RouteConfigEntry[] {
   );
 }
 
-export default builtLocales().flatMap(localeRoutes) satisfies RouteConfig;
+export default [
+  ...builtLocales().flatMap(localeRoutes),
+  // Unknown addresses. Prerendered once as /404 and served by the host as 404.html
+  // (react-router.config.ts, scripts/not-found-page.mjs).
+  route("*", "routes/not-found.tsx"),
+] satisfies RouteConfig;

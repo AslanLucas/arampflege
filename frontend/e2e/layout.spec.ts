@@ -30,11 +30,17 @@ for (const path of pages) {
 }
 
 test("unknown pages show a 404 message with a way back", async ({ page }) => {
+  // The prerendered 404.html must hydrate without a mismatch (React error #418).
+  const pageErrors: string[] = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
   const response = await page.goto("/gibt-es-nicht");
 
   expect(response?.status()).toBe(404);
+  await expect(page).toHaveTitle("Seite nicht gefunden – Aram Pflege GmbH");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Diese Seite gibt es nicht.");
   await expect(page.getByRole("main").getByRole("link", { name: "Zur Startseite" })).toBeVisible();
+  await page.waitForLoadState("networkidle");
+  expect(pageErrors).toEqual([]);
   await expectNoAxeViolations(page);
 });
 

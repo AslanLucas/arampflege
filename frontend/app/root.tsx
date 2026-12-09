@@ -84,12 +84,23 @@ export default function App() {
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
-  const { common, errors } = useDictionary();
   const notFound = isRouteErrorResponse(error) && error.status === 404;
+  return <ErrorPage notFound={notFound}>{import.meta.env.DEV && error instanceof Error && <pre>{error.stack}</pre>}</ErrorPage>;
+}
+
+type ErrorPageProps = {
+  notFound: boolean;
+  children?: ReactNode;
+};
+
+/** Shared by the error boundary and the prerendered 404 page (routes/not-found.tsx). */
+export function ErrorPage({ notFound, children }: ErrorPageProps) {
+  const { common, errors } = useDictionary();
 
   return (
     <Container>
       <title>{`${notFound ? errors.notFoundTitle : errors.errorTitle} – ${site.legalName}`}</title>
+      <meta name="robots" content="noindex" />
       <h1>{notFound ? errors.notFoundHeading : errors.errorHeading}</h1>
       <p>
         {fillNodes(errors.help, {
@@ -97,7 +108,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
           call: <a href={site.phone.href}>{fill(common.callNumber, { phone: site.phone.display })}</a>,
         })}
       </p>
-      {import.meta.env.DEV && error instanceof Error && <pre>{error.stack}</pre>}
+      {children}
     </Container>
   );
 }

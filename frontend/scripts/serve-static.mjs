@@ -11,7 +11,8 @@ const { values } = parseArgs({
 });
 
 const root = resolve(import.meta.dirname, "../build/client");
-const spaFallback = join(root, "__spa-fallback.html");
+// Like a static host: unknown addresses get the prerendered 404 page (scripts/not-found-page.mjs).
+const notFoundPage = join(root, "404.html");
 
 const contentTypes = {
   ".html": "text/html; charset=utf-8",
@@ -99,8 +100,8 @@ createServer(async (req, res) => {
     const file = await resolveFile(pathname);
     if (file) {
       send(req, res, 200, file);
-    } else if (await isFile(spaFallback)) {
-      send(req, res, 404, spaFallback);
+    } else if (await isFile(notFoundPage)) {
+      send(req, res, 404, notFoundPage);
     } else {
       res.writeHead(404).end();
     }
