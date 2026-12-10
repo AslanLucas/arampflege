@@ -144,18 +144,18 @@ Ausgangslage im Repo:
 
 Anforderungen an die Umsetzung:
 
-- [ ] **Keine neue Abhängigkeit ohne Begründung** (`AGENTS.md` Regel 5). Prüfen, ob eine schlanke eigene Lösung reicht, z. B. ein typisiertes Wörterbuch pro Sprache, ein Sprachparameter in den Routen und ein Hook oder Context. Wenn doch eine Bibliothek nötig ist, begründen.
-- [ ] **URLs:**
+- [x] **Keine neue Abhängigkeit ohne Begründung** (`AGENTS.md` Regel 5). Prüfen, ob eine schlanke eigene Lösung reicht, z. B. ein typisiertes Wörterbuch pro Sprache, ein Sprachparameter in den Routen und ein Hook oder Context. Wenn doch eine Bibliothek nötig ist, begründen.
+- [x] **URLs:**
   - Deutsch bleibt ohne Präfix (`/`, `/leistungen/…`), damit bestehende Links weiter funktionieren.
   - Die anderen Sprachen bekommen ein Präfix: `/ru/`, `/en/`, `/nl/`, `/tr/`, `/ar/`.
   - Im Plan klären, ob die Slugs übersetzt werden oder deutsch bleiben. Empfehlung: deutsch lassen, das vereinfacht Routen, Sitemap und hreflang.
   - Alle Sprachversionen werden prerendert.
-- [ ] **`lang` und `dir`:** Auf jeder Seite `<html lang="…" dir="ltr|rtl">`. Für `ar` gilt `dir="rtl"`.
-- [ ] **hreflang:**
+- [x] **`lang` und `dir`:** Auf jeder Seite `<html lang="…" dir="ltr|rtl">`. Für `ar` gilt `dir="rtl"`.
+- [x] **hreflang:**
   - Auf jeder Seite `<link rel="alternate" hreflang="…">` für alle 6 Sprachen, dazu `x-default`, das auf Deutsch zeigt.
   - Kanonische URL pro Sprache.
   - `og:locale` und `og:locale:alternate`, siehe A10.
-- [ ] **Sprachwahl im Header:**
+- [x] **Sprachwahl im Header:**
   - Gut sichtbar, auch am Handy, also nicht nur im aufgeklappten Menü.
   - Sprachnamen als Eigennamen: Deutsch, Русский, English, Nederlands, Türkçe, العربية.
   - Keine Flaggen als einziges Merkmal.
@@ -163,32 +163,32 @@ Anforderungen an die Umsetzung:
   - Die Sprachwahl führt auf **dieselbe Seite** in der anderen Sprache.
   - Mit der Tastatur bedienbar, mit sichtbarem Fokus, die aktuelle Sprache mit `aria-current`.
   - Siehe auch A12 (Platz im Header).
-- [ ] **RTL für Arabisch:**
+- [x] **RTL für Arabisch:**
   - Layout, Menü, Raster, Pfeile, Drehkarten, Zeitleisten und Formulare spiegeln.
   - In CSS Modules auf logische Properties umstellen: `margin-inline-start`, `inset-inline-end`, `text-align: start` usw.
   - Richtungspfeile per `:dir(rtl)` oder `[dir="rtl"]` spiegeln, Symbole ohne Richtung nicht.
   - Telefonnummern, E-Mail-Adressen und Postleitzahlen bleiben LTR, z. B. mit `dir="ltr"` oder `<bdi>`.
   - Animationen prüfen: Einblenden, „Foto gleitet von seiner Seite herein“ in `ServiceShowcase`.
-- [ ] **Schriften:**
+- [x] **Schriften:**
   - Für Kyrillisch und Arabisch eine selbst gehostete, gut lesbare Schrift mit Open-Font-Lizenz ergänzen. Vorschlag: Noto Sans (Subset `cyrillic`, `cyrillic-ext`) und Noto Sans Arabic oder IBM Plex Sans Arabic.
   - Als WOFF2 mit passendem `unicode-range` in `fonts.css`, Lizenzdateien in `frontend/public/fonts/`.
   - Nur die Schriftschnitte, die wirklich gebraucht werden.
   - Preload nur auf Seiten der jeweiligen Sprache.
   - Prüfen, ob Atkinson Hyperlegible Next inzwischen ein kyrillisches Subset hat.
   - Die Typografie-Abschnitte in `docs/DESIGN.md` ergänzen.
-- [ ] **Übersetzungen:**
+- [x] **Übersetzungen:**
   - Alle Seiten vollständig übersetzen: Start, Leistungen samt Unterseiten, Einsatzgebiet, Über uns, Karriere samt Stellen, Bewerbung, Kontakt, Formulare samt Fehler- und Erfolgsmeldungen, Impressum, Datenschutz, Barrierefreiheit, 404, Seitentitel, Meta-Beschreibungen, Alt-Texte und `aria-label`s.
   - Fachbegriffe korrekt übersetzen und **beim ersten Vorkommen den deutschen Begriff in Klammern** dazuschreiben. Beispiel für Englisch: „care level (Pflegegrad)“, „long-term care insurance fund (Pflegekasse)“, „relief amount (Entlastungsbetrag)“, „respite care (Verhinderungspflege)“. Mindestens für die Begriffe aus der Tabelle in `docs/CONTENT.md`.
   - Ein Glossar pro Sprache unter `docs/` anlegen, damit Begriffe überall gleich übersetzt werden.
   - Die Regeln aus `CONTENT.md` gelten sinngemäß in jeder Sprache: Sie-Form, auf den Karriereseiten die Du-Form, kurze Sätze, keine Floskeln. Im Englischen gibt es keine Unterscheidung zwischen Sie und du. Für ru, nl und tr die passende Höflichkeitsform verwenden.
   - **Alle Übersetzungen sind Entwürfe.** In `OFFENE-PUNKTE.md` pro Sprache eintragen: „Übersetzung muss muttersprachlich und fachlich geprüft werden“. Das geht an Eulah IT und den Kunden. Platzhalter `[[INHALT FEHLT …]]` werden nicht übersetzt, sondern als Platzhalter übernommen.
-- [ ] **Rechtsseiten:** Impressum, Datenschutz und Barrierefreiheitserklärung bekommen in jeder Übersetzung oben einen kurzen Hinweis, dass die deutsche Fassung rechtlich verbindlich ist, mit Link dorthin.
-- [ ] **Sitemap und robots.txt** aus A11 um alle Sprachversionen erweitern, mit `xhtml:link`-hreflang in der Sitemap.
-- [ ] **Tests:**
+- [x] **Rechtsseiten:** Impressum, Datenschutz und Barrierefreiheitserklärung bekommen in jeder Übersetzung oben einen kurzen Hinweis, dass die deutsche Fassung rechtlich verbindlich ist, mit Link dorthin.
+- [x] **Sitemap und robots.txt** aus A11 um alle Sprachversionen erweitern, mit `xhtml:link`-hreflang in der Sitemap.
+- [x] **Tests:**
   - Vitest für Sprachumschaltung, `lang` und `dir`.
   - Playwright und axe für jede Sprache, mindestens für Startseite, eine Leistungsseite, Kontakt und Bewerbung.
   - RTL-Screenshots oder manuelle Prüfung der arabischen Version bei 360 px und Desktopbreite.
-- [ ] **Performance:** Jede Seite lädt nur das Wörterbuch ihrer Sprache. Lighthouse-Ziele wie in der DoD.
+- [ ] **Performance:** Jede Seite lädt nur das Wörterbuch ihrer Sprache. Lighthouse-Ziele wie in der DoD. Stand 2026-12-09: Jede Seite lädt nur ihr Wörterbuch. Lighthouse Performance mobil: Russisch 90–91, Arabisch 89–90 (siehe `OFFENE-PUNKTE.md`, Mehrsprachigkeit). Alle anderen Lighthouse-Ziele sind erreicht.
 
 ### Teil B: Sollte geändert werden
 
@@ -203,7 +203,7 @@ Anforderungen an die Umsetzung:
 - [x] Die Meta-Beschreibung der Startseite ist noch der Platzhalter `[[INHALT FEHLT…]]`, ebenso `routes/stelle.tsx` Z. 18. Mit vorhandenen, bestätigten Inhalten füllen (Leistungen, Einsatzgebiet). Sonst als offenen Punkt belassen. Wird für A10 gebraucht.
 - [x] Fehlerseiten-Titel in `root.tsx` Z. 68 anpassen.
 - [x] Schema.org (`structuredData.ts`): `name` = „Aram Pflege GmbH“, falls dort `site.name` verwendet wird.
-- [ ] Karriere-Überschrift „Arbeiten bei Aram“, siehe A7.
+- [x] Karriere-Überschrift „Arbeiten bei Aram“, siehe A7. Erledigt: „Arbeiten bei der Aram Pflege GmbH“.
 - [x] Mit grep nach weiteren Stellen suchen, an denen nur „Aram“ steht: `grep -rnw "Aram" frontend/app`.
 - [x] Prüfen, ob der Header mit dem längeren Logo-Text bei 360 px, 200 % Zoom und mittlerer Breite noch passt. Siehe A12.
 
@@ -520,14 +520,14 @@ Es gilt die Definition of Done aus `AGENTS.md`:
 
 Zusätzlich für diese Änderungen:
 
-- [ ] `grep -rniE "24/7|rufbereitschaft|onCallService" frontend/app` findet nichts mehr.
-- [ ] `grep -rni "kostenloses beratungsgespräch" frontend/app docs` findet nichts mehr.
-- [ ] `grep -rn "48 Stunden" frontend/app docs` findet nichts mehr.
-- [ ] Alle Seitentitel enden auf „– Aram Pflege GmbH“, das Logo zeigt „Aram Pflege“.
-- [ ] Jede Seite hat Open-Graph-Tags mit absoluter Bild-URL und einen canonical-Link.
-- [ ] `robots.txt` und `sitemap.xml` liegen im Build-Output, `vercel.json` ist gültiges JSON.
-- [ ] Alle 6 Sprachen sind prerendert. Jede Seite hat korrekte `lang`- und `dir`-Attribute und hreflang-Links. axe ist in jeder Sprache grün. Die arabische Version ist vollständig gespiegelt.
-- [ ] Die Navigation bricht zwischen 768 und 1366 px in keiner Sprache um.
-- [ ] Alle Karriere-Texte entsprechen wortgleich Abschnitt A7.
-- [ ] Die Regel-Ausnahmen aus Abschnitt 1 sind in `AGENTS.md`, `DESIGN.md` und `CONTENT.md` eingetragen.
-- [ ] `docs/OFFENE-PUNKTE.md` ist aktualisiert: Erledigtes ist entfernt, die neuen Punkte aus Abschnitt 3 und die Übersetzungsprüfung pro Sprache sind eingetragen.
+- [x] `grep -rniE "24/7|rufbereitschaft|onCallService" frontend/app` findet nichts mehr.
+- [x] `grep -rni "kostenloses beratungsgespräch" frontend/app docs` findet nichts mehr. Stand 2026-12-09: Treffer nur noch im Kundenzitat und in dieser Prüfliste.
+- [x] `grep -rn "48 Stunden" frontend/app docs` findet nichts mehr. Stand 2026-12-09: Treffer nur noch in Zitaten und als „vorher 48 Stunden“ in `OFFENE-PUNKTE.md`.
+- [x] Alle Seitentitel enden auf „– Aram Pflege GmbH“, das Logo zeigt „Aram Pflege“.
+- [x] Jede Seite hat Open-Graph-Tags mit absoluter Bild-URL und einen canonical-Link.
+- [x] `robots.txt` und `sitemap.xml` liegen im Build-Output, `vercel.json` ist gültiges JSON.
+- [x] Alle 6 Sprachen sind prerendert. Jede Seite hat korrekte `lang`- und `dir`-Attribute und hreflang-Links. axe ist in jeder Sprache grün. Die arabische Version ist vollständig gespiegelt. Stand 2026-12-09: Geprüft im Build mit `I18N_DRAFTS=1`, 114 Seiten. Die fünf Übersetzungen bleiben Entwürfe bis zur muttersprachlichen Prüfung.
+- [x] Die Navigation bricht zwischen 768 und 1366 px in keiner Sprache um.
+- [x] Alle Karriere-Texte entsprechen wortgleich Abschnitt A7.
+- [x] Die Regel-Ausnahmen aus Abschnitt 1 sind in `AGENTS.md`, `DESIGN.md` und `CONTENT.md` eingetragen.
+- [x] `docs/OFFENE-PUNKTE.md` ist aktualisiert: Erledigtes ist entfernt, die neuen Punkte aus Abschnitt 3 und die Übersetzungsprüfung pro Sprache sind eingetragen.
