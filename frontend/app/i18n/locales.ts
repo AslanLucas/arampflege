@@ -33,7 +33,7 @@ export const localeInfo: Record<Locale, LocaleInfo> = {
     dir: "ltr",
     ogLocale: "ru_RU",
     intl: "ru-RU",
-    fonts: ["/fonts/noto-sans-cyrillic-400-normal.woff2", "/fonts/noto-sans-cyrillic-500-normal.woff2"],
+    fonts: ["/fonts/noto-sans-cyrillic-wght-normal.woff2"],
     published: false,
   },
   ar: {
@@ -41,7 +41,7 @@ export const localeInfo: Record<Locale, LocaleInfo> = {
     dir: "rtl",
     ogLocale: "ar_AR",
     intl: "ar-u-nu-latn",
-    fonts: ["/fonts/noto-sans-arabic-400-normal.woff2", "/fonts/noto-sans-arabic-500-normal.woff2"],
+    fonts: ["/fonts/noto-sans-arabic-wght-normal.woff2"],
     published: false,
   },
 };

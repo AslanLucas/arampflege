@@ -265,7 +265,7 @@ test("Russian pages load the self-hosted Cyrillic font, German pages do not", as
 
   await page.goto("/ru/");
   await page.evaluate(() => document.fonts.ready);
-  expect(fontRequests).toContain("/fonts/noto-sans-cyrillic-400-normal.woff2");
+  expect(fontRequests).toContain("/fonts/noto-sans-cyrillic-wght-normal.woff2");
   expect(fontRequests.every((path) => path.startsWith("/fonts/"))).toBe(true);
   const rendered = await page
     .getByRole("heading", { level: 1 })
@@ -322,7 +322,7 @@ test.describe("Arabic, right to left", () => {
 
     await page.goto("/ar/");
     await page.evaluate(() => document.fonts.ready);
-    expect(fontRequests).toContain("/fonts/noto-sans-arabic-400-normal.woff2");
+    expect(fontRequests).toContain("/fonts/noto-sans-arabic-wght-normal.woff2");
     expect(fontRequests.every((path) => path.startsWith("/fonts/"))).toBe(true);
   });
 });

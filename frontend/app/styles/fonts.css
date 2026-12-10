@@ -4,11 +4,19 @@
  * headings, Atkinson Hyperlegible Next 400 and 600 for text. The latin-ext files only load
  * when such characters occur.
  *
- * Neither family has Cyrillic letters, so Noto Sans in the same weights stands in for them
- * (Russian pages only, by unicode-range; German pages never load these files).
- * Arabic works the same way with Noto Sans Arabic, subset to the basic Arabic block U+0600-06FF
- * (plus joiners and direction marks) with fonttools, about 21 kB per weight instead of 50 kB:
- * pyftsubset <file> --unicodes="U+0600-06FF,U+200C-200F,U+061C" --layout-features='*' --flavor=woff2
+ * Neither family has Cyrillic or Arabic letters, so Noto Sans and Noto Sans Arabic stand in for
+ * them (Russian and Arabic pages only, by unicode-range; German pages never load these files).
+ * Each is one variable file for all four weights instead of four static files: fewer requests and
+ * about half the bytes. Every weight still gets its own @font-face with the same URL (downloaded
+ * once): a face declared as "400 700" would not combine with the static Latin faces, and Latin
+ * letters on these pages would fall back to a system font. Made from the Fontsource variable packages with fonttools, cut to the
+ * weights 400-700 and the letters of the language:
+ * fonttools varLib.instancer <file> wght=400:700 -o limited.ttf
+ * pyftsubset limited.ttf --unicodes="<range>" --layout-features='*' --flavor=woff2
+ * Arabic: U+0600-0671,U+200C-200F,U+061C (joiners and direction marks included). That is the Arabic
+ * alphabet with its marks, digits and punctuation; the letters for Persian and Urdu from U+0672 on
+ * are left out, which saves a third of the file.
+ * Cyrillic: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116.
  */
 
 @font-face {
@@ -88,71 +96,64 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/noto-sans-cyrillic-400-normal.woff2") format("woff2");
+  src: url("/fonts/noto-sans-cyrillic-wght-normal.woff2") format("woff2");
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
-
 @font-face {
   font-family: "Atkinson Hyperlegible Next";
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("/fonts/noto-sans-cyrillic-600-normal.woff2") format("woff2");
+  src: url("/fonts/noto-sans-cyrillic-wght-normal.woff2") format("woff2");
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
-
 @font-face {
   font-family: "Plus Jakarta Sans";
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url("/fonts/noto-sans-cyrillic-500-normal.woff2") format("woff2");
+  src: url("/fonts/noto-sans-cyrillic-wght-normal.woff2") format("woff2");
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
-
 @font-face {
   font-family: "Plus Jakarta Sans";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("/fonts/noto-sans-cyrillic-700-normal.woff2") format("woff2");
+  src: url("/fonts/noto-sans-cyrillic-wght-normal.woff2") format("woff2");
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
-
 @font-face {
   font-family: "Atkinson Hyperlegible Next";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/noto-sans-arabic-400-normal.woff2") format("woff2");
-  unicode-range: U+0600-06FF;
+  src: url("/fonts/noto-sans-arabic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0600-0671;
 }
-
 @font-face {
   font-family: "Atkinson Hyperlegible Next";
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("/fonts/noto-sans-arabic-600-normal.woff2") format("woff2");
-  unicode-range: U+0600-06FF;
+  src: url("/fonts/noto-sans-arabic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0600-0671;
 }
-
 @font-face {
   font-family: "Plus Jakarta Sans";
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url("/fonts/noto-sans-arabic-500-normal.woff2") format("woff2");
-  unicode-range: U+0600-06FF;
+  src: url("/fonts/noto-sans-arabic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0600-0671;
 }
-
 @font-face {
   font-family: "Plus Jakarta Sans";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("/fonts/noto-sans-arabic-700-normal.woff2") format("woff2");
-  unicode-range: U+0600-06FF;
+  src: url("/fonts/noto-sans-arabic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0600-0671;
 }
 
 /*
