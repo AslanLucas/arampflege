@@ -64,6 +64,7 @@ Format: `- [ ] Bereich – Beschreibung – Datei/Seite`
 - [ ] Kontakt – Welcher Messenger für Angehörige? Vorher mit dem Datenschutzbeauftragten klären, ob er für Gesundheitsdaten zulässig ist – derzeit nirgends auf der Seite genannt; bei Bedarf in den Kontakt-Karten ergänzen
 - [x] Einsatzgebiet – Startseiten-Abschnitt „Kommen wir auch zu Ihnen?“ nennt Gronau (Westfalen) und Umgebung – `frontend/app/content/home.ts`
 - [ ] Alle Seiten – Kurzbeschreibung für Suchergebnisse (Meta-Description, max. 160 Zeichen) je Seite – `frontend/app/routes/*.tsx`
+- [ ] Inhalte – FAQ (Kundenidee 2026-11-30), z. B. „Was kostet Pflege mit Pflegegrad 2?“ und „Wie schnell können Sie anfangen?“. Nur mit vom Kunden freigegebenen Antworten; Beträge nur mit Quelle und Prüfdatum (`docs/CONTENT.md`) – noch keine Seite
 - [ ] Fotos – Team, Fahrzeuge, Büro, Einsatzgebiet; zuerst: Pflegedienstleitung im Büro, Querformat 5 : 4 (Startseite) – global
 - [ ] Fotos – Eigene Fotos je Leistung und vom Team (Büro, Team, Fahrzeug; Querformat 3 : 2, Personen nur mit schriftlicher Einwilligung); ersetzen die lizenzfreien Pexels-Fotos mit Personen (seit 2026-12-06, Kundenfeedback A13) – `frontend/public/images/leistungen/`
 - [ ] Fotos – Pflegeberatung: Soll das neue Foto (Beratung am Esstisch) auch oben auf der Seite die Lottie-Szene „Beratungsgespräch“ ersetzen? Bis zur Entscheidung von Eulah IT bleibt die Szene, das Foto erscheint nur in Karten und Übersicht – `frontend/app/routes/leistung.tsx`
@@ -78,6 +79,7 @@ Format: `- [ ] Bereich – Beschreibung – Datei/Seite`
 - [ ] Betrieb – Nach dem Umzug auf arampflege.de die Vorschau-Adresse `arampflege-467q.vercel.app` auf arampflege.de umleiten (Domain bei Vercel verbinden, Weiterleitung einrichten) – Vercel
 - [ ] Betrieb – `vercel.json`: `backend/Dockerfile.vercel` ist leer, der Backend-Dienst kann so nicht gebaut werden. Soll das Backend auf Vercel laufen oder beim EU-Hoster? Nach dem nächsten Deploy außerdem prüfen, ob unbekannte Adressen (z. B. `/gibt-es-nicht`) die 404-Seite mit Status 404 liefern; die Umleitung aller Adressen auf `/index.html` wurde am 2026-12-09 entfernt, Vercel liefert dafür `404.html` – `vercel.json`
 - [ ] Betrieb – Prüfung hochgeladener Dateien auf Schadsoftware (z. B. ClamAV) gewünscht? Derzeit werden nur Typ (Magic Bytes) und Größe geprüft – Backend
+- [ ] Betrieb – WhatsApp-Kontakt (Kundenidee 2026-11-30), sobald WhatsApp Business eingerichtet ist. Nur als normaler Link, kein eingebettetes Widget, mit Hinweis in der Datenschutzerklärung; vorher mit dem Datenschutzbeauftragten klären (siehe Messenger unter Kontakt) – Kontakt-Karten, `/datenschutz`
 
 ## Mehrsprachigkeit
 - [ ] Rechtsseiten – Impressum, Datenschutz und Barrierefreiheit erst nach der deutschen Rechtsprüfung übersetzen (Plan Mehrsprachigkeit, Phase 7). Bis dahin zeigen die anderen Sprachfassungen den deutschen Text mit Hinweis in der Seitensprache. Kunde entscheidet: Genügt das für den Livegang? – `frontend/app/components/GermanOnly/`, `frontend/app/routes/{impressum,datenschutz,barrierefreiheit}.tsx`
