@@ -226,6 +226,7 @@ Regeln:
 
 - Bis zur Vektordatei vom Kunden wird eine aufbereitete Bilddatei mit transparentem Hintergrund verwendet (`frontend/public/images/logo-aram-*.png`, Favicons in `frontend/public/`).
 - Im Header steht neben dem Bildzeichen der Schriftzug „Aram“ als Text, weil der Schriftzug im Logo bei kleiner Größe nicht lesbar ist.
+- Im Startbild steht kein zusätzliches großes Logo, weil es schon in der Kopfzeile steht (Kundenfeedback 2026-11-30, A16). Die Spalte rechts neben dem Text bleibt frei für das Video.
 
 ### Typografie
 

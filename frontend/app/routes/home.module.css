@@ -118,19 +118,6 @@
   }
 }
 
-/* Logo directly over the video, transparent background; a soft shadow keeps its edges visible */
-.heroLogo {
-  display: none;
-}
-
-.heroLogoImage {
-  display: block;
-  width: 100%;
-  height: auto;
-  /* Slightly brighter than the original, so the raspberry stays visible on the wine overlay */
-  filter: brightness(1.35) saturate(1.1) drop-shadow(0 4px 16px rgb(63 10 32 / 0.5));
-}
-
 /* Availability inside the top area, below the actions; ivory like all text over the video */
 /* Items only as wide as their text, so the gap between them stays small */
 .availabilityList {
@@ -278,15 +265,6 @@
   .heroText {
     grid-column: 1 / 9;
     gap: var(--space-5);
-  }
-
-  .heroLogo {
-    display: block;
-    grid-column: 9 / 13;
-    grid-row: 1;
-    align-self: center;
-    justify-self: end;
-    width: min(100%, 20rem);
   }
 
   .areaGrid {

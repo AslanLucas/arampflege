@@ -485,7 +485,7 @@ Der Kunde markiert diese Punkte als „kein Muss“. Zwei davon liefern den Inha
 
 > **Kunde:** Großes Logo im Startbild wirkt doppelt (steht schon oben in der Kopfzeile) – eventuell weglassen.
 
-- [ ] Nur umsetzen, wenn Eulah IT zustimmt. Der Kunde schreibt „eventuell“. Betroffen sind `frontend/app/routes/home.tsx` Z. 71–74 (`div.heroLogo`) und `home.module.css` Z. 122–132 und 283–290. Beim Entfernen prüfen, ob das Raster im Startbild ab 60rem die frei werdenden Spalten sinnvoll füllt. Nichts Neues hinzufügen, nur den Textbereich verbreitern oder zentrieren.
+- [x] Nur umsetzen, wenn Eulah IT zustimmt. Der Kunde schreibt „eventuell“. Betroffen sind `frontend/app/routes/home.tsx` Z. 71–74 (`div.heroLogo`) und `home.module.css` Z. 122–132 und 283–290. Beim Entfernen prüfen, ob das Raster im Startbild ab 60rem die frei werdenden Spalten sinnvoll füllt. Nichts Neues hinzufügen, nur den Textbereich verbreitern oder zentrieren. Erledigt 2026-12-11 mit Zustimmung von Eulah IT: Logo entfernt, der Text behält seine Spalte, rechts davon bleibt das Video frei.
 
 #### Nur als offene Punkte eintragen, nicht umsetzen
 

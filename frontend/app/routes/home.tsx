@@ -60,19 +60,6 @@ export default function Home() {
               </div>
             </dl>
           </div>
-          {/* Decorative: the header already shows the logo. Only on wide screens, where the space is free;
-              "lazy" keeps phones, where it is hidden, from loading it at all. */}
-          <div className={styles.heroLogo} aria-hidden="true">
-            <img
-              src="/images/logo-aram-320.png"
-              width={320}
-              height={320}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              className={styles.heroLogoImage}
-            />
-          </div>
         </Container>
       </div>
 
