@@ -3,6 +3,7 @@ import { createRoutesStub } from "react-router";
 import { describe, expect, it } from "vitest";
 import { site } from "../../content/site";
 import { de } from "../../i18n/de";
+import { MobileContactBar } from "../MobileContactBar/MobileContactBar";
 import { ContactPanel } from "./ContactPanel";
 
 function renderPanel() {
@@ -20,6 +21,18 @@ describe("ContactPanel", () => {
     expect(screen.getByText(site.address.street, { exact: false })).toBeInTheDocument();
   });
 
+  it("shows the WhatsApp card with a placeholder until the number exists, and links the privacy notes", () => {
+    renderPanel();
+
+    expect(screen.getByRole("heading", { name: "WhatsApp" })).toBeInTheDocument();
+    expect(screen.getByText("[[INHALT FEHLT: WhatsApp-Business-Nummer]]")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /WhatsApp an/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Hinweise zum Datenschutz bei WhatsApp" })).toHaveAttribute(
+      "href",
+      "/datenschutz#whatsapp-titel",
+    );
+  });
+
   it("shows a self-hosted map with attribution and a link to a map app", () => {
     renderPanel();
 
@@ -34,5 +47,13 @@ describe("ContactPanel", () => {
 
     const rows = within(screen.getByRole("table")).getAllByRole("rowheader").map((cell) => cell.textContent);
     expect(rows).toEqual(de.siteTexts.officeHoursByDay.map(({ days }) => days));
+  });
+
+  it("leaves WhatsApp out of the mobile contact bar until the number exists", () => {
+    const Stub = createRoutesStub([{ path: "/", Component: MobileContactBar }]);
+    render(<Stub />);
+
+    expect(screen.getByRole("complementary", { name: "Schnellkontakt" })).toHaveAttribute("data-columns", "2");
+    expect(screen.queryByRole("link", { name: "WhatsApp" })).not.toBeInTheDocument();
   });
 });

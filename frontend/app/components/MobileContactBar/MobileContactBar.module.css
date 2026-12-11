@@ -22,6 +22,18 @@
   background-color: var(--color-surface);
 }
 
+/* With WhatsApp (site.whatsapp): three equal buttons, with less inner space so the labels fit
+   from 320 px; they may wrap onto two lines */
+.bar[data-columns="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.bar[data-columns="3"] > a {
+  gap: var(--space-1);
+  padding-inline: var(--space-2);
+  font-size: var(--font-size-small);
+}
+
 /* Same breakpoint as the desktop header in SiteHeader.module.css */
 @media (min-width: 72rem) {
   .spacer,

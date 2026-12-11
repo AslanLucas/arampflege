@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
-import { site } from "../../content/site";
+import { site, whatsappHref } from "../../content/site";
 import { ArrowLink } from "../ArrowLink/ArrowLink";
-import { ClockIcon, MailIcon, MapPinIcon, PhoneIcon } from "../Icon/icons";
+import { ClockIcon, MailIcon, MapPinIcon, MessageCircleIcon, PhoneIcon } from "../Icon/icons";
+import { LocaleLink } from "../LocaleLink/LocaleLink";
 import { PostalAddress } from "../PostalAddress/PostalAddress";
 import { useDictionary } from "../../i18n/useDictionary";
 import { fill, fillNodes } from "../../i18n/format";
@@ -42,6 +43,25 @@ export function ContactPanel() {
           {site.email.display}
         </a>
         <p className={styles.cardText}>{fill(text.replyBy, { replyBy: siteTexts.replyBy })}</p>
+      </div>
+
+      <div className={styles.card}>
+        <CardTitle icon={<MessageCircleIcon size={18} />}>{text.whatsapp}</CardTitle>
+        {site.whatsapp ? (
+          <a
+            href={whatsappHref(site.whatsapp)}
+            className={styles.value}
+            aria-label={fill(text.whatsappLink, { number: site.whatsapp.display })}
+          >
+            {site.whatsapp.display}
+          </a>
+        ) : (
+          <p className={styles.value}>{text.whatsappMissing}</p>
+        )}
+        <p className={styles.cardText}>{fill(text.replyBy, { replyBy: siteTexts.replyBy })}</p>
+        <p className={styles.cardText}>
+          <LocaleLink to="/datenschutz#whatsapp-titel">{text.whatsappPrivacy}</LocaleLink>
+        </p>
       </div>
 
       <div className={styles.card}>

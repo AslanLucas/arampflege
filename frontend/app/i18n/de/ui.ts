@@ -23,6 +23,7 @@ export const ui = {
   mobileContactBar: {
     label: "Schnellkontakt",
     call: "Anrufen",
+    whatsapp: "WhatsApp",
   },
   breadcrumbs: {
     label: "Sie sind hier",
@@ -40,6 +41,11 @@ export const ui = {
     reachable: "Erreichbar {hours}",
     email: "E-Mail",
     replyBy: "Wir melden uns {replyBy}.",
+    whatsapp: "WhatsApp",
+    /** Accessible name of the WhatsApp link: the number alone would not say where it leads. */
+    whatsappLink: "Nachricht per WhatsApp an {number}",
+    whatsappMissing: "[[INHALT FEHLT: WhatsApp-Business-Nummer]]",
+    whatsappPrivacy: "Hinweise zum Datenschutz bei WhatsApp",
     address: "Adresse",
     mapAlt: "Stadtplan von Gronau mit dem Standort {street}",
     openInMaps: "In Google Maps öffnen",

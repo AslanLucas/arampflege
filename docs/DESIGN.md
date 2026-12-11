@@ -266,6 +266,7 @@ Regeln:
 ### Mobile Kontaktleiste
 - Auf Mobilgeräten eine feste Leiste unten mit „Anrufen“ und „Kostenloses Erstgespräch“
 - Verdeckt keinen Inhalt (Platz am Seitenende reservieren) und berücksichtigt `env(safe-area-inset-bottom)`
+- Sobald eine WhatsApp-Nummer eingetragen ist (`site.whatsapp`), kommt „WhatsApp“ als dritter, gleich breiter Knopf dazu, mit weniger Innenabstand und kleinerer Schrift; geprüft ab 320 px (Entscheidung 2026-12-11). Immer nur ein wa.me-Link, kein eingebettetes Widget.
 
 ### Buttons und Links
 - Drei Varianten: primär, sekundär und Textlink

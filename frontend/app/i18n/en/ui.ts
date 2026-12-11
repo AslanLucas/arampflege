@@ -22,6 +22,7 @@ export const ui = {
   mobileContactBar: {
     label: "Quick contact",
     call: "Call",
+    whatsapp: "WhatsApp",
   },
   breadcrumbs: {
     label: "You are here",
@@ -39,6 +40,11 @@ export const ui = {
     reachable: "Available {hours}",
     email: "Email",
     replyBy: "We will get back to you {replyBy}.",
+    whatsapp: "WhatsApp",
+    /** Accessible name of the WhatsApp link: the number alone would not say where it leads. */
+    whatsappLink: "WhatsApp message to {number}",
+    whatsappMissing: "[[INHALT FEHLT: WhatsApp-Business-Nummer]]",
+    whatsappPrivacy: "Privacy information on WhatsApp",
     address: "Address",
     mapAlt: "Map of Gronau showing our office at {street}",
     openInMaps: "Open in Google Maps",

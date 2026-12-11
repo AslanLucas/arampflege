@@ -25,6 +25,7 @@ const sections = [
   { id: "inhalte", title: "Schriften, Bilder, Videos und Links" },
   { id: "kontaktformular", title: "Kontaktformular" },
   { id: "telefon-email", title: "Kontakt per Telefon und E-Mail" },
+  { id: "whatsapp", title: "Kontakt per WhatsApp" },
   { id: "bewerbungen", title: "Bewerbungen" },
   { id: "spamschutz", title: "Schutz vor Missbrauch der Formulare" },
   { id: "empfaenger", title: "Empfänger und Übermittlung in Drittländer" },
@@ -203,6 +204,26 @@ export default function Datenschutz() {
             E-Mails empfangen wir über unseren E-Mail-Anbieter [[INHALT FEHLT: Name und Anschrift des E-Mail-Anbieters]],
             mit dem ein Vertrag über die Auftragsverarbeitung besteht. Wir löschen die Angaben, sobald sie für die
             Bearbeitung nicht mehr nötig sind und keine gesetzlichen Aufbewahrungsfristen entgegenstehen.
+          </p>
+        </Section>
+
+        <Section id="whatsapp">
+          <p>[[ENTWURF: Abschnitt WhatsApp vom Datenschutzbeauftragten prüfen lassen]]</p>
+          <p>
+            WhatsApp ist auf dieser Webseite nicht eingebunden. Beim Aufruf der Seite werden keine Daten an WhatsApp
+            übertragen. Erst wenn Sie auf einen WhatsApp-Link tippen, öffnet sich WhatsApp, und erst dann erhält der
+            Anbieter Daten von Ihnen. Anbieter ist die WhatsApp Ireland Limited, ein Unternehmen der Meta-Gruppe. Für die
+            Verarbeitung durch WhatsApp gelten dessen Datenschutzbestimmungen.
+          </p>
+          <p>
+            Wenn Sie uns über WhatsApp schreiben, verarbeiten wir Ihre Telefonnummer, Ihren Namen in WhatsApp und Ihre
+            Nachrichten, um Ihr Anliegen zu bearbeiten. Rechtsgrundlage ist wie bei Telefon und E-Mail Art. 6 Abs. 1
+            lit. b oder lit. f DSGVO. WhatsApp kann Daten auch in die USA übermitteln: [[INHALT FEHLT: Grundlage der
+            Übermittlung in die USA, vom Datenschutzbeauftragten zu prüfen]].
+          </p>
+          <p>
+            Bitte schicken Sie uns über WhatsApp keine Angaben zu Ihrer Gesundheit. Dafür sind Telefon und unser
+            Kontaktformular besser geeignet. Wir löschen Chats [[INHALT FEHLT: Wann werden WhatsApp-Chats gelöscht?]].
           </p>
         </Section>
 
