@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { ArrowLink } from "../components/ArrowLink/ArrowLink";
 import { Breadcrumbs } from "../components/Breadcrumbs/Breadcrumbs";
+import { Faq } from "../components/Faq/Faq";
 import { ContactPrompt } from "../components/ContactPrompt/ContactPrompt";
 import { Container } from "../components/Container/Container";
 import { Eyebrow } from "../components/Eyebrow/Eyebrow";
@@ -35,7 +36,7 @@ function PayerCard({ payer, index }: { payer: Payer; index: number }) {
 }
 
 export default function Leistungen() {
-  const { careGradeSteps, navigation, pages, payers, services } = useDictionary();
+  const { careGradeSteps, faq, navigation, pages, payers, services } = useDictionary();
   const text = pages.services;
   const collage = collageSlugs
     .map((slug) => serviceBySlug(services, slug))
@@ -87,6 +88,12 @@ export default function Leistungen() {
           <p className={styles.action}>
             <ArrowLink to={navigation.contactForm.to}>{navigation.contactForm.label}</ArrowLink>
           </p>
+        </section>
+
+        <section id="fragen" aria-labelledby="fragen-titel" className={styles.block}>
+          <h2 id="fragen-titel">{faq.title}</h2>
+          <p className={styles.intro}>{rich(faq.intro)}</p>
+          <Faq items={faq.items} sourceLabel={faq.sourceLabel} />
         </section>
 
         <div className={styles.prompt}>

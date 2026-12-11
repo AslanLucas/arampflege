@@ -1,6 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { expectNoAxeViolations, expectNoHorizontalScroll, tabTo } from "./helpers";
 
+// The language switcher's button; the FAQ in <main> also uses <details>.
+const languageSummary = "summary:not(main summary):visible";
+
 // Playwright builds with I18N_DRAFTS=1, so the draft pages exist here. Every page in every
 // language (axe, scrolling, keyboard, header widths) is checked in languages.spec.ts.
 
@@ -52,7 +55,7 @@ test("German legal pages have no language note", async ({ page }) => {
 test.describe("Language switcher", () => {
   test("switches to the same page in another language with the keyboard only", async ({ page }) => {
     await page.goto("/leistungen/grundpflege");
-    const summary = page.locator("summary:visible");
+    const summary = page.locator(languageSummary);
     // The visible text is part of the name: "DE" on phones, the globe only from 360 to 431 px
     // (so the phone number and the logo fit), the full name from 640 px.
     const width = page.viewportSize()?.width ?? 0;
@@ -84,7 +87,7 @@ test.describe("Language switcher", () => {
 
   test("closes when clicking elsewhere and has no axe violations when open", async ({ page }) => {
     await page.goto("/");
-    const summary = page.locator("summary:visible");
+    const summary = page.locator(languageSummary);
 
     await summary.click();
     await expect(page.getByRole("link", { name: "English" })).toBeVisible();
@@ -106,7 +109,7 @@ test.describe("Language switcher", () => {
     const page = await context.newPage();
     await page.goto("/kontakt");
 
-    await page.locator("summary:visible").click();
+    await page.locator(languageSummary).click();
     await page.getByRole("link", { name: "English" }).click();
     await expect(page).toHaveURL(/\/en\/kontakt\/?$/);
     await expect(page.locator("html")).toHaveAttribute("lang", "en");

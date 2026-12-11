@@ -279,6 +279,11 @@ Regeln:
 - So wenige Felder wie möglich. Eine Kontaktanfrage braucht Name, Telefon oder E-Mail und eine kurze Nachricht.
 - Erfolgsmeldung mit nächstem Schritt: „Wir rufen Sie innerhalb eines Werktags zurück.“ (nur wenn der Kunde das bestätigt hat)
 
+### Häufige Fragen (Entscheidung 2026-12-11)
+- Auf der Startseite und auf `/leistungen` dieselbe Liste (`components/Faq`), Texte in `i18n/<sprache>/faq.ts`.
+- Native `<details>`-Elemente: geschlossen, eine Linie zwischen den Fragen, Pfeil rechts, keine Karten. Öffnen per Klick, Enter oder Leertaste, auch ohne JavaScript. Die Antworten stehen im HTML.
+- Nennt eine Antwort einen Betrag oder eine Regel, steht die Quelle mit Stand darunter.
+
 ### Fokus
 - Sichtbarer Fokusrahmen: `outline: 3px solid var(--color-focus); outline-offset: 2px;`
 - Niemals `outline: none` ohne gleichwertigen Ersatz
@@ -289,8 +294,8 @@ Regeln:
 
 | Seite | Kerninhalt |
 |-------|------------|
-| Start | Oberer Bereich: ein Satz, was der Dienst macht und wo, dazu Telefon und kostenloses Erstgespräch. Danach Leistungen als verlinkte Liste, Ablauf der Versorgung, Team-Ausschnitt mit echtem Foto, Karriere-Hinweis, Kontakt. |
-| Leistungen | Eine Übersicht und eine Unterseite je Leistung. Jede Unterseite beantwortet: Für wen? Was genau? Wer bezahlt? Wie beantrage ich das? |
+| Start | Oberer Bereich: ein Satz, was der Dienst macht und wo, dazu Telefon und kostenloses Erstgespräch. Danach Leistungen als verlinkte Liste, Ablauf der Versorgung, Häufige Fragen, Team-Ausschnitt mit echtem Foto, Karriere-Hinweis, Kontakt. |
+| Leistungen | Eine Übersicht und eine Unterseite je Leistung. Jede Unterseite beantwortet: Für wen? Was genau? Wer bezahlt? Wie beantrage ich das? Die Übersicht endet mit den Häufigen Fragen. |
 | Einsatzgebiet | Liste der Orte und Postleitzahlen, statisches Kartenbild ohne Google-Maps-Einbettung |
 | Über uns | Geschichte, Team mit Namen und Funktion, Pflegedienstleitung |
 | Karriere | Stellenanzeigen und Kurzbewerbung ohne Anschreiben, mobil in unter zwei Minuten ausfüllbar |

@@ -4,6 +4,7 @@ import { ArrowLink } from "../components/ArrowLink/ArrowLink";
 import { ButtonLink } from "../components/ButtonLink/ButtonLink";
 import { Container } from "../components/Container/Container";
 import { Eyebrow } from "../components/Eyebrow/Eyebrow";
+import { Faq } from "../components/Faq/Faq";
 import { HeroVideo } from "../components/HeroVideo/HeroVideo";
 import { ArrowRightIcon, PhoneIcon } from "../components/Icon/icons";
 import { PhotoPlaceholder } from "../components/PhotoPlaceholder/PhotoPlaceholder";
@@ -28,7 +29,7 @@ export const meta: Route.MetaFunction = (args) => {
 const heroClips = ["/videos/pflege-1.mp4", "/videos/pflege-2.mp4", "/videos/pflege-3.mp4"];
 
 export default function Home() {
-  const { common, home, navigation, pages, services, siteTexts } = useDictionary();
+  const { common, faq, home, navigation, pages, services, siteTexts } = useDictionary();
   const { areaTeaser, careerTeaser, careProcess, contactTeaser, hero, servicesTeaser, teamTeaser } = home;
   const { contactForm, firstConsultation } = navigation;
   const text = pages.home;
@@ -101,6 +102,10 @@ export default function Home() {
         <p className={styles.sectionAction}>
           <ButtonLink to={firstConsultation.to}>{firstConsultation.label}</ButtonLink>
         </p>
+      </Section>
+
+      <Section id="fragen" title={faq.title} intro={<p>{rich(faq.intro)}</p>}>
+        <Faq items={faq.items} sourceLabel={faq.sourceLabel} />
       </Section>
 
       <Section id="team" title={teamTeaser.title} className={styles.teamGrid}>

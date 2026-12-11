@@ -489,7 +489,7 @@ Der Kunde markiert diese Punkte als „kein Muss“. Zwei davon liefern den Inha
 
 #### Nur als offene Punkte eintragen, nicht umsetzen
 
-- [x] **FAQ**, z. B. „Was kostet Pflege mit Pflegegrad 2?“ und „Wie schnell können Sie anfangen?“. Braucht vom Kunden freigegebene Antworten. Beträge nur mit Quelle und Prüfdatum (`CONTENT.md` Z. 70). Nicht erfinden. In `OFFENE-PUNKTE.md` unter „Inhalte“.
+- [x] **FAQ**, z. B. „Was kostet Pflege mit Pflegegrad 2?“ und „Wie schnell können Sie anfangen?“. Braucht vom Kunden freigegebene Antworten. Beträge nur mit Quelle und Prüfdatum (`CONTENT.md` Z. 70). Nicht erfinden. In `OFFENE-PUNKTE.md` unter „Inhalte“. Stand 2026-12-11: Auf Wunsch von Eulah IT doch umgesetzt, auf der Startseite und auf `/leistungen`, mit neun Fragen in allen sechs Sprachen. Freigabe der Antworten durch den Kunden offen (`OFFENE-PUNKTE.md`).
 - [x] **WhatsApp-Kontakt**, sobald WhatsApp Business eingerichtet ist. Datenschutz beachten: kein eingebettetes Widget, nur ein normaler Link, Hinweis in der Datenschutzerklärung. In `OFFENE-PUNKTE.md` unter „Betrieb“.
 
 ---

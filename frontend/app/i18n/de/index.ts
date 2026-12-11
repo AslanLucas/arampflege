@@ -6,6 +6,7 @@
 import { site } from "../../content/site";
 import { about } from "./about";
 import { careersIntro, employerPromises, qualificationOptions } from "./careers";
+import { faq } from "./faq";
 import { forms } from "./forms";
 import { areaTeaser, careerTeaser, careProcess, contactTeaser, hero, servicesTeaser, teamTeaser } from "./home";
 import { jobs } from "./jobs";
@@ -47,6 +48,7 @@ export const de = {
   services,
   payers,
   careGradeSteps,
+  faq,
   pages,
   forms,
 };

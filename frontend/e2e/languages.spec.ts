@@ -10,6 +10,9 @@ import { ru } from "../app/i18n/ru";
 import { tr } from "../app/i18n/tr";
 import { expectNoAxeViolations, expectNoHorizontalScroll, isCompact, tabTo } from "./helpers";
 
+// The language switcher's button; the FAQ in <main> also uses <details>.
+const languageSummary = "summary:not(main summary):visible";
+
 // Phase 8 of docs/PLAN-MEHRSPRACHIGKEIT.md: every page in every language, the keyboard paths per
 // language and the header across the widths where it changes. Playwright builds with
 // I18N_DRAFTS=1, so the draft languages exist here. Texts come from the dictionaries, so the
@@ -102,7 +105,7 @@ for (const [code, dictionary] of languages) {
 
     test("switches back to German", async ({ page }) => {
       await page.goto(localized(code, "/leistungen/grundpflege"));
-      const summary = page.locator("summary:visible");
+      const summary = page.locator(languageSummary);
       const german = page.getByRole("link", { name: "Deutsch", exact: true });
 
       await tabTo(page, () => summary.evaluate((element) => element === document.activeElement));

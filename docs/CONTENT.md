@@ -71,6 +71,8 @@ Fachbegriffe werden korrekt verwendet und beim ersten Vorkommen auf einer Seite 
 
 Gesetzliche Beträge und Regelungen ändern sich regelmäßig. Sie werden **nur** mit Quelle und Prüfdatum veröffentlicht, das der Kunde freigegeben hat.
 
+Ausnahme (Entscheidung 2026-12-11, auf Wunsch von Eulah IT zur Kundenfrage „Was kostet Pflege mit Pflegegrad 2?“): Die Häufigen Fragen (`frontend/app/i18n/<sprache>/faq.ts`) nennen die Pflegesachleistung für Pflegegrad 2 (796 Euro im Monat) mit Quelle und Stand des Bundesgesundheitsministeriums. Die Freigabe durch den Kunden steht noch aus (`docs/OFFENE-PUNKTE.md`). Ändert sich der Betrag, wird er dort und in allen Sprachen angepasst. Sonst bleibt es dabei: keine Beträge.
+
 ### In Übersetzungen (Entscheidung 2026-12-06)
 
 - Hinter dem übersetzten Fachbegriff steht der deutsche in Klammern, wie er auf Bescheiden steht: „care level ({de:Pflegegrad})“. Die Markierung `{de:…}` sorgt für `lang="de"`. Die Begriffe je Sprache stehen im Glossar `docs/glossar/<sprache>.md`.
