@@ -15,7 +15,6 @@ export function MobileContactBar() {
       <aside
         aria-label={ui.mobileContactBar.label}
         className={styles.bar}
-        data-columns={site.whatsapp ? 3 : 2}
       >
         <ButtonLink to={site.phone.href} variant="primary">
           <PhoneIcon />
@@ -24,12 +23,11 @@ export function MobileContactBar() {
         <ButtonLink to={firstConsultation.to} variant="secondary">
           {firstConsultation.label}
         </ButtonLink>
-        {site.whatsapp && (
-          <ButtonLink to={whatsappHref(site.whatsapp)} variant="secondary">
-            <MessageCircleIcon />
-            {ui.mobileContactBar.whatsapp}
-          </ButtonLink>
-        )}
+        {/* Without a number yet, the button leads to the WhatsApp card on /kontakt, which names what is missing */}
+        <ButtonLink to={site.whatsapp ? whatsappHref(site.whatsapp) : "/kontakt#whatsapp"} variant="secondary">
+          <MessageCircleIcon />
+          {ui.mobileContactBar.whatsapp}
+        </ButtonLink>
       </aside>
     </>
   );

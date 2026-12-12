@@ -26,11 +26,9 @@ describe("WhatsApp with a number", () => {
     expect(screen.queryByText(/INHALT FEHLT: WhatsApp/)).not.toBeInTheDocument();
   });
 
-  it("adds a WhatsApp button to the mobile contact bar", () => {
+  it("links the WhatsApp button in the mobile contact bar to the number", () => {
     renderWith(MobileContactBar);
 
-    const bar = screen.getByRole("complementary", { name: "Schnellkontakt" });
-    expect(bar).toHaveAttribute("data-columns", "3");
     expect(screen.getByRole("link", { name: "WhatsApp" })).toHaveAttribute("href", "https://wa.me/4915112345678");
   });
 });

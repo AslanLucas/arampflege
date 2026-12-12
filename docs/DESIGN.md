@@ -264,9 +264,9 @@ Regeln:
 - In Übersetzungen stehen deutsche Fachbegriffe in Klammern dahinter, mit `lang="de"` (`docs/glossar/`).
 
 ### Mobile Kontaktleiste
-- Auf Mobilgeräten eine feste Leiste unten mit „Anrufen“ und „Kostenloses Erstgespräch“
+- Auf Mobilgeräten eine feste Leiste unten mit drei gleich breiten Knöpfen: „Anrufen“, „Kostenloses Erstgespräch“ und „WhatsApp“ (Entscheidung 2026-12-12), mit weniger Innenabstand und kleinerer Schrift (16 px); unter 360 px rücken die Knöpfe enger zusammen und „WhatsApp“ steht ohne Symbol. Geprüft ab 320 px, keine Beschriftung läuft über (`e2e/layout.spec.ts`).
+- „WhatsApp“ ist immer nur ein wa.me-Link, kein eingebettetes Widget. Solange keine Nummer eingetragen ist (`site.whatsapp`), führt der Knopf zur WhatsApp-Karte auf `/kontakt#whatsapp`, die den fehlenden Inhalt benennt.
 - Verdeckt keinen Inhalt (Platz am Seitenende reservieren) und berücksichtigt `env(safe-area-inset-bottom)`
-- Sobald eine WhatsApp-Nummer eingetragen ist (`site.whatsapp`), kommt „WhatsApp“ als dritter, gleich breiter Knopf dazu, mit weniger Innenabstand und kleinerer Schrift; geprüft ab 320 px (Entscheidung 2026-12-11). Immer nur ein wa.me-Link, kein eingebettetes Widget.
 
 ### Buttons und Links
 - Drei Varianten: primär, sekundär und Textlink

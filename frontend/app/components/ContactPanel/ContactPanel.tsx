@@ -45,7 +45,8 @@ export function ContactPanel() {
         <p className={styles.cardText}>{fill(text.replyBy, { replyBy: siteTexts.replyBy })}</p>
       </div>
 
-      <div className={styles.card}>
+      {/* Target of the WhatsApp button in the mobile contact bar while no number is set */}
+      <div className={styles.card} id="whatsapp" tabIndex={-1}>
         <CardTitle icon={<MessageCircleIcon size={18} />}>{text.whatsapp}</CardTitle>
         {site.whatsapp ? (
           <a

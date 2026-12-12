@@ -147,7 +147,7 @@ test.describe("Header", () => {
 });
 
 test.describe("Mobile contact bar", () => {
-  test("offers a call and the free first consultation on small screens without covering the page end", async ({ page }) => {
+  test("offers a call, the free first consultation and WhatsApp on small screens without covering the page end", async ({ page }) => {
     test.skip(!isCompact(page), "Contact bar exists below 1152 px only");
     await page.goto("/");
     const bar = page.getByRole("complementary", { name: "Schnellkontakt" });
@@ -157,6 +157,9 @@ test.describe("Mobile contact bar", () => {
       "href",
       firstConsultationLink.to,
     );
+    for (const link of await bar.getByRole("link").all()) {
+      expect(await link.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+    }
 
     await page.evaluate(() => {
       window.scrollTo(0, document.documentElement.scrollHeight);
@@ -165,6 +168,16 @@ test.describe("Mobile contact bar", () => {
     const linkBox = await lastFooterLink.boundingBox();
     const barBox = await bar.boundingBox();
     expect(linkBox && barBox && linkBox.y + linkBox.height <= barBox.y).toBe(true);
+  });
+
+  test("leads to the WhatsApp card while no number is set", async ({ page }) => {
+    test.skip(!isCompact(page), "Contact bar exists below 1152 px only");
+    await page.goto("/");
+
+    await page.getByRole("complementary", { name: "Schnellkontakt" }).getByRole("link", { name: "WhatsApp" }).click();
+
+    await expect(page).toHaveURL(/\/kontakt#whatsapp$/);
+    await expect(page.locator("#whatsapp")).toBeInViewport();
   });
 
   test("is hidden on wide screens", async ({ page }) => {

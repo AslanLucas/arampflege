@@ -49,11 +49,10 @@ describe("ContactPanel", () => {
     expect(rows).toEqual(de.siteTexts.officeHoursByDay.map(({ days }) => days));
   });
 
-  it("leaves WhatsApp out of the mobile contact bar until the number exists", () => {
+  it("points the mobile WhatsApp button to the WhatsApp card until the number exists", () => {
     const Stub = createRoutesStub([{ path: "/", Component: MobileContactBar }]);
     render(<Stub />);
 
-    expect(screen.getByRole("complementary", { name: "Schnellkontakt" })).toHaveAttribute("data-columns", "2");
-    expect(screen.queryByRole("link", { name: "WhatsApp" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "WhatsApp" })).toHaveAttribute("href", "/kontakt#whatsapp");
   });
 });
