@@ -31,13 +31,11 @@
   transform: none;
 }
 
+/* Below the two-column layout the photo rises instead: sliding in from the side would push it past
+   the screen edge and cause horizontal scrolling until it is revealed */
 .item[data-reveal="hidden"] .media {
   opacity: 0;
-  transform: translateX(calc(-2.5rem * var(--dir)));
-}
-
-.item:nth-child(even)[data-reveal="hidden"] .media {
-  transform: translateX(calc(2.5rem * var(--dir)));
+  transform: translateY(1.5rem);
 }
 
 .body {
@@ -182,5 +180,13 @@
   .item:nth-child(even) .body {
     grid-column: 1 / 6;
     grid-row: 1;
+  }
+
+  .item[data-reveal="hidden"] .media {
+    transform: translateX(calc(-2.5rem * var(--dir)));
+  }
+
+  .item:nth-child(even)[data-reveal="hidden"] .media {
+    transform: translateX(calc(2.5rem * var(--dir)));
   }
 }
