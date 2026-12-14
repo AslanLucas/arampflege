@@ -50,9 +50,9 @@
 }
 
 /*
- * With more than one language the switcher sits in the top bar (plan 2.4), next to the menu
- * button, globe only up to 27rem. Below 22.5rem (320 px phones, high zoom) it takes the place
- * of the number, which the mobile contact bar at the bottom shows anyway.
+ * With more than one language the switcher takes the place of the number on phones, above the
+ * menu button (customer wish 2026-12-14); calling stays one tap away in the mobile contact bar.
+ * From 40rem the consultation button takes the top row and the switcher sits next to the menu.
  */
 .multilingual {
   grid-template-areas:
@@ -65,7 +65,7 @@
   display: none;
 }
 
-@media (min-width: 22.5rem) {
+@media (min-width: 40rem) {
   .multilingual {
     grid-template-columns: 1fr auto auto;
     grid-template-areas:
@@ -77,10 +77,6 @@
 
   .multilingual .logo {
     margin-inline-end: var(--space-2);
-  }
-
-  .multilingual .phone {
-    display: flex;
   }
 }
 
@@ -150,23 +146,6 @@
 @media (min-width: 22.5rem) {
   .name {
     white-space: nowrap;
-  }
-}
-
-/* With the language switcher, phones from 360 to 431 px are tight: a smaller mark, and the name
-   may wrap rather than run into the switcher (as below 360 px). */
-@media (min-width: 22.5rem) and (max-width: 26.99rem) {
-  .multilingual .logo {
-    gap: var(--space-2);
-  }
-
-  .multilingual .logoMark {
-    width: 2.5rem;
-    height: 2.5rem;
-  }
-
-  .multilingual .name {
-    white-space: normal;
   }
 }
 
@@ -363,8 +342,7 @@
     font-size: 1.875rem;
   }
 
-  .phone,
-  .multilingual .phone {
+  .phone {
     display: none;
   }
 

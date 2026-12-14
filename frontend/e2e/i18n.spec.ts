@@ -56,11 +56,9 @@ test.describe("Language switcher", () => {
   test("switches to the same page in another language with the keyboard only", async ({ page }) => {
     await page.goto("/leistungen/grundpflege");
     const summary = page.locator(languageSummary);
-    // The visible text is part of the name: "DE" on phones, the globe only from 360 to 431 px
-    // (so the phone number and the logo fit), the full name from 640 px.
+    // The visible text is part of the name: "DE" on phones, the full name from 640 px.
     const width = page.viewportSize()?.width ?? 0;
-    const showsCode = width < 640 && (width < 360 || width >= 432);
-    await expect(summary).toHaveAccessibleName(showsCode ? "Sprache: DE" : "Sprache: Deutsch");
+    await expect(summary).toHaveAccessibleName(width < 640 ? "Sprache: DE" : "Sprache: Deutsch");
 
     await tabTo(page, () => summary.evaluate((element) => element === document.activeElement));
     await page.keyboard.press("Enter");

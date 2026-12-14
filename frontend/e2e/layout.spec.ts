@@ -45,7 +45,9 @@ test("unknown pages show a 404 message with a way back", async ({ page }) => {
 });
 
 test.describe("Header", () => {
-  test("shows the phone number on small screens and the free first consultation on wider ones", async ({ page }) => {
+  test("shows the phone number or the language switcher on small screens and the consultation on wider ones", async ({
+    page,
+  }) => {
     await page.goto("/");
 
     const banner = page.getByRole("banner");
@@ -53,10 +55,14 @@ test.describe("Header", () => {
     const consult = banner.getByRole("link", { name: firstConsultationLink.label });
     const width = page.viewportSize()?.width ?? 0;
     const multilingual = (await banner.locator("details").count()) > 0;
-    if (multilingual && width < 360) {
-      // The narrowest phones need the room for the language switcher; the number stays in the
-      // contact bar at the bottom (docs/PLAN-MEHRSPRACHIGKEIT.md, 2.4).
+    if (multilingual && width < 640) {
+      // On phones the language switcher takes the place of the number, above the menu button
+      // (customer wish 2026-12-14); calling stays in the contact bar at the bottom.
       await expect(phone).toBeHidden();
+      const switcher = banner.locator("summary:visible");
+      const menu = banner.getByRole("button", { name: /Menü/ });
+      const [switcherBox, menuBox] = await Promise.all([switcher.boundingBox(), menu.boundingBox()]);
+      expect(switcherBox && menuBox && switcherBox.y + switcherBox.height <= menuBox.y).toBe(true);
       await expect(
         page.getByRole("complementary", { name: "Schnellkontakt" }).getByRole("link", { name: "Anrufen" }),
       ).toBeInViewport();

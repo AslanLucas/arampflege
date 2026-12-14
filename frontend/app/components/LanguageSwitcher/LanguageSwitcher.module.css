@@ -38,25 +38,6 @@
   display: none;
 }
 
-/* Phones from 360 to 431 px: the header bar keeps the phone number (docs/DESIGN.md, Header),
-   so the button shows the globe only; the name stays in the accessible name. Below 432 px the
-   code would push the logo text into the button. Keep in sync with SiteHeader.module.css. */
-@media (min-width: 22.5rem) and (max-width: 26.99rem) {
-  .code {
-    display: none;
-  }
-
-  .name {
-    display: inline;
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-}
-
 @media (min-width: 40rem) {
   .code {
     display: none;

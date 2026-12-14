@@ -253,13 +253,13 @@ Regeln:
 ## Komponentenregeln
 
 ### Header
-- Logo links. Die **Telefonnummer ist immer sichtbar** als `tel:`-Link, auch auf Mobilgeräten (unter 360 px mit Sprachwahl in der Kontaktleiste unten, siehe Sprachwahl).
+- Logo links. Die **Telefonnummer ist immer erreichbar** als `tel:`-Link. Ausnahme (Entscheidung 2026-12-14, Wunsch des Kunden): Auf Handys (unter 640 px) steht bei mehreren Sprachen oben rechts die Sprachwahl statt der Nummer; angerufen wird dort über „Anrufen“ in der Kontaktleiste unten. Mit nur einer Sprache bleibt die Nummer oben.
 - Höchstens sechs Navigationspunkte. Mobil gibt es ein Menü mit echtem `<button>`, `aria-expanded` und Fokus-Management.
 
 ### Sprachwahl (Entscheidung 2026-12-06)
 - Erscheint nur, wenn der Build mehr als eine Sprache hat (`LanguageSwitcher`). Ein `<details>`-Element, funktioniert also ohne JavaScript; mit JavaScript schließen Escape (Fokus zurück auf den Knopf), ein Klick daneben und jeder Seitenwechsel die Liste.
 - Weltkugel und Kürzel („DE“), ab 640 px der Name („Deutsch“). Keine Flaggen. Jeder Eintrag steht in seiner eigenen Sprache mit `lang`, `hreflang` und bei Arabisch `dir="rtl"`, führt auf dieselbe Seite in der anderen Sprache; die aktuelle ist mit `aria-current`, Haken und Linie markiert.
-- **Mobil** in der oberen Leiste neben dem Menü-Knopf. Von 360 bis 431 px nur die Weltkugel und ein kleineres Logo (2,5 rem), der Name darf umbrechen; sonst stößt der Logo-Text an die Sprachwahl (geprüft in allen sechs Sprachen, `e2e/languages.spec.ts`). Unter 360 px (320-px-Geräte, starke Vergrößerung) nimmt die Sprachwahl den Platz der Nummer ein; die Nummer steht dann in der Kontaktleiste unten.
+- **Mobil (unter 640 px)** oben rechts an der Stelle der Telefonnummer, darüber nichts, darunter der Menü-Knopf, mit Weltkugel und Kürzel (Entscheidung 2026-12-14, Wunsch des Kunden). Logo-Text und Knöpfe berühren sich in keiner der sechs Sprachen (`e2e/languages.spec.ts`). Von 640 bis 1151 px oben „Beratungsgespräch“, darunter Sprachwahl und Menü nebeneinander.
 - **Ab 1152 px** in einer schmalen Leiste über dem Header, rechtsbündig. In der Header-Zeile ist neben Logo, fünf Links und „Beratungsgespräch“ kein Platz, auch nicht für längere Sprachen.
 - In Übersetzungen stehen deutsche Fachbegriffe in Klammern dahinter, mit `lang="de"` (`docs/glossar/`).
 
