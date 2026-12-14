@@ -22,11 +22,12 @@ export type LocaleData = {
 const dictionaries: Partial<Record<Locale, Dictionary>> = { de, en, nl, tr, ru, ar };
 
 /**
- * Unreviewed translations ("drafts") get pages only when the build runs with I18N_DRAFTS=1:
- * always in `npm run dev`, on a preview deployment if set there. They are marked noindex.
+ * Unreviewed translations ("drafts") get pages only when the build runs with I18N_DRAFTS=1 (always in
+ * `npm run dev`) or on Vercel, which sets VERCEL=1 while building. Vercel only hosts the preview: the live
+ * site needs an EU host (docs/OFFENE-PUNKTE.md), where drafts stay off. Draft pages are marked noindex.
  */
-export function draftsEnabled(): boolean {
-  return process.env.I18N_DRAFTS === "1";
+export function draftsEnabled(env: Record<string, string | undefined> = process.env): boolean {
+  return env.I18N_DRAFTS === "1" || env.VERCEL === "1";
 }
 
 /** Languages that get pages in this build: published ones, plus drafts if enabled. */

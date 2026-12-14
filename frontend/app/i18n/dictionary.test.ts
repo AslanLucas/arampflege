@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { builtLocales, localeData } from "./dictionary";
+import { builtLocales, draftsEnabled, localeData } from "./dictionary";
 import { localeInfo } from "./locales";
 
 describe("builtLocales", () => {
@@ -13,6 +13,15 @@ describe("builtLocales", () => {
   it("keeps the unreviewed English draft out of a production build", () => {
     expect(builtLocales(false)).not.toContain("en");
     expect(builtLocales(true)).toContain("en");
+  });
+});
+
+describe("draftsEnabled", () => {
+  it("turns drafts on with I18N_DRAFTS=1 or on a Vercel preview build, and off otherwise", () => {
+    expect(draftsEnabled({ I18N_DRAFTS: "1" })).toBe(true);
+    expect(draftsEnabled({ VERCEL: "1" })).toBe(true);
+    expect(draftsEnabled({})).toBe(false);
+    expect(draftsEnabled({ I18N_DRAFTS: "0" })).toBe(false);
   });
 });
 
