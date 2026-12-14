@@ -212,7 +212,7 @@ export const services: Service[] = [
     costs: {
       text: [
         "Касса по уходу ({de:Pflegekasse}) оплачивает консультационный визит для получателей пособия по уходу. Как часто он нужен, зависит от степени ухода. Если визит не подтверждён, касса может сократить пособие.",
-        "[[INHALT FEHLT: Ist die übrige Beratung, zum Beispiel beim Antrag auf einen Pflegegrad, bei Aram kostenlos?]]",
+        "[[INHALT FEHLT: Wer bezahlt die übrige Beratung bei Aram, zum Beispiel beim Antrag auf einen Pflegegrad?]]",
       ],
       source: "§ 37 абз. 3 SGB XI",
       checkedOn: null,

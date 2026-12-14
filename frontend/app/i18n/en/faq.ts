@@ -18,7 +18,7 @@ export const faq = {
       question: "How soon can you start?",
       answer: [
         "Call us or write to us. We reply to messages by the next working day at the latest.",
-        "[[INHALT FEHLT: Wie schnell kann Aram nach dem Erstgespräch mit der Pflege beginnen?]]",
+        "[[INHALT FEHLT: Wie schnell kann Aram nach dem Beratungsgespräch mit der Pflege beginnen?]]",
         "Benefits from the long-term care insurance start from the month in which you apply for the care level.",
       ],
     },

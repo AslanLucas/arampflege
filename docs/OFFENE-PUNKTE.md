@@ -40,7 +40,7 @@ Format: `- [ ] Bereich – Beschreibung – Datei/Seite`
 - [ ] Leistungen – Alle Leistungstexte fachlich prüfen (Für wen, Was wir übernehmen, Wer die Kosten trägt, So beantragen Sie die Leistung) und Prüfdatum freigeben. Der sichtbare Entwurfshinweis wurde am 2026-10-23 auf Wunsch des Kunden entfernt; die Prüfung steht noch aus – `frontend/app/content/services.ts`
 - [ ] Leistungen – „Wer zahlt was?“ und „Noch kein Pflegegrad?“ fachlich prüfen (Entwurfshinweis am 2026-10-23 auf Wunsch des Kunden entfernt) – `/leistungen`
 - [ ] Leistungen – Rechnet Aram den Entlastungsbetrag und die Verhinderungspflege direkt mit der Pflegekasse ab? – `frontend/app/content/services.ts`
-- [ ] Leistungen – Ist die Pflegeberatung (über den Beratungsbesuch hinaus) kostenlos? – Pflegeberatung
+- [ ] Leistungen – Wer bezahlt die Pflegeberatung über den Beratungsbesuch hinaus? Auf der Seite ohne das Wort „kostenlos“ beantworten (Kunde, 2026-12-14) – Pflegeberatung
 - [ ] Leistungen – Verhinderungspflege: ab wie vielen Stunden und zu welchen Zeiten? – Verhinderungspflege
 - [x] Leistungen – Was der Dienst nicht anbietet (z. B. Palliativpflege, 24-Stunden-Betreuung) – entfallen: Abschnitt am 2026-10-23 auf Wunsch des Kunden entfernt
 - [ ] Leistungen – Rechtliche Angaben vor dem Livegang gegen den aktuellen Gesetzesstand prüfen, besonders Verhinderungspflege (gemeinsamer Jahresbetrag seit Juli 2025, bis zu acht Wochen) und die Häufigkeit der Beratungsbesuche – `frontend/app/content/services.ts`
@@ -60,6 +60,7 @@ Format: `- [ ] Bereich – Beschreibung – Datei/Seite`
 - [x] Kontakt – Zusage, in welcher Frist auf Nachrichten geantwortet wird: spätestens am nächsten Werktag (Kunde, 2026-11-30; vorher 48 Stunden) – `site.replyBy`: Kontakt-Karten (E-Mail), `/kontakt`, Bestätigung im Kontaktformular, Barrierefreiheitserklärung
 - [x] Kontakt – Rufbereitschaft rund um die Uhr – entfallen: am 2026-11-30 auf Wunsch des Kunden überall entfernt, nur noch Bürozeiten
 - [x] Kontakt – Das Erstgespräch ist kostenlos (bestätigt 2026-10-22); überall „Kostenloses Erstgespräch“ (Kunde, 2026-11-30) – Startseite oben, Kopfzeile, mobile Leiste
+- [x] Kontakt – Der Kunde will „Beratungsgespräch“ statt „Kostenloses Erstgespräch“ und das Wort „kostenlos“ nirgends auf der Seite (2026-12-14, umgesetzt in allen sechs Sprachen). Die Übersetzungen der neuen Beschriftung sind Entwürfe wie die übrigen – Kopfzeile, Startbild, mobile Leiste, Meta-Beschreibungen von Startseite und Kontakt
 - [ ] Kontakt – Optional: Hinweise zu Parkplätzen und barrierefreiem Zugang zum Büro – Kontakt-Karten (Adresse)
 - [ ] Kontakt – Welcher Messenger für Angehörige? Vorher mit dem Datenschutzbeauftragten klären, ob er für Gesundheitsdaten zulässig ist – seit 2026-12-11 als WhatsApp vorbereitet, siehe Betrieb – WhatsApp-Kontakt
 - [x] Einsatzgebiet – Startseiten-Abschnitt „Kommen wir auch zu Ihnen?“ nennt Gronau (Westfalen) und Umgebung – `frontend/app/content/home.ts`

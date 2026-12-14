@@ -211,7 +211,7 @@ export const services: Service[] = [
     costs: {
       text: [
         "Den Beratungsbesuch für Menschen, die Pflegegeld beziehen, zahlt die Pflegekasse. Wie oft er nötig ist, hängt vom Pflegegrad ab. Wird er nicht nachgewiesen, kann die Pflegekasse das Pflegegeld kürzen.",
-        "[[INHALT FEHLT: Ist die übrige Beratung, zum Beispiel beim Antrag auf einen Pflegegrad, bei Aram kostenlos?]]",
+        "[[INHALT FEHLT: Wer bezahlt die übrige Beratung bei Aram, zum Beispiel beim Antrag auf einen Pflegegrad?]]",
       ],
       source: "§ 37 Abs. 3 SGB XI",
       checkedOn: null,

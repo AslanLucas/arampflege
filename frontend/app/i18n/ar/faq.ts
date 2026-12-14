@@ -18,7 +18,7 @@ export const faq = {
       question: "متى يمكنكم البدء؟",
       answer: [
         "اتصلوا بنا أو اكتبوا لنا. نرد على الرسائل في موعد أقصاه يوم العمل التالي.",
-        "[[INHALT FEHLT: Wie schnell kann Aram nach dem Erstgespräch mit der Pflege beginnen?]]",
+        "[[INHALT FEHLT: Wie schnell kann Aram nach dem Beratungsgespräch mit der Pflege beginnen?]]",
         "تبدأ مستحقات صندوق تأمين الرعاية من الشهر الذي تقدّمون فيه طلب درجة الرعاية.",
       ],
     },

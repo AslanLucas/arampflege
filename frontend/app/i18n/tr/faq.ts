@@ -18,7 +18,7 @@ export const faq = {
       question: "Ne kadar çabuk başlayabilirsiniz?",
       answer: [
         "Bizi arayın veya bize yazın. Mesajlara en geç bir sonraki iş günü yanıt veririz.",
-        "[[INHALT FEHLT: Wie schnell kann Aram nach dem Erstgespräch mit der Pflege beginnen?]]",
+        "[[INHALT FEHLT: Wie schnell kann Aram nach dem Beratungsgespräch mit der Pflege beginnen?]]",
         "Bakım sigortasının ödemeleri, bakım derecesine başvurduğunuz aydan itibaren başlar.",
       ],
     },

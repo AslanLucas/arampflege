@@ -17,5 +17,8 @@ export const legalNavigation: NavigationItem[] = [
 /** The contact form on /kontakt; its heading carries this anchor. */
 export const contactFormLink: NavigationItem = { label: "Nachricht schreiben", to: "/kontakt#nachricht" };
 
-/** Eye-catching action; the first consultation is free (confirmed 2026-10-22) and starts with a message. */
-export const firstConsultationLink: NavigationItem = { label: "Kostenloses Erstgespräch", to: contactFormLink.to };
+/**
+ * Eye-catching action; the consultation starts with a message. The customer wants "Beratungsgespräch" and the word
+ * "kostenlos" nowhere on the site (2026-12-14). The soft hyphen lets the long word break in the mobile contact bar.
+ */
+export const firstConsultationLink: NavigationItem = { label: "Beratungs\u00ADgespräch", to: contactFormLink.to };

@@ -21,7 +21,7 @@ export const ui = {
   },
   mobileContactBar: {
     label: "Быстрая связь",
-    call: "Позвонить",
+    call: "Позво\u00ADнить",
     whatsapp: "WhatsApp",
   },
   breadcrumbs: {

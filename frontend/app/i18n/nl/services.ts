@@ -212,7 +212,7 @@ export const services: Service[] = [
     costs: {
       text: [
         "De verzekering voor langdurige zorg ({de:Pflegekasse}) betaalt het adviesbezoek voor wie zorggeld ontvangt. Hoe vaak het nodig is, hangt af van de zorggraad. Wordt het niet aangetoond, dan kan de verzekering het zorggeld verlagen.",
-        "[[INHALT FEHLT: Ist die übrige Beratung, zum Beispiel beim Antrag auf einen Pflegegrad, bei Aram kostenlos?]]",
+        "[[INHALT FEHLT: Wer bezahlt die übrige Beratung bei Aram, zum Beispiel beim Antrag auf einen Pflegegrad?]]",
       ],
       source: "§ 37 lid 3 SGB XI",
       checkedOn: null,

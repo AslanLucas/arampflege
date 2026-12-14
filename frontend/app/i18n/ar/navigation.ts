@@ -16,4 +16,4 @@ export const legalNavigation: NavigationItem[] = [
 
 export const contactFormLink: NavigationItem = { label: "أرسلوا رسالة", to: "/kontakt#nachricht" };
 
-export const firstConsultationLink: NavigationItem = { label: "محادثة أولى مجانية", to: contactFormLink.to };
+export const firstConsultationLink: NavigationItem = { label: "جلسة استشارية", to: contactFormLink.to };

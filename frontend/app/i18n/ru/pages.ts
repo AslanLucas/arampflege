@@ -6,7 +6,7 @@ import { siteTexts } from "./site";
 export const pages = {
   home: {
     title: "Уход на дому в Гронау",
-    description: `${siteTexts.tagline}: ${siteTexts.serviceArea}. Базовый и медицинский уход, помощь по хозяйству и сопровождение дома. Бесплатная первая беседа.`,
+    description: `${siteTexts.tagline}: ${siteTexts.serviceArea}. Базовый и медицинский уход, помощь по хозяйству и сопровождение дома. Запишитесь на консультацию.`,
     availability: "Как с нами связаться",
     officeHours: "Часы работы офиса",
     allServices: "Все услуги в одном обзоре",
@@ -93,7 +93,7 @@ export const pages = {
   },
   contact: {
     title: "Контакты",
-    description: `Телефон, эл. почта и адрес ${site.legalName} в Гронау, часы работы офиса: ${siteTexts.officeHours}. Напишите нам или договоритесь о бесплатной первой беседе.`,
+    description: `Телефон, эл. почта и адрес ${site.legalName} в Гронау, часы работы офиса: ${siteTexts.officeHours}. Напишите нам или запишитесь на консультацию.`,
     eyebrow: "Контакты",
     heading: "Поговорите с нами",
     lead: "Позвоните или напишите нам. Вместе обсудим, какая поддержка Вам нужна.",

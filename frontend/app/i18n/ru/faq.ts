@@ -18,7 +18,7 @@ export const faq = {
       question: "Как быстро Вы можете начать?",
       answer: [
         "Позвоните или напишите нам. На сообщения мы отвечаем не позднее следующего рабочего дня.",
-        "[[INHALT FEHLT: Wie schnell kann Aram nach dem Erstgespräch mit der Pflege beginnen?]]",
+        "[[INHALT FEHLT: Wie schnell kann Aram nach dem Beratungsgespräch mit der Pflege beginnen?]]",
         "Выплаты кассы по уходу полагаются с того месяца, в котором Вы подали заявление на степень ухода.",
       ],
     },

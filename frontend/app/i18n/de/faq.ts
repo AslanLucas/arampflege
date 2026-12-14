@@ -30,7 +30,7 @@ export const faq = {
       question: "Wie schnell können Sie anfangen?",
       answer: [
         "Rufen Sie uns an oder schreiben Sie uns. Auf Nachrichten antworten wir spätestens am nächsten Werktag.",
-        "[[INHALT FEHLT: Wie schnell kann Aram nach dem Erstgespräch mit der Pflege beginnen?]]",
+        "[[INHALT FEHLT: Wie schnell kann Aram nach dem Beratungsgespräch mit der Pflege beginnen?]]",
         "Leistungen der Pflegekasse gibt es ab dem Monat, in dem Sie den Pflegegrad beantragen.",
       ],
     },

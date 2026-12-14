@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { expectNoAxeViolations, expectNoHorizontalScroll, tabTo } from "./helpers";
+import { expectNoAxeViolations, expectNoHorizontalScroll, isCompact, tabTo } from "./helpers";
 
 // The language switcher's button; the FAQ in <main> also uses <details>.
 const languageSummary = "summary:not(main summary):visible";
@@ -343,4 +343,19 @@ test.describe("Language hint for an Arabic browser", () => {
     await hint.getByRole("link", { name: "الانتقال إلى النسخة العربية" }).click();
     await expect(page).toHaveURL(/\/ar\/kontakt\/?$/);
   });
+});
+
+test("the mobile contact bar labels fit their buttons in every language", async ({ page }) => {
+  test.skip(!isCompact(page), "Contact bar exists below 1152 px only");
+  for (const width of [320, 360]) {
+    await page.setViewportSize({ width, height: 740 });
+    for (const code of ["", "en", "nl", "tr", "ru", "ar"]) {
+      await page.goto(`/${code}`);
+      const links = page.locator("aside").last().getByRole("link");
+      await expect(links).toHaveCount(3);
+      for (const link of await links.all()) {
+        expect(await link.evaluate((el) => el.scrollWidth <= el.clientWidth), `${code || "de"} at ${String(width)} px`).toBe(true);
+      }
+    }
+  }
 });

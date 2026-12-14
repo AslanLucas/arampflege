@@ -211,7 +211,7 @@ export const services: Service[] = [
     costs: {
       text: [
         "The long-term care insurance ({de:Pflegekasse}) pays for the advisory visit for people who receive the care allowance. How often it is needed depends on the care level. If it is not proven, the long-term care insurance may reduce the care allowance.",
-        "[[INHALT FEHLT: Ist die übrige Beratung, zum Beispiel beim Antrag auf einen Pflegegrad, bei Aram kostenlos?]]",
+        "[[INHALT FEHLT: Wer bezahlt die übrige Beratung bei Aram, zum Beispiel beim Antrag auf einen Pflegegrad?]]",
       ],
       source: "§ 37(3) SGB XI",
       checkedOn: null,

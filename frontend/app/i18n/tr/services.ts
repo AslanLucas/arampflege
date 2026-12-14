@@ -212,7 +212,7 @@ export const services: Service[] = [
     costs: {
       text: [
         "Bakım sigortası ({de:Pflegekasse}) bakım parası alanlar için danışmanlık ziyaretini öder. Ne sıklıkla gerektiği bakım derecesine bağlıdır. Belgelenmezse sigorta bakım parasını azaltabilir.",
-        "[[INHALT FEHLT: Ist die übrige Beratung, zum Beispiel beim Antrag auf einen Pflegegrad, bei Aram kostenlos?]]",
+        "[[INHALT FEHLT: Wer bezahlt die übrige Beratung bei Aram, zum Beispiel beim Antrag auf einen Pflegegrad?]]",
       ],
       source: "§ 37 fıkra 3 SGB XI",
       checkedOn: null,

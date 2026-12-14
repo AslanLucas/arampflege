@@ -6,7 +6,7 @@ import { siteTexts } from "./site";
 export const pages = {
   home: {
     title: `Thuiszorg in ${site.region}`,
-    description: `${siteTexts.tagline} in ${siteTexts.serviceArea}: basiszorg, medische zorg, huishoudelijke hulp en begeleiding thuis. Gratis kennismakingsgesprek.`,
+    description: `${siteTexts.tagline} in ${siteTexts.serviceArea}: basiszorg, medische zorg, huishoudelijke hulp en begeleiding thuis. Maak een afspraak voor een adviesgesprek.`,
     availability: "Bereikbaarheid",
     officeHours: "Kantooruren",
     allServices: "Alle diensten in één overzicht",
@@ -93,7 +93,7 @@ export const pages = {
   },
   contact: {
     title: "Contact",
-    description: `Telefoon, e-mail en adres van ${site.legalName} in ${site.region}, kantooruren ${siteTexts.officeHours}. Schrijf ons of maak een afspraak voor een gratis kennismakingsgesprek.`,
+    description: `Telefoon, e-mail en adres van ${site.legalName} in ${site.region}, kantooruren ${siteTexts.officeHours}. Schrijf ons of maak een afspraak voor een adviesgesprek.`,
     eyebrow: "Contact",
     heading: "Praat met ons",
     lead: "Bel of schrijf ons. We bespreken samen welke ondersteuning u nodig hebt.",

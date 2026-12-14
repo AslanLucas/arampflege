@@ -18,7 +18,7 @@ export const faq = {
       question: "Hoe snel kunt u beginnen?",
       answer: [
         "Bel ons of stuur ons een bericht. Op berichten antwoorden wij uiterlijk de volgende werkdag.",
-        "[[INHALT FEHLT: Wie schnell kann Aram nach dem Erstgespräch mit der Pflege beginnen?]]",
+        "[[INHALT FEHLT: Wie schnell kann Aram nach dem Beratungsgespräch mit der Pflege beginnen?]]",
         "Uitkeringen van de verzekering voor langdurige zorg gelden vanaf de maand waarin u de zorggraad aanvraagt.",
       ],
     },

@@ -9,7 +9,7 @@ import { siteTexts } from "./site";
 export const pages = {
   home: {
     title: `Ambulante Pflege in ${site.region}`,
-    description: `${siteTexts.tagline} in ${siteTexts.serviceArea}: Grundpflege, Behandlungspflege, Hauswirtschaft und Betreuung zu Hause. Kostenloses Erstgespräch.`,
+    description: `${siteTexts.tagline} in ${siteTexts.serviceArea}: Grundpflege, Behandlungspflege, Hauswirtschaft und Betreuung zu Hause. Vereinbaren Sie ein Beratungsgespräch.`,
     availability: "Erreichbarkeit",
     officeHours: "Bürozeiten",
     allServices: "Alle Leistungen im Überblick",
@@ -97,7 +97,7 @@ export const pages = {
   },
   contact: {
     title: "Kontakt",
-    description: `Telefon, E-Mail und Anschrift der ${site.legalName} in ${site.region}, Bürozeiten ${siteTexts.officeHours}. Schreiben Sie uns oder vereinbaren Sie ein kostenloses Erstgespräch.`,
+    description: `Telefon, E-Mail und Anschrift der ${site.legalName} in ${site.region}, Bürozeiten ${siteTexts.officeHours}. Schreiben Sie uns oder vereinbaren Sie ein Beratungsgespräch.`,
     eyebrow: "Kontakt",
     heading: "Sprechen Sie mit uns",
     lead: "Rufen Sie an oder schreiben Sie uns. Wir besprechen mit Ihnen, welche Unterstützung Sie brauchen.",

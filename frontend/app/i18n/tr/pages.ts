@@ -6,7 +6,7 @@ import { siteTexts } from "./site";
 export const pages = {
   home: {
     title: `${site.region}’da evde bakım`,
-    description: `${siteTexts.serviceArea} için evde bakım: temel bakım, tıbbi bakım, ev işlerinde yardım ve refakat. Ücretsiz ilk görüşme.`,
+    description: `${siteTexts.serviceArea} için evde bakım: temel bakım, tıbbi bakım, ev işlerinde yardım ve refakat. Danışma görüşmesi için randevu alın.`,
     availability: "Ulaşılabilirlik",
     officeHours: "Çalışma saatleri",
     allServices: "Tüm hizmetlere genel bakış",
@@ -93,7 +93,7 @@ export const pages = {
   },
   contact: {
     title: "İletişim",
-    description: `${site.region}’daki ${site.legalName} telefon, e-posta ve adres; çalışma saatleri ${siteTexts.officeHours}. Bize yazın veya ücretsiz ilk görüşme için randevu alın.`,
+    description: `${site.region}’daki ${site.legalName} telefon, e-posta ve adres; çalışma saatleri ${siteTexts.officeHours}. Bize yazın veya danışma görüşmesi için randevu alın.`,
     eyebrow: "İletişim",
     heading: "Bizimle konuşun",
     lead: "Bizi arayın veya bize yazın. Hangi desteğe ihtiyacınız olduğunu birlikte konuşalım.",

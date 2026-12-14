@@ -28,6 +28,7 @@ Wir schreiben so, wie eine erfahrene Pflegedienstleitung am Telefon spricht: fre
 - „Mehr als nur Pflege“, „Pflege neu gedacht“, „Wir setzen neue Maßstäbe“
 - „Ihr kompetenter Partner“, „Qualität, die man spürt“
 - „Lebensqualität“ als leeres Schlagwort ohne konkreten Bezug
+- „Kostenlos“ und gleichbedeutende Wörter („gratis“, „kostenfrei“; in Übersetzungen „free“, „gratis“, „ücretsiz“, „бесплатно“, „مجاني“), nirgends auf der Seite (Entscheidung 2026-12-14, Wunsch des Kunden). Die Aktion heißt „Beratungsgespräch“, nicht „Erstgespräch“.
 
 Ausnahme (Entscheidung 2026-10-22): der eigene Leitsatz des Kunden „Pflege, die von Herzen kommt.“, einmal als Zitat oben auf „Über uns“, sonst nirgends.
 
@@ -103,6 +104,7 @@ Genderneutrale Formulierungen bevorzugen: „Pflegekräfte“, „Mitarbeitende�
 | Element | So | Nicht so |
 |---------|-----|----------|
 | Primärer Button | „Nachricht schreiben“ | „Jetzt Kontakt aufnehmen!“ |
+| Gesprächs-Button (Kopfzeile, Startbild, mobile Leiste) | „Beratungsgespräch“ | „Kostenloses Erstgespräch“ |
 | Telefon-Link | „0521 123456 anrufen“ | „Rufen Sie uns an!“ |
 | Formular gesendet | „Danke. Wir melden uns innerhalb von [[Frist]].“ | „Vielen Dank für Ihre Nachricht! 🎉“ |
 | Fehler Pflichtfeld | „Bitte geben Sie Ihre Telefonnummer an.“ | „Ungültige Eingabe“ |

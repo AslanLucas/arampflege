@@ -6,7 +6,7 @@ import { siteTexts } from "./site";
 export const pages = {
   home: {
     title: `Home care in ${site.region}`,
-    description: `${siteTexts.tagline} in ${siteTexts.serviceArea}: basic care, medical care, household help and companionship at home. Free first consultation.`,
+    description: `${siteTexts.tagline} in ${siteTexts.serviceArea}: basic care, medical care, household help and companionship at home. Arrange a consultation.`,
     availability: "Availability",
     officeHours: "Office hours",
     allServices: "All services at a glance",
@@ -93,7 +93,7 @@ export const pages = {
   },
   contact: {
     title: "Contact",
-    description: `Phone, email and address of ${site.legalName} in ${site.region}, office hours ${siteTexts.officeHours}. Write to us or arrange a free first consultation.`,
+    description: `Phone, email and address of ${site.legalName} in ${site.region}, office hours ${siteTexts.officeHours}. Write to us or arrange a consultation.`,
     eyebrow: "Contact",
     heading: "Talk to us",
     lead: "Call or write to us. Together we work out what support you need.",

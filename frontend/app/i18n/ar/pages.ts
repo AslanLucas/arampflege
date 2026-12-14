@@ -6,7 +6,7 @@ import { siteTexts } from "./site";
 export const pages = {
   home: {
     title: "الرعاية المنزلية في غروناو",
-    description: `${siteTexts.tagline} في ${siteTexts.serviceArea}: الرعاية الأساسية والطبية والمساعدة المنزلية والمرافقة في البيت. محادثة أولى مجانية.`,
+    description: `${siteTexts.tagline} في ${siteTexts.serviceArea}: الرعاية الأساسية والطبية والمساعدة المنزلية والمرافقة في البيت. احجزوا جلسة استشارية.`,
     availability: "التواصل معنا",
     officeHours: "ساعات عمل المكتب",
     allServices: "جميع الخدمات في لمحة",
@@ -93,7 +93,7 @@ export const pages = {
   },
   contact: {
     title: "اتصلوا بنا",
-    description: `هاتف ${site.legalName} وبريدها الإلكتروني وعنوانها في غروناو، ساعات عمل المكتب ${siteTexts.officeHours}. اكتبوا إلينا أو احجزوا محادثة أولى مجانية.`,
+    description: `هاتف ${site.legalName} وبريدها الإلكتروني وعنوانها في غروناو، ساعات عمل المكتب ${siteTexts.officeHours}. اكتبوا إلينا أو احجزوا جلسة استشارية.`,
     eyebrow: "اتصلوا بنا",
     heading: "تحدثوا معنا",
     lead: "اتصلوا بنا أو اكتبوا إلينا. سنتحدث معًا عن الدعم الذي تحتاجونه.",

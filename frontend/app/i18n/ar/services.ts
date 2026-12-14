@@ -213,7 +213,7 @@ export const services: Service[] = [
     costs: {
       text: [
         "يدفع صندوق تأمين الرعاية ({de:Pflegekasse}) تكاليف الزيارة الاستشارية لمن يتلقون إعانة الرعاية. ويتوقف عدد مراتها على درجة الرعاية. وإن لم يتم إثباتها، يجوز للصندوق تخفيض إعانة الرعاية.",
-        "[[INHALT FEHLT: Ist die übrige Beratung, zum Beispiel beim Antrag auf einen Pflegegrad, bei Aram kostenlos?]]",
+        "[[INHALT FEHLT: Wer bezahlt die übrige Beratung bei Aram, zum Beispiel beim Antrag auf einen Pflegegrad?]]",
       ],
       source: "{de:§ 37 Abs. 3 SGB XI}",
       checkedOn: null,

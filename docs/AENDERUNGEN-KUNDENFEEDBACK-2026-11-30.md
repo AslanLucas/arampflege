@@ -339,6 +339,8 @@ Titel und Aufgaben bleiben.
 
 #### A8. Einheitlich „Kostenloses Erstgespräch“
 
+> **Nachtrag 2026-12-14:** Der Kunde will jetzt „Beratungsgespräch“ statt „Kostenloses Erstgespräch“ und „kostenlos“ nirgends auf der Seite. Umgesetzt; siehe `docs/CONTENT.md` (Verboten) und `docs/DESIGN.md`. Die grep-Prüfungen unten gelten nicht mehr.
+
 > **Kunde:** Mal „Kostenloses Erstgespräch“, mal „Kostenloses Beratungsgespräch“. Bitte überall gleich: **„Kostenloses Erstgespräch“**.
 
 - [x] `frontend/app/content/home.ts` Z. 8 (`hero.consultation`), gerendert in `home.tsx` Z. 56. Am besten `firstConsultationLink` aus `content/navigation.ts` Z. 24 wiederverwenden statt eines eigenen Textes.
